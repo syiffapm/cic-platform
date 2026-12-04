@@ -35,7 +35,7 @@ export default function PublicationsPage() {
       .sort((a, b) => b.effective.localeCompare(a.effective));
   }, [publications, type, q]);
 
-  const today = '2026-09-25';
+  const today = '2026-11-25';
 
   return (
     <>

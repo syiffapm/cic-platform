@@ -17,7 +17,7 @@ export const REJECT_REASONS = [
   { code: 'RJ03', label: 'Duplicate request — a report issued in the last 30 days is still valid' },
 ];
 export const VALID_DAYS = 30;
-export const TODAY = '2026-09-25';
+export const TODAY = '2026-11-25';
 
 const addDays = (iso, days) => { const d = new Date(iso); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); };
 

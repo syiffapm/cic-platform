@@ -1,5 +1,5 @@
 /** Public-portal content blocks (CMS-managed in production — A2 CMS / CMS-14 global settings). */
-export const LAST_UPDATED = '2026-09-24';
+export const LAST_UPDATED = '2026-11-24';
 
 export const HELPDESK = [
   { id: 'hotline', label: 'Borrower hotline', value: '1800 242 242', href: 'tel:1800242242', hours: 'Mon–Fri 9:00–17:00, free call' },
@@ -27,3 +27,8 @@ export const GRIEVANCE_SLA_DAYS = 14;
 
 /** Published aggregates not held in the KPI dictionary (approved via GOV-18 before publishing). */
 export const TOWNSHIPS_COVERED = 238;
+/** All townships in Myanmar — denominator for the "townships reached" national target. */
+export const TOWNSHIPS_TOTAL = 330;
+
+/** Scope of the CIC registry (PUB-4) — shown on the home page and the MFI Directory. */
+export const SCOPE_STATEMENT = 'CIC holds loans from licensed microfinance institutions only. Bank loans are recorded separately, in the banking credit information system.';

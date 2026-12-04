@@ -23,6 +23,7 @@ import LoanApplicationPage from './pages/Loans/LoanApplicationPage';
 import RequestsPage from './pages/Requests/RequestsPage';
 import NewRequest from './pages/Requests/NewRequest';
 import RequestDetail from './pages/Requests/RequestDetail';
+import AdvisorPage from './pages/Advisor/AdvisorPage';
 import { useAllAlerts, useReportRequests } from './lib/reports';
 
 function BorrowerShell() {
@@ -57,6 +58,7 @@ export default function BorrowerRoutes() {
         <Route path="disputes" element={<DisputesPage />} />
         <Route path="disputes/new" element={<NewDispute />} />
         <Route path="disputes/:id" element={<DisputeDetail />} />
+        <Route path="advisor" element={<AdvisorPage />} />
         <Route path="data-requests" element={<DataRequestsPage />} />
         <Route path="alerts" element={<AlertsPage />} />
         <Route path="profile" element={<ProfilePage />} />

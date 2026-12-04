@@ -3,7 +3,7 @@ export const LEGAL_DOCS = {
   privacy: {
     title: 'Privacy notice',
     version: '2.1',
-    effective: '2026-06-01',
+    effective: '2026-08-01',
     intro: 'This notice explains how the Credit Information Center (CIC) of the Central Bank of Myanmar collects, uses and protects personal data.',
     sections: [
       { heading: 'What this website collects', body: ['The Public Portal does not ask for your NRC, name or loan details. You can browse every page without signing in.', 'If you use the grievance form or subscribe to notices, we keep only the details you choose to give (for example an email address) and use them only to reply to you.'] },
@@ -16,7 +16,7 @@ export const LEGAL_DOCS = {
   terms: {
     title: 'Terms of use',
     version: '1.3',
-    effective: '2026-01-01',
+    effective: '2026-03-01',
     intro: 'By using this website you agree to these terms.',
     sections: [
       { heading: 'Official information', body: ['Content is published by CIC for public information. Regulations and directives in force are the authoritative text; summaries on this website are for guidance.'] },
@@ -28,7 +28,7 @@ export const LEGAL_DOCS = {
   accessibility: {
     title: 'Accessibility statement',
     version: '1.0',
-    effective: '2026-03-15',
+    effective: '2026-05-15',
     intro: 'CIC wants everyone to be able to use this website, including people using screen readers, keyboards or older Android phones.',
     sections: [
       { heading: 'Standard', body: ['We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 level AA.'] },
@@ -40,7 +40,7 @@ export const LEGAL_DOCS = {
   cookies: {
     title: 'Cookie policy',
     version: '1.1',
-    effective: '2026-03-15',
+    effective: '2026-05-15',
     intro: 'We use as few cookies as possible and never use advertising trackers.',
     sections: [
       { heading: 'Essential storage', body: ['Remembers your language, text size and cookie choice. These are stored in your browser only and are always on.'] },

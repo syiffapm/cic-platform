@@ -1,4 +1,5 @@
 import HomeHero from './HomeHero';
+import RegistryStrip from '../../components/RegistryStrip';
 import { LatestAnnouncements, ServiceCatalogue } from './HomeBlocks';
 import { KnowYourRights, PublicationsTeaser } from './HomeInfoBlocks';
 
@@ -9,6 +10,7 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
+      <RegistryStrip />
       <ServiceCatalogue />
       <LatestAnnouncements />
       <KnowYourRights />

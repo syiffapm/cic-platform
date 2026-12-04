@@ -78,7 +78,7 @@ export const FEATURES = [
   { id: 'mfi.disputes', portal: 'mfi', group: 'Disputes', label: 'Dispute inbox & corrections', actions: 'RUE', path: '/mfi/disputes' },
   { id: 'mfi.monitoring', portal: 'mfi', group: 'Disputes', label: 'Portfolio alerts', actions: 'RU', path: '/mfi/monitoring' },
   { id: 'mfi.users', portal: 'mfi', group: 'Institution', label: 'Institution users', actions: 'CRUD', path: '/mfi/institution/users' },
-  { id: 'mfi.apiKeys', portal: 'mfi', group: 'Institution', label: 'API keys & webhooks', actions: 'CRUD', path: '/mfi/institution/api-keys' },
+  { id: 'mfi.apiKeys', portal: 'mfi', group: 'Institution', label: 'API keys & webhooks', actions: 'CRUD', path: '/mfi/institution/integration' },
   { id: 'mfi.billing', portal: 'mfi', group: 'Institution', label: 'Usage & invoices', actions: 'RE', path: '/mfi/institution/billing' },
   { id: 'mfi.audit', portal: 'mfi', group: 'Institution', label: 'Institution audit trail', actions: 'RE', path: '/mfi/institution/audit' },
   { id: 'mfi.announcements', portal: 'mfi', group: 'Resources', label: 'Notices (read & acknowledge)', actions: 'RU', path: '/mfi/resources/announcements' },
