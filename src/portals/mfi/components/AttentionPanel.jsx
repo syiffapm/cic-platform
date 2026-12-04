@@ -114,9 +114,9 @@ export function useAttentionItems() {
 }
 
 /** Dashboard block "Needs your attention": direct links to the work that is due. */
-export default function AttentionPanel() {
+export default function AttentionPanel({ showAll = false }) {
   const items = useAttentionItems();
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useState(showAll);
   const overdue = items.filter((i) => i.badge?.tone === 'red').length;
   const shown = all ? items : items.slice(0, SHOW);
 
