@@ -6,8 +6,8 @@
  */
 export const KPI_TARGETS = [
   { id: 'revenue', label: 'Revenue collected (year to date)', target: 1_450_000_000, unit: 'MMK', period: 'FY 2026 (Jan–Dec)', direction: 'up', owner: 'CIC Finance' },
-  { id: 'inquiries', label: 'Credit inquiries this month', target: 55_000, unit: 'inquiries', period: 'Monthly', direction: 'up', owner: 'CIC Operations' },
-  { id: 'coverage', label: 'Licensed MFIs reporting', target: 14, unit: 'institutions', period: 'Monthly', direction: 'up', owner: 'FRD Supervision' },
+  { id: 'inquiries', label: 'Credit checks this month', target: 55_000, unit: 'inquiries', period: 'Monthly', direction: 'up', owner: 'CIC Operations' },
+  { id: 'coverage', label: 'Licensed institutions reporting', target: 14, unit: 'institutions', period: 'Monthly', direction: 'up', owner: 'FRD Supervision' },
   { id: 'borrowers', label: 'Borrowers covered', target: 1_500_000, unit: 'borrowers', period: 'National target 2027', direction: 'up', owner: 'CBM Financial inclusion' },
   { id: 'overIndebted', label: 'Over-indebted borrowers', target: 90_000, unit: 'borrowers', period: 'Ceiling by Dec 2026', direction: 'down', owner: 'FRD Consumer protection' },
   { id: 'reporting24h', label: 'Disbursements reported within 24 hours', target: 95, unit: '%', period: 'Monthly', direction: 'up', owner: 'FRD Supervision' },

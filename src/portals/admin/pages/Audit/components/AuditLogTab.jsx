@@ -19,7 +19,8 @@ const COLUMNS_CSV = ['id', 'at', 'actor', 'role', 'tenant', 'action', 'module', 
 export default function AuditLogTab({ auditLog, audit, maskBorrower }) {
   const { can } = useAdmin('adm.audit');
   const toast = useToast();
-  const [f, setF] = useState(EMPTY);
+  // ?q= pre-fills the search (links from API management and other modules).
+  const [f, setF] = useState(() => ({ ...EMPTY, q: new URLSearchParams(window.location.search).get('q') ?? '' }));
   const [saved, setSaved] = useState(loadSaved);
   const [saveName, setSaveName] = useState('');
   const set = (k) => (e) => setF((cur) => ({ ...cur, [k]: e.target.value, preset: '' }));

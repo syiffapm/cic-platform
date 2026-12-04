@@ -28,10 +28,10 @@ export const BACKUP_STATUS = [
 
 /** Quarterly restore tests (AC09: restore meets RPO 1 h / RTO 4 h). Minutes. */
 export const RESTORE_TESTS = [
-  { id: 'RT-2026-Q3', date: '2026-09-14', backupSet: 'FULL-20260713-2300 + INC ×9', rpo: 28, rto: 161, scope: 'Full registry + DWH', verifiedBy: 'Ko Htet Naing' },
-  { id: 'RT-2026-Q2', date: '2026-06-16', backupSet: 'FULL-20260415-2300 + INC ×11', rpo: 41, rto: 198, scope: 'Full registry + DWH', verifiedBy: 'Ko Htet Naing' },
+  { id: 'RT-2026-Q3', date: '2026-09-14', backupSet: 'FULL-20260713-2300 + INC ×9', rpo: 28, rto: 161, scope: 'Full registry + data warehouse', verifiedBy: 'Ko Htet Naing' },
+  { id: 'RT-2026-Q2', date: '2026-06-16', backupSet: 'FULL-20260415-2300 + INC ×11', rpo: 41, rto: 198, scope: 'Full registry + data warehouse', verifiedBy: 'Ko Htet Naing' },
   { id: 'RT-2026-Q1', date: '2026-03-21', backupSet: 'FULL-20260120-2300 + INC ×14', rpo: 52, rto: 274, scope: 'Registry only', verifiedBy: 'U Soe Paing' },
-  { id: 'RT-2025-Q4', date: '2025-12-09', backupSet: 'FULL-20251008-2300 + INC ×7', rpo: 35, rto: 222, scope: 'Full registry + DWH', verifiedBy: 'U Soe Paing' },
+  { id: 'RT-2025-Q4', date: '2025-12-09', backupSet: 'FULL-20251008-2300 + INC ×7', rpo: 35, rto: 222, scope: 'Full registry + data warehouse', verifiedBy: 'U Soe Paing' },
 ];
 export const RPO_TARGET = 60;
 export const RTO_TARGET = 240;

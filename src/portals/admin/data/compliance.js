@@ -16,7 +16,7 @@ export const DSRS = [
 
 export const RETENTION = [
   { id: 'R-01', dataClass: 'Audit log', period: '10 years', basis: 'Credit Information Regulation §24; tamper-evident audit policy', mode: 'WORM · no purge before expiry', purgeJob: 'None (archive tier after 2 y)' },
-  { id: 'R-02', dataClass: 'Inquiry log', period: '10 years', basis: 'Borrower right to see who viewed; rule-version traceability', mode: 'Encrypted, pseudonymised in DWH', purgeJob: 'JOB-PURGE (weekly)' },
+  { id: 'R-02', dataClass: 'Inquiry log', period: '10 years', basis: 'Borrower right to see who viewed; rule-version traceability', mode: 'Encrypted, pseudonymised in data warehouse', purgeJob: 'JOB-PURGE (weekly)' },
   { id: 'R-03', dataClass: 'Security log', period: '3 years', basis: 'CBM IT risk guideline', mode: 'SIEM + archive', purgeJob: 'SIEM lifecycle policy' },
   { id: 'R-04', dataClass: 'Data processing log', period: '7 years', basis: 'Data quality accountability', mode: 'Encrypted DB', purgeJob: 'JOB-PURGE (weekly)' },
   { id: 'R-05', dataClass: 'Content log', period: '5 years', basis: 'Public records practice', mode: 'CMS versions', purgeJob: 'JOB-PURGE (weekly)' },

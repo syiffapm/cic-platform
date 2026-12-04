@@ -78,7 +78,7 @@ export default function Reports() {
         <CardBody className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-sm font-semibold text-slate-900">Need something not in the catalogue?</p>
-            <p className="text-xs text-slate-500">The ad-hoc builder queries the anonymised DWH by dimension, metric and filter — no borrower-level data.</p>
+            <p className="text-xs text-slate-500">The ad-hoc builder queries the anonymised data warehouse by dimension, metric and filter — no borrower-level data.</p>
           </div>
           <Link to="/gov/analytics"><Button variant="teal" icon={BarChart3}>Open ad-hoc builder</Button></Link>
         </CardBody>

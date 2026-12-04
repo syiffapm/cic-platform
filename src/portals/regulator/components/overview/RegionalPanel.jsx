@@ -48,7 +48,7 @@ export default function RegionalPanel({ rows, byTownship, activeRegion, onPickRe
           ))}
         </ul>
       </div>
-      <p className="text-[11px] text-slate-500">Source: CIC DWH · As of {AS_OF} · <Link to="/gov/census" className="font-medium text-primary underline">Census map</Link></p>
+      <p className="text-[11px] text-slate-500">Source: CIC data warehouse · As of {AS_OF} · <Link to="/gov/census" className="font-medium text-primary underline">Census map</Link></p>
     </div>
   );
 }

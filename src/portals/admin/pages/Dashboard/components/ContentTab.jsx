@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { CheckCircle2, Clock, Eye, Languages, SearchX } from 'lucide-react';
-import { Badge, Card, CardHeader, ChartCard, StatCard } from '@/components/ui';
+import { Badge, Card, CardHeader, StatCard } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { formatNumber } from '@/lib/format';
 import { DASH_AS_OF, NO_RESULT_SEARCHES, TOP_PAGES } from '../../../data/ops';
 import { C, axis } from './chartTheme';

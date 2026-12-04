@@ -6,6 +6,7 @@ import { ALERTS } from '../data/monitoring';
 import { API_CLIENTS, WEBHOOKS, initialUsers } from '../data/institution';
 import { CENSUS_VERSIONS } from '../data/census';
 import { BILLING_PLANS } from '../data/billingPlans';
+import { KEY_REQUESTS } from '../data/integration';
 
 /**
  * Portal-private state for the MFI portal (batches, alerts, users, keys, census, read receipts, billing plan and wallet).
@@ -13,7 +14,7 @@ import { BILLING_PLANS } from '../data/billingPlans';
  */
 const KEY = 'cic.mfi.v3';
 const initial = () => ({
-  batches: BATCHES, alerts: ALERTS, users: initialUsers(), apiClients: API_CLIENTS, webhooks: WEBHOOKS, census: CENSUS_VERSIONS, reads: {}, billingPlans: BILLING_PLANS,
+  batches: BATCHES, alerts: ALERTS, users: initialUsers(), apiClients: API_CLIENTS, webhooks: WEBHOOKS, census: CENSUS_VERSIONS, reads: {}, billingPlans: BILLING_PLANS, keyRequests: KEY_REQUESTS,
 });
 
 const MfiContext = createContext(null);

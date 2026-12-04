@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { AlertTriangle, Bell, Eye, FileSearch, FileText, Gavel, HandCoins, Wallet } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Bell, Bot, Eye, FileSearch, FileText, Gavel, HandCoins, Wallet } from 'lucide-react';
 import { Card, CardBody, CardHeader, EmptyState, PageHeader, StatCard } from '@/components/ui';
 import { formatDate, formatDateTime, formatMMK } from '@/lib/format';
 import { PURPOSE_CODES } from '@/data/reference';
@@ -9,6 +9,8 @@ import { AppStatusBadge } from '../../components/LoanApp';
 import NextSteps from '../../components/NextSteps';
 import { GetReportCard, OpenRequestCard } from '../../components/ReportRequestCards';
 import ScoreCard from '../../components/ScoreCard';
+import CreditHealth from '../../components/CreditHealth';
+import { MAX_ACTIVE_LOANS, useAdvisorFile } from '../../lib/advisor';
 import WelcomeChecklist from '../../components/WelcomeChecklist';
 import { isOpenDispute, mfiName, useBorrower, useOwnApplications, useOwnDisputes, useOwnInquiries } from '../../lib/borrower';
 import { useAllAlerts, useReportRequests } from '../../lib/reports';
@@ -25,6 +27,8 @@ export default function DashboardPage() {
   const applications = useOwnApplications();
   const [alerts] = useAllAlerts();
   const state = useReportRequests();
+  const advisor = useAdvisorFile();
+  const offerAdvisor = advisor.active.length >= MAX_ACTIVE_LOANS;
   const snap = state.snapshot;
   const loans = snap?.loanViews ?? [];
   const asOf = snap ? formatDate(snap.dataAsOf) : undefined;
@@ -68,9 +72,20 @@ export default function DashboardPage() {
         </div>
       )}
 
+      {offerAdvisor && (
+        <section aria-labelledby="advisor-offer" className="mb-5 flex flex-col gap-3 rounded-xl border border-primary-200 bg-gradient-to-r from-primary-50 to-white p-4 sm:flex-row sm:items-center">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white"><Bot className="h-5 w-5" aria-hidden="true" /></span>
+          <div className="min-w-0 flex-1">
+            <h2 id="advisor-offer" className="text-sm font-semibold text-slate-900">You have {advisor.active.length} active loans — want help planning your repayments?</h2>
+            <p className="mt-0.5 text-xs text-slate-600">The money advisor looks at your own loans and shows which to repay first and what you can afford. Free, private, and a person is always available.</p>
+          </div>
+          <ButtonLink to="/borrower/advisor" size="sm" className="shrink-0">Open the money advisor <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" /></ButtonLink>
+        </section>
+      )}
+
       {snap ? (
         <div className="space-y-4">
-          <ScoreCard report={snap} dataAsOf={snap.dataAsOf} />
+          {snap.noHit ? <ScoreCard report={snap} dataAsOf={snap.dataAsOf} /> : <CreditHealth report={snap} openDisputes={open.length} />}
           {state.open && <OpenRequestCard request={state.open} />}
           <NextSteps state={state} compact />
         </div>

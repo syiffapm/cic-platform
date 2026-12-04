@@ -1,7 +1,7 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import clsx from 'clsx';
-import { CheckCircle2, ChevronRight, KeyRound, ListChecks } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ChevronRight, KeyRound, ListChecks } from 'lucide-react';
 import { Badge } from '@/components/ui';
 import { featureById } from '@/data/rbac';
 import { useGovAccess } from '../lib/access';
@@ -96,4 +96,38 @@ export function LandingWork({ feature }) {
   const path = featureById(feature)?.path;
   if (!path || pathname.replace(/\/$/, '') !== path || landingFeatureFor(role, can) !== feature) return null;
   return <MyWork compact />;
+}
+
+/**
+ * Compact, collapsible "Needs your decision" strip for dashboards: one line with the queue counts,
+ * expanding to the full list. Renders nothing when the role has no work queue.
+ */
+export function MyWorkStrip({ title = 'Needs your decision', className = 'mt-6' }) {
+  const queues = useWorkQueues();
+  const [open, setOpen] = useState(false);
+  const total = queues.reduce((s, q) => s + q.items.length, 0);
+  const urgent = queues.reduce((s, q) => s + q.urgent, 0);
+  if (!total) return null;
+  return (
+    <section aria-label={title} className={className}>
+      <div className="flex flex-wrap items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 shadow-sm">
+        <ListChecks className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+        <span className="text-sm font-semibold text-slate-900">{title}</span>
+        <Badge tone={urgent ? 'red' : 'navy'}>{total}{urgent ? ` · ${urgent} urgent` : ''}</Badge>
+        <ul className="flex min-w-0 flex-wrap gap-1.5" aria-label="Your queues">
+          {queues.map((q) => (
+            <li key={q.id}>
+              <Link to={q.to} className="inline-flex items-center gap-1 rounded-full border border-slate-200 px-2.5 py-0.5 text-xs text-slate-700 hover:border-primary-200 hover:bg-primary-50">
+                {q.label} <b className="text-slate-900">{q.items.length}</b>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} className="ml-auto inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-primary hover:bg-slate-50">
+          {open ? 'Hide' : 'Show items'} <ChevronDown className={clsx('h-3.5 w-3.5 transition-transform', open && 'rotate-180')} aria-hidden="true" />
+        </button>
+      </div>
+      {open && <MyWork title={title} compact limit={6} className="mt-2" />}
+    </section>
+  );
 }

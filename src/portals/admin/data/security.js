@@ -10,10 +10,10 @@ export const SECURITY_KPIS = {
 
 /** Last 14 days of security signals. */
 export const SECURITY_TREND = [
-  ['11 Sep', 96, 14, 2, 11], ['12 Sep', 88, 12, 1, 9], ['13 Sep', 54, 6, 0, 3], ['14 Sep', 49, 5, 1, 2],
-  ['15 Sep', 104, 17, 3, 14], ['16 Sep', 118, 15, 2, 16], ['17 Sep', 97, 11, 4, 12], ['18 Sep', 131, 19, 2, 15],
-  ['19 Sep', 126, 21, 5, 19], ['20 Sep', 61, 8, 1, 4], ['21 Sep', 58, 7, 0, 3], ['22 Sep', 122, 18, 3, 17],
-  ['23 Sep', 137, 20, 4, 21], ['24 Sep', 142, 23, 6, 18],
+  ['11 Nov', 96, 14, 2, 11], ['12 Nov', 88, 12, 1, 9], ['13 Nov', 54, 6, 0, 3], ['14 Nov', 49, 5, 1, 2],
+  ['15 Nov', 104, 17, 3, 14], ['16 Nov', 118, 15, 2, 16], ['17 Nov', 97, 11, 4, 12], ['18 Nov', 131, 19, 2, 15],
+  ['19 Nov', 126, 21, 5, 19], ['20 Nov', 61, 8, 1, 4], ['21 Nov', 58, 7, 0, 3], ['22 Nov', 122, 18, 3, 17],
+  ['23 Nov', 137, 20, 4, 21], ['24 Nov', 142, 23, 6, 18],
 ].map(([day, failedLogins, mfaFailures, ipAnomalies, privileged]) => ({ day, failedLogins, mfaFailures, ipAnomalies, privileged }));
 
 export const SECURITY_EVENTS = [

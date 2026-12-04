@@ -61,14 +61,14 @@ export function AccessDenied({ feature }) {
 /**
  * Route guard: the role must be able to read `feature`. Roles with read / export only see a
  * view-only banner above the page (hide it with banner={false}). On the role's own landing page
- * the page starts with the user's work queue.
+ * the page starts with the user's work queue (the executive dashboard places it below its headline figures).
  */
 export default function FeatureGuard({ feature, banner = true, children }) {
   const { can, readOnly } = useGovAccess();
   if (!can(feature, 'read')) return <AccessDenied feature={feature} />;
   return (
     <>
-      {feature !== 'adm.operations' && <LandingWork feature={feature} />}
+      {!['adm.operations', 'gov.dashboard'].includes(feature) && <LandingWork feature={feature} />}
       {banner && readOnly(feature) && <ViewOnlyBanner />}
       {children}
     </>

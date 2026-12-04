@@ -42,7 +42,7 @@ export function aggregateByRegion(townships) {
  * `regionTone(aggregate)`; `regionMetric(aggregate)` feeds the hover label. Clicking a region calls
  * `onRegionSelect(name)`. `dimmed(t)` leaves townships out of the roll-up (filters, regional scope).
  */
-export default function RegionMap({ townships, regionTone, regionMetric, onRegionSelect, selectedRegion, dimmed = () => false, height = 540 }) {
+export default function RegionMap({ townships, regionTone, regionMetric, onRegionSelect, selectedRegion, dimmed = () => false, height = 540, styleKey = '' }) {
   const geo = useRegionsGeo();
   const regions = useMemo(() => aggregateByRegion(townships.filter((t) => !dimmed(t))), [townships, dimmed]);
 
@@ -68,13 +68,14 @@ export default function RegionMap({ townships, regionTone, regionMetric, onRegio
     }
   };
 
-  const key = JSON.stringify(Object.values(regions).map((r) => [r.region, r.par30, r.borrowers])) + (selectedRegion ?? '');
+  const key = JSON.stringify(Object.values(regions).map((r) => [r.region, r.par30, r.borrowers])) + (selectedRegion ?? '') + styleKey;
   return (
-    <div className="relative overflow-hidden rounded-lg border border-slate-200" style={{ height }}>
+    <div className="cic-region-map relative overflow-hidden rounded-lg border border-slate-200" style={{ height }}>
       <MapContainer bounds={BOUNDS} zoomSnap={0.1} zoomDelta={0.5} scrollWheelZoom={false} className="h-full w-full" style={{ background: '#eef2f7' }} attributionControl={false}>
         <FitCountry />
         {geo && <GeoJSON key={key} data={geo} style={styleFor} onEachFeature={onEachRegion} />}
       </MapContainer>
+      <style>{'@media (prefers-reduced-motion: no-preference){.cic-region-map path.leaflet-interactive{transition:fill .35s ease,stroke-width .15s ease,fill-opacity .2s ease}}'}</style>
       <p className="pointer-events-none absolute bottom-1 right-2 z-[400] text-[11px] text-slate-500">Boundaries: geoBoundaries (CC BY 4.0)</p>
     </div>
   );

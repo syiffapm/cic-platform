@@ -2,7 +2,8 @@ import { useMemo } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { useStore } from '@/context/StoreContext';
 import { formatNumber } from '@/lib/format';
-import { Card, CardBody, CardHeader, ChartCard } from '@/components/ui';
+import { Card, CardBody, CardHeader } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { LENDING_AS_OF, REPORT_REQUESTS_MONTHLY } from '../../data/lending';
 import { C, axis, legend, tooltip } from '../../lib/chart';
 

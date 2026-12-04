@@ -27,3 +27,8 @@ export const GRIEVANCE_SLA_DAYS = 14;
 
 /** Published aggregates not held in the KPI dictionary (approved via GOV-18 before publishing). */
 export const TOWNSHIPS_COVERED = 238;
+/** All townships in Myanmar — denominator for the "townships reached" national target. */
+export const TOWNSHIPS_TOTAL = 330;
+
+/** Scope of the CIC registry (PUB-4) — shown on the home page and the MFI Directory. */
+export const SCOPE_STATEMENT = 'CIC holds loans from licensed microfinance institutions only. Bank loans are recorded separately, in the banking credit information system.';

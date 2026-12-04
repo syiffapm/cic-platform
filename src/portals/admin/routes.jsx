@@ -33,6 +33,7 @@ import ReportRequests from './pages/ReportRequests/ReportRequests';
 import ReportRequestDetail from './pages/ReportRequests/ReportRequestDetail';
 import Audit from './pages/Audit/Audit';
 import System from './pages/System/System';
+import ApiManagement from './pages/ApiManagement/ApiManagement';
 import Compliance from './pages/Compliance/Compliance';
 
 const g = (feature, el) => <FeatureGuard feature={feature}>{el}</FeatureGuard>;
@@ -77,6 +78,7 @@ export default function AdminRoutes() {
           <Route path="billing" element={g('adm.billing', <Billing />)} />
           <Route path="audit" element={g('adm.audit', <Audit />)} />
           <Route path="system" element={g('adm.system', <System />)} />
+          <Route path="api" element={g('adm.system', <ApiManagement />)} />
           <Route path="compliance" element={g('adm.compliance', <Compliance />)} />
           <Route path="*" element={<NotFound />} />
         </Route>

@@ -7,6 +7,7 @@ import { formatNumber } from '@/lib/format';
 import PageHero, { PageBody } from '../../components/PageHero';
 import { downloadCsv } from '../../lib/csv';
 import DataTableToggle from './DataTableToggle';
+import { RegistryOverview } from '../../components/RegistryStrip';
 
 const NAVY = 'hsl(214 45% 22%)';
 const TEAL = 'hsl(173 58% 39%)';
@@ -55,6 +56,8 @@ export default function StatisticsPage() {
         </div>
       </PageHero>
       <PageBody className="space-y-6">
+        <RegistryOverview />
+        <h2 className="pt-2 text-lg font-bold tracking-tight text-slate-900">Sector indicators</h2>
         <dl className="grid grid-cols-2 gap-4 lg:grid-cols-4">
           {tiles.map((k) => (
             <div key={k.id} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">

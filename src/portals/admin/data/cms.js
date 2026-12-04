@@ -87,10 +87,10 @@ export const CMS_ITEMS = [
     ['2026-11-08 17:45', 'Ko Zaw Lin', 'Submitted for review', { status: 'In review' }],
     ['2026-11-09 09:10', 'Daw Moe Moe', 'Approved and published'],
   ]),
-  seed({ id: 'CMS-N02', type: 'news', category: 'Consumer education', title: t('Borrower awareness week in Magway Region', 'မကွေးတိုင်းတွင် ချေးငွေယူသူ အသိပညာပေး ရက်သတ္တပတ်'), body: t('CIC staff will hold information sessions in Magway, Minbu and Pakokku from 1 to 5 December 2026.', 'CIC ဝန်ထမ်းများသည် အောက်တိုဘာ ၁ မှ ၅ ရက်အထိ မကွေး၊ မင်းဘူး၊ ပခုက္ကူတို့တွင် ဆွေးနွေးပွဲများ ပြုလုပ်မည်။'), status: 'Scheduled', scheduleAt: '2026-12-01T08:00', expiresAt: '2026-12-06', author: 'Ma Yamin', approver: 'Daw Moe Moe' }, [
+  seed({ id: 'CMS-N02', type: 'news', category: 'Consumer education', title: t('Borrower awareness week in Magway Region', 'မကွေးတိုင်းတွင် ချေးငွေယူသူ အသိပညာပေး ရက်သတ္တပတ်'), body: t('CIC staff will hold information sessions in Magway, Minbu and Pakokku from 1 to 5 December 2026.', 'CIC ဝန်ထမ်းများသည် ဒီဇင်ဘာ ၁ မှ ၅ ရက်အထိ မကွေး၊ မင်းဘူး၊ ပခုက္ကူတို့တွင် ဆွေးနွေးပွဲများ ပြုလုပ်မည်။'), status: 'Scheduled', scheduleAt: '2026-12-01T08:00', expiresAt: '2026-12-06', author: 'Ma Yamin', approver: 'Daw Moe Moe' }, [
     ['2026-11-19 10:30', 'Ma Yamin', 'Draft created', { status: 'Draft', scheduleAt: null }],
     ['2026-11-22 15:10', 'Ma Yamin', 'Set publish date', { status: 'In review' }],
-    ['2026-11-23 09:00', 'Daw Moe Moe', 'Approved — scheduled for 1 Oct 08:00'],
+    ['2026-11-23 09:00', 'Daw Moe Moe', 'Approved — scheduled for 1 Dec 08:00'],
   ]),
   seed({ id: 'CMS-F01', type: 'faq', category: 'Consumer education', title: t('Is my credit report free?'), body: t('Yes. Every borrower can view one report free of charge every 12 months. Additional copies cost 1,000 MMK.'), status: 'Published', author: 'Ma Yamin', approver: 'Daw Moe Moe', publishedAt: '2026-09-15' }, [
     ['2026-09-14 10:00', 'Ma Yamin', 'Draft created', { status: 'Draft', body: t('Yes, once a year.') }],
@@ -105,7 +105,7 @@ export const CMS_ITEMS = [
     ['2026-05-25 09:00', 'Ko Zaw Lin', 'Draft created', { status: 'Draft' }],
     ['2026-05-31 10:00', 'U Soe Paing', 'Approved and published'],
   ]),
-  seed({ id: 'CMS-B01', type: 'banner', category: 'Operations', title: t('Flood-affected townships: September cut-off extended', 'ရေဘေးသင့်မြို့နယ်များ၊ စက်တင်ဘာ နောက်ဆုံးရက် တိုးမြှင့်'), body: t('Institutions in Ayeyarwady flood areas may submit until 10 October without a late flag.', 'ဧရာဝတီ ရေဘေးသင့်ဒေသရှိ အဖွဲ့များ အောက်တိုဘာ ၁၀ ရက်အထိ တင်သွင်းနိုင်သည်။'), status: 'Archived', expiresAt: '2026-11-20', pinned: false, author: 'Ma Yamin', approver: 'Daw Moe Moe', publishedAt: '2026-11-05' }, [
+  seed({ id: 'CMS-B01', type: 'banner', category: 'Operations', title: t('Flood-affected townships: November cut-off extended', 'ရေဘေးသင့်မြို့နယ်များ၊ နိုဝင်ဘာ နောက်ဆုံးရက် တိုးမြှင့်'), body: t('Institutions in Ayeyarwady flood areas may submit until 10 December without a late flag.', 'ဧရာဝတီ ရေဘေးသင့်ဒေသရှိ အဖွဲ့များ ဒီဇင်ဘာ ၁၀ ရက်အထိ တင်သွင်းနိုင်သည်။'), status: 'Archived', expiresAt: '2026-11-20', pinned: false, author: 'Ma Yamin', approver: 'Daw Moe Moe', publishedAt: '2026-11-05' }, [
     ['2026-11-04 16:00', 'Ma Yamin', 'Draft created', { status: 'Draft', pinned: true }],
     ['2026-11-05 08:00', 'Daw Moe Moe', 'Approved and published', { status: 'Published', pinned: true }],
     ['2026-11-20 00:00', 'System', 'Auto-expired and archived'],
@@ -117,7 +117,7 @@ export const CMS_ITEMS = [
   ]),
   seed({ id: 'CMS-T01', type: 'statistic', category: 'Statistics', title: t('Sector at a glance', 'ကဏ္ဍ အကျဉ်းချုပ်'), body: t('12 reporting institutions · 2.41 million borrowers · 1.39 trillion MMK gross portfolio · PAR30 3.2% (as of 31 Oct 2026).', 'အစီရင်ခံအဖွဲ့ ၁၂ ခု · ချေးငွေယူသူ ၂.၄၁ သန်း · PAR30 ၃.၂%'), status: 'Published', author: 'Ko Zaw Lin', approver: 'Daw Moe Moe', publishedAt: '2026-11-05', mmUpdatedAt: '2026-11-05 09:00', enUpdatedAt: '2026-11-05 09:00' }, [
     ['2026-10-05 09:00', 'Ko Zaw Lin', 'July figures', { body: t('12 reporting institutions · 2.38 million borrowers · PAR30 3.4% (as of 30 Sep 2026).', 'အစီရင်ခံအဖွဲ့ ၁၂ ခု · PAR30 ၃.၄%') }],
-    ['2026-11-05 09:00', 'Ko Zaw Lin', 'August figures', { status: 'In review' }],
+    ['2026-11-05 09:00', 'Ko Zaw Lin', 'October figures', { status: 'In review' }],
     ['2026-11-05 11:30', 'Daw Moe Moe', 'Approved and published'],
   ]),
   seed({ id: 'CMS-G01', type: 'glossary', category: 'Consumer education', title: t('PAR30 (portfolio at risk, 30 days)', 'PAR30 (ရက် ၃၀ အန္တရာယ်ရှိ ချေးငွေ)'), body: t('The share of outstanding loan balance with at least one instalment more than 30 days overdue, including restructured loans.', 'ရက် ၃၀ ကျော် ပေးချေရန် ကျန်ရှိသော ချေးငွေလက်ကျန် အချိုး။'), status: 'Published', author: 'Ko Zaw Lin', approver: 'Daw Moe Moe', publishedAt: '2026-10-02', enUpdatedAt: '2026-11-18 10:00', mmUpdatedAt: '2026-10-01 10:00' }, [

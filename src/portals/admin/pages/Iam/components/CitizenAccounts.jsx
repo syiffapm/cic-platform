@@ -53,7 +53,7 @@ export default function CitizenAccounts() {
     { key: 'nrcMasked', header: 'NRC', render: (a) => <span className="font-mono text-xs">{a.nrcMasked}</span> },
     { key: 'phoneMasked', header: 'Phone', render: (a) => <span className="font-mono text-xs">{a.phoneMasked}</span> },
     { key: 'township', header: 'Township', render: (a) => <span className="text-xs">{a.township}{a.region ? `, ${a.region}` : ''}</span> },
-    { key: 'verifiedVia', header: 'Verification', render: (a) => <span className="text-xs text-slate-600">{a.verifiedVia}</span> },
+    { key: 'verifiedVia', header: 'Verification', render: (a) => <span className="text-xs text-slate-600">{String(a.verifiedVia ?? '').replace(/NRC \+ selfie eKYC/, 'Identity verification (NRC + selfie)').replace(/\be?KYC\b/g, 'Identity verification')}</span> },
     { key: 'lastLogin', header: 'Last sign-in', sortable: true, className: 'whitespace-nowrap text-xs' },
     { key: 'status', header: 'Status', sortable: true, render: (a) => (
       <div className="space-y-1">
@@ -77,7 +77,7 @@ export default function CitizenAccounts() {
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label={`Citizen accounts (+${formatNumber(CITIZEN_OPS.newThisWeek + liveNew)} this week)`} value={formatNumber(CITIZEN_OPS.totalAccounts + liveNew)} icon={Users} tone="navy" definition="Borrower portal accounts, verified and pending, excluding closed accounts." asOf={CITIZEN_AS_OF} />
-        <StatCard label="Pending verification" value={formatNumber(CITIZEN_OPS.pendingVerification)} icon={Fingerprint} tone="warm" definition="Registrations waiting for eKYC review or a walk-in identity check." asOf={CITIZEN_AS_OF} />
+        <StatCard label="Pending verification" value={formatNumber(CITIZEN_OPS.pendingVerification)} icon={Fingerprint} tone="warm" definition="Registrations waiting for identity verification review or a walk-in identity check." asOf={CITIZEN_AS_OF} />
         <StatCard label="Locked" value={formatNumber(CITIZEN_OPS.locked)} icon={Lock} tone="red" definition="Accounts locked after 5 failed sign-ins or OTP attempts. Unlock needs a second approver." asOf={CITIZEN_AS_OF} />
         <StatCard label="Needing attention (listed)" value={all.filter((a) => a.status !== 'Active').length} icon={UserCheck} tone="violet" definition="Accounts in the list below that are locked or pending verification." asOf={CITIZEN_AS_OF} />
       </div>

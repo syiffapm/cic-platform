@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Building2, LayoutGrid, List, MapPin, Search } from 'lucide-react';
+import { Building2, Info, LayoutGrid, List, MapPin, Search } from 'lucide-react';
 import { EmptyState, Select } from '@/components/ui';
 import { useStore } from '@/context/StoreContext';
 import { useI18n } from '@/i18n/I18nContext';
@@ -9,6 +9,7 @@ import { formatNumber } from '@/lib/format';
 import PageHero, { PageBody } from '../../components/PageHero';
 import LicenceBadge from '../../components/LicenceBadge';
 import { readLocal, writeLocal } from '../../lib/storage';
+import { SCOPE_STATEMENT } from '../../data/site';
 
 const STATUSES = ['Licensed', 'Under Review', 'Suspended', 'Revoked'];
 
@@ -61,6 +62,10 @@ export default function DirectoryPage() {
         </form>
       </PageHero>
       <PageBody>
+        <p className="mb-4 flex items-start gap-2 rounded-lg border border-primary-100 bg-primary-50 p-3 text-xs text-slate-700">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+          <span>{SCOPE_STATEMENT} This directory lists microfinance institutions only.</span>
+        </p>
         <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-end">
           <div className="grid flex-1 gap-3 sm:grid-cols-3">
             <Select label="Region / State" value={region} onChange={(e) => setParam('region', e.target.value)} placeholder="All regions" options={regions} />

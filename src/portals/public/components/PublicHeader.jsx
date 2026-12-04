@@ -17,6 +17,7 @@ export const NAV = [
   { to: '/how-it-works', key: 'howItWorks', label: 'How it works' },
   { to: '/verify', key: 'verify' },
   { to: '/help', key: 'help' },
+  { to: '/developers', key: 'developers', label: 'For institutions' },
 ];
 
 function SearchBox({ className, onDone }) {

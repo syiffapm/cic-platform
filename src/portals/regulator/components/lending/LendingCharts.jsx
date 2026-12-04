@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { ChartCard } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { formatNumber } from '@/lib/format';
 import { LENDING_AS_OF } from '../../data/lending';
 import { C, axis, axisLabel, legend, tooltip } from '../../lib/chart';
@@ -39,7 +39,7 @@ export function ChannelChart({ data }) {
 
 export function ApprovalChart({ data }) {
   return (
-    <ChartCard title="Approval rate" subtitle="Approved ÷ decided applications — all applicants vs applicants already holding ≥ 3 active loans" asOf={LENDING_AS_OF} height={280}>
+    <ChartCard title="Approval rate — reported by institutions" subtitle="Approved ÷ decided applications, as reported by institutions — all applicants vs applicants already holding ≥ 3 active loans" asOf={LENDING_AS_OF} height={280}>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={margin}>
           <CartesianGrid stroke={C.grid} vertical={false} />
@@ -75,7 +75,7 @@ export function DecisionTimeChart({ data }) {
 
 export function DeclineReasonsChart({ data }) {
   return (
-    <ChartCard title="Why applications are declined" subtitle="Reason given by the MFI (anonymised counts)" asOf={LENDING_AS_OF} height={260}>
+    <ChartCard title="Why applications are declined" subtitle="Reason given by the institution (reported by institutions; anonymised counts)" asOf={LENDING_AS_OF} height={260}>
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ top: 0, right: 24, left: 8, bottom: 16 }}>
           <CartesianGrid stroke={C.grid} horizontal={false} />

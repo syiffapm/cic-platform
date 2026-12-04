@@ -1,4 +1,4 @@
-import { Bell, ClipboardList, Eye, FileCheck2, FileSearch, FileText, Gavel, HandCoins, Home, PlusCircle, UserCircle } from 'lucide-react';
+import { Bell, Bot, ClipboardList, Eye, FileCheck2, FileSearch, FileText, Gavel, HandCoins, Home, PlusCircle, UserCircle } from 'lucide-react';
 
 /** Borrower Self-Service sidebar (labels mirror i18n keys borrower.nav.*). */
 export const borrowerNav = (t, { openDisputes = 0, unreadAlerts = 0, openApplications = 0, reportRequests = 0 } = {}) => [
@@ -22,6 +22,7 @@ export const borrowerNav = (t, { openDisputes = 0, unreadAlerts = 0, openApplica
   {
     label: 'Help & rights',
     items: [
+      { to: '/borrower/advisor', label: 'Money advisor', icon: Bot },
       { to: '/borrower/disputes', label: t('borrower.nav.disputes'), icon: Gavel, badge: openDisputes || null },
       { to: '/borrower/data-requests', label: t('borrower.nav.requests'), icon: ClipboardList },
       { to: '/borrower/alerts', label: t('borrower.nav.alerts'), icon: Bell, badge: unreadAlerts || null },

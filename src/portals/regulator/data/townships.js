@@ -1,5 +1,5 @@
 /**
- * Township-level aggregates from the DWH (anonymised). Drives the executive heat-map (GOV-01),
+ * Township-level aggregates from the data warehouse (anonymised). Drives the executive heat-map (GOV-01),
  * over-indebtedness monitor (GOV-09) and census map (GOV-14).
  * borrowers in persons; portfolio in MMK billions; avgLoan in MMK; womenPct share of borrowers.
  * lat/lng place each township on the regional map.
@@ -36,7 +36,7 @@ export const TOWNSHIP_REGIONS = [...new Set(TOWNSHIP_STATS.map((t) => t.region))
 
 /** Census refresh schedule (GOV-14). */
 export const CENSUS_SCHEDULE = [
-  { dataset: 'Township outreach (borrowers, portfolio)', source: 'Credit registry → DWH', frequency: 'Monthly, 10th', lastRefresh: '2026-11-10 02:15', nextRefresh: '2026-12-10 02:00' },
+  { dataset: 'Township outreach (borrowers, portfolio)', source: 'Credit registry → data warehouse', frequency: 'Monthly, 10th', lastRefresh: '2026-11-10 02:15', nextRefresh: '2026-12-10 02:00' },
   { dataset: 'Gender split', source: 'Identity resolution', frequency: 'Monthly, 10th', lastRefresh: '2026-11-10 02:40', nextRefresh: '2026-12-10 02:30' },
   { dataset: 'Population denominators', source: 'DoP Census 2024 projection', frequency: 'Annual', lastRefresh: '2026-04-01 00:00', nextRefresh: '2027-02-01 00:00' },
   { dataset: 'Township boundaries', source: 'MIMU P-codes v9.4', frequency: 'On change', lastRefresh: '2026-01-18 10:00', nextRefresh: '—' },

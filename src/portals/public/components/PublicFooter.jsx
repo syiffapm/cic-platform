@@ -8,6 +8,7 @@ import NewsletterForm from './NewsletterForm';
 const SITEMAP = [
   { title: 'Services', links: [['/services', 'Service catalogue'], ['/my-credit', 'Check my credit report'], ['/how-it-works', 'How it works'], ['/services/dispute-correction', 'Dispute & correction'], ['/verify', 'Verify a report']] },
   { title: 'Information', links: [['/mfi-directory', 'MFI Directory'], ['/announcements', 'Announcements'], ['/publications', 'Publications'], ['/statistics', 'Statistics']] },
+  { title: 'Institutions', links: [['/developers', 'For institutions & developers'], ['/developers#api', 'API reference'], ['/developers#sandbox', 'Sandbox onboarding'], ['/developers#tariff', 'Tariff']] },
   { title: 'Help', links: [['/help', 'FAQ'], ['/help#contact', 'Contact helpdesk'], ['/help/grievance', 'Feedback & complaints']] },
 ];
 
@@ -24,7 +25,7 @@ export default function PublicFooter({ onCookieSettings }) {
           <p className="mt-4 max-w-sm text-xs leading-relaxed text-primary-100">{t('public.heroSubtitle')}</p>
           <div className="mt-6"><NewsletterForm /></div>
         </div>
-        <nav aria-label="Sitemap" className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">
+        <nav aria-label="Sitemap" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
           {SITEMAP.map((col) => (
             <div key={col.title}>
               <h3 className="text-xs font-semibold uppercase tracking-wider text-warm">{col.title}</h3>

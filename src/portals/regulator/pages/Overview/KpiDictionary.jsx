@@ -6,9 +6,9 @@ import { downloadCsv } from '../../lib/util';
 
 /** Governance metadata kept alongside the shared dictionary (G13). */
 const META = {
-  coverage: { owner: 'FRD Supervision Unit', lineage: 'Batch receipts → cut-off calendar → licensed MFIs → DWH fact_submission' },
-  borrowers: { owner: 'CIC Data Steward', lineage: 'Loan records → identity resolution golden ID → DWH dim_borrower' },
-  portfolio: { owner: 'FRD Statistics', lineage: 'Loan records → outstanding principal → DWH fact_loan_month' },
+  coverage: { owner: 'FRD Supervision Unit', lineage: 'Batch receipts → cut-off calendar → licensed MFIs → data warehouse fact_submission' },
+  borrowers: { owner: 'CIC Data Steward', lineage: 'Loan records → identity resolution golden ID → data warehouse dim_borrower' },
+  portfolio: { owner: 'FRD Statistics', lineage: 'Loan records → outstanding principal → data warehouse fact_loan_month' },
   par30: { owner: 'FRD Statistics', lineage: 'fact_loan_month.dpd ≥ 30 → Σ outstanding ÷ gross portfolio' },
   npl: { owner: 'FRD Statistics', lineage: 'fact_loan_month.classification = NPL (Directive 1/2024) → ratio' },
   multi: { owner: 'Policy & Research', lineage: 'Golden borrower ID → count active loans across tenants ≥ 3' },

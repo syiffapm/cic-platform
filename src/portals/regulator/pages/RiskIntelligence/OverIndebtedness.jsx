@@ -8,7 +8,8 @@ import { formatMMK, formatNumber } from '@/lib/format';
 import { usePermissions } from '@/lib/rbac';
 import { ScopeChip } from '@/portals/government/components/FeatureGuard';
 import { useRegionScope } from '@/portals/government/lib/access';
-import { Alert, Badge, Button, Card, CardBody, CardHeader, ChartCard, DataTable, EmptyState, PageHeader, Select, StatCard, useToast } from '@/components/ui';
+import { Alert, Badge, Button, Card, CardBody, CardHeader, DataTable, EmptyState, PageHeader, Select, StatCard, useToast, Term } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import DrilldownModal from '../../components/risk/DrilldownModal';
 import { TOWNSHIP_STATS } from '../../data/townships';
 import { borrowerRowsFor } from '../../data/riskData';
@@ -81,7 +82,7 @@ export default function OverIndebtedness() {
     <div>
       <PageHeader
         title="Over-indebtedness monitor"
-        subtitle={`Borrowers with ≥ 3 active loans across MFIs or debt-to-income above the threshold, by township. Aggregates only; borrower-level access requires a logged justification. As of ${AS_OF}.`}
+        subtitle={<><Term id="overIndebted">Over-indebted</Term> borrowers (3 or more active loans, or repayments above half of income), by township. Aggregates only; borrower-level access requires a logged justification. As of {AS_OF}.</>}
         actions={<ScopeChip />}
       />
       <Card className="mb-6">

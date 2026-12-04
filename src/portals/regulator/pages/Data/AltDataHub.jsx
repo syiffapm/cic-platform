@@ -1,6 +1,7 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { FileSignature } from 'lucide-react';
-import { Alert, Badge, Card, CardHeader, ChartCard, DataTable, PageHeader, StatCard, Toggle } from '@/components/ui';
+import { Alert, Badge, Card, CardHeader, DataTable, PageHeader, StatCard, Toggle } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { ALT_DATA_COVERAGE, ALT_DATA_SOURCES } from '../../data/riskData';
 import { C, axis, axisLabel, legend, tooltip } from '../../lib/chart';
 

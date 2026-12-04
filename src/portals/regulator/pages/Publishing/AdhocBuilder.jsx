@@ -3,7 +3,8 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { useStore } from '@/context/StoreContext';
 import { AS_OF } from '@/data/kpis';
 import { formatNumber } from '@/lib/format';
-import { Alert, Card, CardBody, ChartCard, DataTable, PageHeader, Select, Tabs } from '@/components/ui';
+import { Alert, Card, CardBody, DataTable, PageHeader, Select, Tabs } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { ExportButtons } from '../../components/common';
 import { TOWNSHIP_STATS } from '../../data/townships';
 import { C, axis, axisLabel, tooltip } from '../../lib/chart';
@@ -27,7 +28,7 @@ function aggregate(rows, key, metric) {
   return Object.values(groups).map((g) => ({ name: g.name, value: METRICS[metric].agg === 'sum' ? g.sum : g.sum / (g.w || 1) })).sort((a, b) => b.value - a.value);
 }
 
-/** Ad-hoc report builder on anonymised DWH aggregates (GOV-17, P2). */
+/** Ad-hoc report builder on anonymised data warehouse aggregates (GOV-17, P2). */
 export default function AdhocBuilder() {
   const { institutions } = useStore();
   const [dim, setDim] = useState('region');
@@ -48,7 +49,7 @@ export default function AdhocBuilder() {
     <div>
       <PageHeader
         title="Ad-hoc report builder"
-        subtitle="Pick a dimension, metric and filter; results come from anonymised DWH aggregates with small-cell suppression (cells < 10 borrowers hidden)."
+        subtitle="Pick a dimension, metric and filter; results come from anonymised data warehouse aggregates with small-cell suppression (cells < 10 borrowers hidden)."
         actions={<ExportButtons onCsv={() => downloadCsv(`adhoc-${dim}-${metric}.csv`, data.map((d) => ({ [DIMENSIONS[dim]]: d.name, [m.label]: round(d.value, 2) })))} />}
       />
       <Alert tone="info" className="mb-6" title="Anonymised warehouse only">Queries run only on the anonymised warehouse; no borrower-level rows are reachable from this builder.</Alert>

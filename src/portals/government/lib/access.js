@@ -52,7 +52,7 @@ export function useRegionScope() {
   }, [regions, institutions]);
 }
 
-const EXTRA_PATHS = [['/gov/analytics', 'gov.reports']];
+const EXTRA_PATHS = [['/gov/analytics', 'gov.reports'], ['/gov/admin/api', 'adm.system']];
 
 /** Feature id that owns a Government Portal path (longest matching feature path wins). */
 export function featureForPath(pathname = '') {

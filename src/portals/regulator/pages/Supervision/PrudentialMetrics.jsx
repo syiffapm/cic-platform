@@ -5,14 +5,15 @@ import { AS_OF } from '@/data/kpis';
 import { useStore } from '@/context/StoreContext';
 import { ScopeChip } from '@/portals/government/components/FeatureGuard';
 import { useRegionScope } from '@/portals/government/lib/access';
-import { Card, CardBody, CardHeader, ChartCard, DataTable, PageHeader, Select, Tabs } from '@/components/ui';
+import { Card, CardBody, CardHeader, DataTable, PageHeader, Select, Tabs, Term } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { PRUDENTIAL, MONTHS_12 } from '../../data/supervision';
 import { C, axis, axisLabel, legend, tooltip } from '../../lib/chart';
 import { median, round } from '../../lib/util';
 
 const METRICS = [
   { id: 'npl', label: 'NPL ratio', unit: '%', higherIsWorse: true, def: 'Non-performing loans ÷ gross portfolio' },
-  { id: 'par30', label: 'PAR30', unit: '%', higherIsWorse: true, def: 'Loans ≥ 30 DPD ÷ gross portfolio' },
+  { id: 'par30', label: 'PAR30', unit: '%', higherIsWorse: true, def: 'Loans 30+ days late ÷ gross portfolio' },
   { id: 'ldr', label: 'Loan-to-deposit', unit: '%', higherIsWorse: true, def: 'Gross loans ÷ client savings' },
   { id: 'concentration', label: 'Concentration', unit: '%', higherIsWorse: true, def: 'Top-20 borrower exposure ÷ portfolio' },
 ];
@@ -46,7 +47,7 @@ export default function PrudentialMetrics() {
   const cols = [
     { key: 'short', header: 'MFI', sortable: true, render: (r) => <span className="font-semibold text-slate-900">{r.short}</span> },
     { key: 'tier', header: 'Tier', sortable: true },
-    ...METRICS.map((x) => ({ key: x.id, header: x.label, sortable: true, className: 'text-right', render: (r) => <span className="tabular-nums">{r[x.id]}%</span> })),
+    ...METRICS.map((x) => ({ key: x.id, header: ['par30', 'npl'].includes(x.id) ? <Term id={x.id}>{x.label}</Term> : x.label, sortable: true, className: 'text-right', render: (r) => <span className="tabular-nums">{r[x.id]}%</span> })),
   ];
 
   return (

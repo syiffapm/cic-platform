@@ -18,9 +18,9 @@ const weighted = (rows, key, w = 'portfolio') => {
 /**
  * Applies the Overview filter bar (GOV-02) to sector aggregates. Region scales via township shares,
  * tier/product via the Institution Master; the two shares combine multiplicatively (independence
- * assumption acceptable for the prototype — the DWH answers this with a real cube query).
+ * assumption acceptable for the prototype — the data warehouse answers this with a real aggregate query).
  */
-export default function useExecutiveData(filters) {
+export default function useExecutiveData(filters, scopeRegions = null) {
   const { institutions, disputes } = useStore();
   const { alerts } = useRegulator();
 
@@ -29,18 +29,21 @@ export default function useExecutiveData(filters) {
     const totalPortfolio = active.reduce((s, i) => s + i.portfolio, 0);
 
     const instMatch = active.filter((i) => (!filters.tier || i.tier === filters.tier) && (!filters.product || i.products.includes(filters.product)));
-    const scopeInst = instMatch.filter((i) => !filters.region || i.region === filters.region || i.tier === 'Tier 1');
+    // Regional roles only ever see institutions headquartered in their assigned regions.
+    const inScope = (region) => !scopeRegions || scopeRegions.includes(region);
+    const scopeInst = instMatch.filter((i) => inScope(i.region) && (!filters.region || i.region === filters.region || (!scopeRegions && i.tier === 'Tier 1')));
     const instShare = instMatch.reduce((s, i) => s + i.portfolio, 0) / totalPortfolio;
 
-    const towns = TOWNSHIP_STATS.filter((t) => !filters.region || t.region === filters.region);
+    const towns = TOWNSHIP_STATS.filter((t) => inScope(t.region) && (!filters.region || t.region === filters.region));
+    const regional = !!filters.region || !!scopeRegions;
     const townTotal = TOWNSHIP_STATS.reduce((s, t) => s + t.portfolio, 0);
     const regionShare = towns.reduce((s, t) => s + t.portfolio, 0) / townTotal;
     const share = instShare * regionShare;
 
     const instPar = weighted(instMatch, 'par30');
     const townPar = weighted(towns, 'par30');
-    const par30Raw = filters.region && (filters.tier || filters.product) ? (instPar + townPar) / 2 : filters.region ? townPar : instMatch.length ? instPar : 0;
-    const par30 = round(filters.region || filters.tier || filters.product ? par30Raw : kv('par30'));
+    const par30Raw = regional && (filters.tier || filters.product) ? (instPar + townPar) / 2 : regional ? townPar : instMatch.length ? instPar : 0;
+    const par30 = round(regional || filters.tier || filters.product ? par30Raw : kv('par30'));
     const nplRatio = kv('npl') / kv('par30');
 
     const scopeIds = new Set(scopeInst.map((i) => i.id));
@@ -67,7 +70,7 @@ export default function useExecutiveData(filters) {
 
     const byArea = filters.region
       ? towns.map((t) => ({ name: t.name, portfolio: round(t.portfolio * instShare), par30: t.par30 }))
-      : PORTFOLIO_BY_REGION.map((r) => ({ name: r.region, portfolio: Math.round(r.portfolio * instShare), par30: r.par30 }));
+      : PORTFOLIO_BY_REGION.filter((r) => inScope(r.region)).map((r) => ({ name: r.region, portfolio: Math.round(r.portfolio * instShare), par30: r.par30 }));
 
     const topRisk = [...scopeInst].sort((a, b) => b.par30 - a.par30).slice(0, 6);
 
@@ -84,6 +87,6 @@ export default function useExecutiveData(filters) {
       sla[d.status === 'Escalated' || s.key === 'breached' ? 'breached' : s.key === 'risk' ? 'risk' : 'ok'] += 1;
     });
 
-    return { kpis, trend, byArea, topRisk, alertSummary, sla, towns, share };
-  }, [institutions, disputes, alerts, filters]);
+    return { kpis, trend, byArea, topRisk, alertSummary, sla, towns, share, scopeInst, scopeIds, alertsOpen: scopedAlerts.filter((a) => a.status !== 'Case open').length };
+  }, [institutions, disputes, alerts, filters, scopeRegions]);
 }

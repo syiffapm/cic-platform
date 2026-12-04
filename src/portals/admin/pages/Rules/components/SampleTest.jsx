@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { PlayCircle } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Button, Card, CardBody, CardHeader, ChartCard, Select } from '@/components/ui';
+import { Button, Card, CardBody, CardHeader, Select } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { formatNumber } from '@/lib/format';
 import { useAdmin } from '../../../lib/useAdmin';
 import { nowStamp } from '../../../lib/time';

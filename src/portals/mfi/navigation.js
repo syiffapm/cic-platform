@@ -12,6 +12,7 @@ export const ROUTE_FEATURES = {
   'credit/records': 'mfi.monitoring',
   'credit/overdue': 'mfi.monitoring',
   'credit/applications': 'mfi.applications',
+  'credit/disbursements': 'mfi.applications',
   'applications/:id': 'mfi.applications',
   'credit/inquiry': 'mfi.inquiry',
   'credit/batch': 'mfi.batchInquiry',
@@ -23,6 +24,7 @@ export const ROUTE_FEATURES = {
   'disputes/:disputeId': 'mfi.disputes',
   monitoring: 'mfi.monitoring',
   'institution/users': 'mfi.users',
+  'institution/integration': 'mfi.apiKeys',
   'institution/api-keys': 'mfi.apiKeys',
   'institution/billing': 'mfi.billing',
   'institution/audit': 'mfi.audit',
@@ -34,6 +36,7 @@ export const ROUTE_FEATURES = {
 /** Pages of the "Credit & Lending" item (the sidebar lists them; the index route opens the first readable one). */
 export const CREDIT_TABS = [
   { to: '/mfi/credit/applications', label: 'Loan applications', feature: 'mfi.applications' },
+  { to: '/mfi/credit/disbursements', label: 'Disbursement reporting', feature: 'mfi.applications' },
   { to: '/mfi/credit/inquiry', label: 'Credit inquiry', feature: 'mfi.inquiry' },
   { to: '/mfi/credit/batch', label: 'Batch inquiry', feature: 'mfi.batchInquiry' },
   { to: '/mfi/credit/unlocked', label: 'Unlocked reports', feature: 'mfi.inquiry' },
@@ -45,8 +48,11 @@ export const SUBMISSION_TABS = [
   { to: '/mfi/submissions/calendar', label: 'Calendar', feature: 'mfi.calendar' },
 ];
 
-/** Sidebar config; badges are passed in from live counts. Parent items open to show their pages. */
-export function buildNav({ openApplications = 0, openDisputes = 0, newAlerts = 0, unreadNotices = 0, awaitingApproval = 0, pendingTasks = 0 } = {}, can = () => false) {
+/**
+ * Sidebar config; badges are passed in from live counts. Every parent group starts expanded (`defaultOpen`)
+ * so the badges are visible; a group the user collapses stays collapsed (remembered by PortalLayout).
+ */
+export function buildNav({ openApplications = 0, pendingDisbursements = 0, openDisputes = 0, newAlerts = 0, unreadNotices = 0, awaitingApproval = 0, pendingTasks = 0 } = {}, can = () => false) {
   const items = [
     {
       label: 'Dashboard', icon: LayoutDashboard,
@@ -57,9 +63,10 @@ export function buildNav({ openApplications = 0, openDisputes = 0, newAlerts = 0
       ],
     },
     {
-      label: 'Credit & Lending', icon: ClipboardList, badge: openApplications || null,
+      label: 'Credit & Lending', icon: ClipboardList, badge: (openApplications + pendingDisbursements) || null,
       children: [
         { to: '/mfi/credit/applications', label: 'Loan Applications', feature: 'mfi.applications', badge: openApplications || null },
+        { to: '/mfi/credit/disbursements', label: 'Disbursements', feature: 'mfi.applications', badge: pendingDisbursements || null },
         { to: '/mfi/credit/inquiry', label: 'Credit Inquiry', feature: 'mfi.inquiry' },
         { to: '/mfi/credit/batch', label: 'Batch Inquiry', feature: 'mfi.batchInquiry' },
         { to: '/mfi/credit/unlocked', label: 'Unlocked Reports', feature: 'mfi.inquiry' },
@@ -86,7 +93,7 @@ export function buildNav({ openApplications = 0, openDisputes = 0, newAlerts = 0
       label: 'Institution', icon: Building2,
       children: [
         { to: '/mfi/institution/users', label: 'Users & Roles', feature: 'mfi.users' },
-        { to: '/mfi/institution/api-keys', label: 'API Keys & Webhooks', feature: 'mfi.apiKeys' },
+        { to: '/mfi/institution/integration', label: 'Integration', feature: 'mfi.apiKeys' },
         { to: '/mfi/institution/billing', label: 'Usage & Billing', feature: 'mfi.billing' },
         { to: '/mfi/institution/audit', label: 'Audit Trail', feature: 'mfi.audit' },
       ],
@@ -100,7 +107,7 @@ export function buildNav({ openApplications = 0, openDisputes = 0, newAlerts = 0
       ],
     },
   ]
-    .map((i) => ({ ...i, children: i.children.filter((c) => can(c.feature, 'read')) }))
+    .map((i) => ({ ...i, defaultOpen: true, children: i.children.filter((c) => can(c.feature, 'read')) }))
     .filter((i) => i.children.length);
   return [{ label: 'Member workspace', static: true, items }];
 }

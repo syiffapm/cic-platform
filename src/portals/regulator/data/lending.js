@@ -1,5 +1,5 @@
 /**
- * Lending activity aggregates (DWH monthly cube, cut-off last day of month). Sector-wide counts of
+ * Lending activity aggregates (data warehouse monthly aggregates, cut-off last day of month). Sector-wide counts of
  * loan applications reported by MFIs and made through the Borrower portal. No borrower-level rows.
  */
 export const LENDING_AS_OF = '31 Oct 2026';
@@ -61,7 +61,7 @@ export const DISBURSED_BY_MFI = {
 /** How citizen accounts were verified at registration (share of all accounts). */
 export const VERIFICATION_SPLIT = [
   { method: 'OTP to phone on record at an MFI', pct: 58 },
-  { method: 'NRC + selfie eKYC', pct: 34 },
+  { method: 'Identity verification for self-service (NRC + selfie)', pct: 34 },
   { method: 'In person at a CIC help desk', pct: 8 },
 ];
 

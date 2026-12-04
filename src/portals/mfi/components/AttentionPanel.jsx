@@ -1,25 +1,20 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import clsx from 'clsx';
-import { AlertOctagon, Banknote, ChevronRight, ClipboardList, FileStack, Megaphone, MessageSquareWarning, CheckCircle2, UserCheck } from 'lucide-react';
-import { Badge, Button, Card, CardHeader } from '@/components/ui';
+import { AlertOctagon, CheckCircle2 } from 'lucide-react';
+import { Button, Card, CardHeader } from '@/components/ui';
 import { useStore } from '@/context/StoreContext';
 import { useI18n } from '@/i18n/I18nContext';
 import { formatMMK, slaDaysLeft } from '@/lib/format';
 import { useMfi, useTenant } from './MfiState';
 import { OPEN } from './disputeUtils';
 import { OPEN_STATUSES, decisionSla } from './applications/appUtils';
+import { FeedItem, toStatus } from './dashboard/FeedCard';
+import useDisbursements from './useDisbursements';
 
 const SHOW = 6;
-const KIND = {
-  application: { icon: ClipboardList, label: 'Loan application' },
-  second: { icon: UserCheck, label: 'Second approval' },
-  disburse: { icon: Banknote, label: 'Ready to disburse' },
-  batch: { icon: FileStack, label: 'Batch sign-off' },
-  resubmit: { icon: FileStack, label: 'Batch to fix' },
-  dispute: { icon: MessageSquareWarning, label: 'Dispute' },
-  notice: { icon: Megaphone, label: 'Mandatory notice' },
-};
+/** Attention kind → feed category (icon and tint). */
+const KIND = { application: 'application', second: 'approval', disburse: 'disbursement', report24: 'disbursement', batch: 'monthly', resubmit: 'monthly', dispute: 'dispute', notice: 'notice' };
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
@@ -41,6 +36,7 @@ export function useAttentionItems() {
   const { batches, reads } = useMfi();
   const { disputes, loanApplications, announcementsFor } = useStore();
   const { bi } = useI18n();
+  const disb = useDisbursements();
 
   return useMemo(() => {
     const items = [];
@@ -51,8 +47,8 @@ export function useAttentionItems() {
         const { due, left } = decisionSla(a);
         if (left > 1) return;
         items.push({
-          id: a.id, kind: 'application', left, badge: urgency(left, 'working day'), to: `/mfi/applications/${a.id}`,
-          title: `${a.applicant.name} · ${formatMMK(a.amount)}`, detail: `${a.id} · ${a.status} · decide by ${due}`, cta: 'Decide',
+          id: a.id, kind: 'application', left, badge: urgency(left, 'working day'), to: `/mfi/applications/${a.id}`, at: a.submittedAt,
+          title: a.applicant.name, amount: formatMMK(a.amount), detail: `${a.id} · ${a.status} · decide by ${due}`, cta: 'Decide',
         });
       });
     }
@@ -60,14 +56,25 @@ export function useAttentionItems() {
       apps.filter((a) => a.pendingApproval && a.pendingApproval.makerId !== user?.id).forEach((a) => {
         const { left } = decisionSla(a);
         items.push({
-          id: `${a.id}-2nd`, kind: 'second', left, badge: urgency(left, 'working day'), to: `/mfi/applications/${a.id}`,
-          title: `${a.applicant.name} · ${formatMMK(a.pendingApproval.approvedAmount)}`, detail: `${a.id} · recommended by ${a.pendingApproval.by}`, cta: 'Review',
+          id: `${a.id}-2nd`, kind: 'second', left, badge: urgency(left, 'working day'), to: `/mfi/applications/${a.id}`, at: a.pendingApproval.at,
+          title: a.applicant.name, amount: formatMMK(a.pendingApproval.approvedAmount), detail: `${a.id} · recommended by ${a.pendingApproval.by}`, cta: 'Review',
         });
       });
       apps.filter((a) => a.status === 'Approved').forEach((a) => {
         items.push({
-          id: `${a.id}-disb`, kind: 'disburse', left: null, badge: { tone: 'teal', text: 'Approved' }, to: `/mfi/applications/${a.id}`,
-          title: `${a.applicant.name} · ${formatMMK(a.decision?.approvedAmount ?? a.amount)}`, detail: `${a.id} · approved ${a.decision?.at ?? ''}`, cta: 'Disburse',
+          id: `${a.id}-disb`, kind: 'disburse', label: 'Ready to disburse', left: null, badge: { tone: 'green', text: 'Approved' }, to: `/mfi/applications/${a.id}`, at: a.decision?.at,
+          title: a.applicant.name, amount: formatMMK(a.decision?.approvedAmount ?? a.amount), detail: `${a.id} · approved ${a.decision?.at ?? ''}`, cta: 'Disburse',
+        });
+      });
+    }
+
+    if (can('mfi.applications', 'update')) {
+      disb.pending.forEach((d) => {
+        const left = Math.floor(d.left ?? 0);
+        items.push({
+          id: `${d.loanId}-24h`, kind: 'report24', label: 'Report disbursement', left: d.state === 'overdue' ? -1 : left <= 6 ? 0 : 1, at: d.disbursedAt,
+          badge: d.state === 'overdue' ? { tone: 'red', text: 'Past 24 h' } : { tone: left <= 6 ? 'amber' : 'green', text: `${left} h left` },
+          to: '/mfi/credit/disbursements', title: `Report ${d.loanId} to CIC`, amount: formatMMK(d.amount), detail: `${d.branch} branch · disbursed ${d.disbursedAt}`, cta: 'Report now',
         });
       });
     }
@@ -77,8 +84,8 @@ export function useAttentionItems() {
       own.filter((b) => b.status === 'Awaiting approval' && b.uploadedBy !== user?.id).forEach((b) => {
         const waited = Math.max(0, -slaDaysLeft(b.uploadedAt.slice(0, 10)));
         items.push({
-          id: b.id, kind: 'batch', left: 1 - waited, badge: { tone: waited >= 1 ? 'red' : 'amber', text: waited ? `Waiting ${plural(waited, 'day')}` : 'Uploaded today' },
-          to: `/mfi/submissions/${b.id}`, title: `Sign off ${b.id}`, detail: `${b.fileName} · uploaded by ${b.uploadedByName}`, cta: 'Sign off',
+          id: b.id, kind: 'batch', left: 1 - waited, badge: { tone: waited >= 2 ? 'red' : 'amber', text: waited ? `Waiting ${plural(waited, 'day')}` : 'Uploaded today' },
+          to: `/mfi/submissions/${b.id}`, at: b.uploadedAt, label: 'Batch sign-off', title: `Sign off ${b.id}`, detail: `${b.fileName} · uploaded by ${b.uploadedByName}`, cta: 'Sign off',
         });
       });
     }
@@ -86,7 +93,7 @@ export function useAttentionItems() {
       own.filter((b) => ['Validation failed', 'Rejected by checker'].includes(b.status))
         .filter((b) => !own.some((x) => x.period === b.period && x.uploadedAt > b.uploadedAt))
         .forEach((b) => items.push({
-          id: b.id, kind: 'resubmit', left: null, badge: { tone: 'red', text: b.status }, to: `/mfi/submissions/${b.id}`,
+          id: b.id, kind: 'resubmit', label: 'Batch to fix', left: null, badge: { tone: 'red', text: b.status }, to: `/mfi/submissions/${b.id}`, at: b.uploadedAt,
           title: `Fix and resubmit ${b.period} data`, detail: `${b.id} · ${b.fileName}`, cta: 'Open report',
         }));
     }
@@ -95,7 +102,7 @@ export function useAttentionItems() {
       disputes.filter((d) => d.mfiId === tenant && OPEN.includes(d.status)).forEach((d) => {
         const left = slaDaysLeft(d.mfiDueAt);
         items.push({
-          id: d.id, kind: 'dispute', left, badge: urgency(left), to: `/mfi/disputes/${d.id}`,
+          id: d.id, kind: 'dispute', left, badge: urgency(left), to: `/mfi/disputes/${d.id}`, at: d.filedAt,
           title: `Respond to ${d.id}`, detail: `${d.borrowerName} · loan ${d.loanId} · response due ${d.mfiDueAt}`, cta: 'Respond',
         });
       });
@@ -103,60 +110,44 @@ export function useAttentionItems() {
 
     if (can('mfi.announcements', 'update')) {
       announcementsFor('mfi').filter((n) => n.mandatory && !reads[`${user?.id}:${n.id}`]).forEach((n) => items.push({
-        id: n.id, kind: 'notice', left: null, badge: { tone: 'violet', text: 'Acknowledge' }, to: '/mfi/resources/announcements',
+        id: n.id, kind: 'notice', label: 'Mandatory notice', left: null, badge: { tone: 'amber', text: 'Acknowledge' }, to: '/mfi/resources/announcements', at: n.publishedAt,
         title: bi(n.title), detail: `${n.id} · published ${n.publishedAt}`, cta: 'Acknowledge',
       }));
     }
 
     // Deadlines first (overdue → due soonest), then items without a deadline in their listed order.
     return items.sort((a, b) => (a.left ?? 99) - (b.left ?? 99));
-  }, [loanApplications, disputes, batches, reads, announcementsFor, tenant, user?.id, can, bi]);
+  }, [loanApplications, disputes, batches, reads, announcementsFor, tenant, user?.id, can, bi, disb]);
 }
 
-/** Dashboard block "Needs your attention": direct links to the work that is due. */
-export default function AttentionPanel({ showAll = false }) {
+/** Dashboard block "Needs your attention": visual cards linking straight to the work that is due. */
+export default function AttentionPanel({ showAll = false, title = 'Needs your attention', className }) {
   const items = useAttentionItems();
   const [all, setAll] = useState(showAll);
   const overdue = items.filter((i) => i.badge?.tone === 'red').length;
   const shown = all ? items : items.slice(0, SHOW);
 
   return (
-    <Card className={clsx(overdue > 0 && 'border-red-200')}>
+    <Card className={clsx('flex flex-col', overdue > 0 && 'border-red-200', className)}>
       <CardHeader
-        title="Needs your attention"
-        subtitle={items.length ? `${plural(items.length, 'item')} you can act on${overdue ? ` · ${overdue} overdue or due today` : ''} · most urgent first` : 'Only work your role can act on is listed here'}
+        title={title}
+        subtitle={items.length ? `${plural(items.length, 'item')} you can act on${overdue ? ` · ${overdue} late or due today` : ''} · most urgent first` : 'Only work your role can act on is listed here'}
         icon={AlertOctagon}
       />
       {items.length === 0 ? (
         <div className="flex items-center gap-3 px-5 py-6 text-sm text-slate-600">
           <span className="rounded-full bg-emerald-50 p-2 text-emerald-700"><CheckCircle2 className="h-5 w-5" aria-hidden="true" /></span>
-          <span><b className="text-slate-800">You are all caught up.</b> New applications, batches, disputes and mandatory notices appear here when they need you.</span>
+          <span><b className="text-slate-800">You are all caught up.</b> New work appears here as soon as it needs you.</span>
         </div>
       ) : (
         <>
-          <ul className="divide-y divide-slate-100">
-            {shown.map((i) => {
-              const { icon: Icon, label } = KIND[i.kind];
-              return (
-                <li key={i.id}>
-                  <Link to={i.to} className="group flex items-center gap-3 px-4 py-3 hover:bg-slate-50 focus-visible:bg-slate-50 sm:px-5">
-                    <span className="hidden rounded-lg bg-primary-50 p-2 text-primary sm:block"><Icon className="h-4 w-4" aria-hidden="true" /></span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">{label}</span>
-                      <span className="block truncate text-sm font-medium text-slate-900">{i.title}</span>
-                      <span className="block truncate text-[11px] text-slate-500">{i.detail}</span>
-                    </span>
-                    <span className="flex shrink-0 flex-col items-end gap-1">
-                      {i.badge && <Badge tone={i.badge.tone}>{i.badge.text}</Badge>}
-                      <span className="inline-flex items-center text-xs font-medium text-primary group-hover:underline">{i.cta}<ChevronRight className="h-3.5 w-3.5" aria-hidden="true" /></span>
-                    </span>
-                  </Link>
-                </li>
-              );
-            })}
+          <ul className="space-y-2 p-3 sm:p-4">
+            {shown.map((i) => (
+              <FeedItem key={i.id} item={{ ...i, kind: KIND[i.kind], status: i.badge && { tone: toStatus(i.badge.tone), text: i.badge.text } }} />
+            ))}
           </ul>
           {items.length > SHOW && (
-            <div className="border-t border-slate-100 px-5 py-2.5 text-right">
+            <div className="mt-auto border-t border-slate-100 px-5 py-2.5 text-right">
               <Button variant="ghost" size="sm" onClick={() => setAll((v) => !v)} aria-expanded={all}>{all ? 'Show fewer' : `Show all ${items.length}`}</Button>
             </div>
           )}

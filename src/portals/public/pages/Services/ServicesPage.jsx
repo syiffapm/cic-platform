@@ -62,6 +62,7 @@ export default function ServicesPage() {
         </ul>
         <p className="mt-8 rounded-xl border border-slate-200 bg-white p-4 text-xs text-slate-500">
           Are you a licensed institution or CIC / Central Bank staff? Credit data reporting, credit inquiries and supervisory services are provided through the CIC Staff Workspace — use the address and account issued by your organisation.
+          {' '}Building an integration? See <Link to="/developers" className="font-semibold text-primary underline">For institutions &amp; developers</Link> for reporting obligations, the API, the sandbox and the tariff.
         </p>
       </PageBody>
     </>

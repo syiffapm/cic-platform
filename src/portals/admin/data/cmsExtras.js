@@ -39,7 +39,7 @@ export const TIERS = ['Tier 1', 'Tier 2', 'Tier 3'];
 
 /** acks: { [mfiId]: { readAt, by, ackAt } } */
 export const NOTICES = [
-  { id: 'TN-2031', title: 'Mandatory NRC format change for October submissions', body: 'From the December 2026 reporting cycle, NRC numbers must use the Unicode format 12/OUKAMA(N)245781. Legacy Zawgyi values will be rejected at validation.', tiers: ['Tier 1', 'Tier 2', 'Tier 3'], regions: [], due: '2026-11-30', sentAt: '2026-11-15 09:00', sentBy: 'Daw Moe Moe',
+  { id: 'TN-2031', title: 'Mandatory NRC format change for December submissions', body: 'From the December 2026 reporting cycle, NRC numbers must use the Unicode format 12/OUKAMA(N)245781. Legacy Zawgyi values will be rejected at validation.', tiers: ['Tier 1', 'Tier 2', 'Tier 3'], regions: [], due: '2026-11-30', sentAt: '2026-11-15 09:00', sentBy: 'Daw Moe Moe',
     acks: { 'MFI-001': { readAt: '2026-11-15 10:02', by: 'Daw Khin Myat (Compliance)', ackAt: '2026-11-15 10:05' }, 'MFI-002': { readAt: '2026-11-16 08:44', by: 'U Kyaw Zin', ackAt: '2026-11-16 09:10' }, 'MFI-003': { readAt: '2026-11-15 14:20', by: 'Ma Thiri', ackAt: '2026-11-17 11:00' }, 'MFI-005': { readAt: '2026-11-18 13:30', by: 'Ko Aung Min', ackAt: '2026-11-18 13:31' }, 'MFI-008': { readAt: '2026-11-20 09:15' }, 'MFI-012': { readAt: '2026-11-16 16:00', by: 'Daw Nwe Nwe', ackAt: '2026-11-16 16:12' } } },
   { id: 'TN-2027', title: 'Tier 3 capital adequacy data call — Q3 2026', body: 'Tier 3 institutions must upload the capital adequacy template by 20 November 2026.', tiers: ['Tier 3'], regions: [], due: '2026-11-20', sentAt: '2026-11-05 11:30', sentBy: 'U Soe Paing',
     acks: { 'MFI-009': { readAt: '2026-11-06 09:00', by: 'U Min Thu', ackAt: '2026-11-06 09:20' }, 'MFI-010': { readAt: '2026-11-12 10:10' } } },
@@ -98,14 +98,14 @@ export const GLOBAL_SETTINGS = {
   telegram: 'https://t.me/cicmyanmar',
   bannerOn: false,
   bannerSeverity: 'Warning',
-  bannerEn: 'Scheduled maintenance: Borrower portal unavailable Sat 27 Sep 22:00–02:00.',
-  bannerMm: 'စနစ်ပြုပြင်ထိန်းသိမ်းမှု - စက်တင်ဘာ ၂၇ စနေ ၂၂:၀၀–၀၂:၀၀ တွင် ချေးငွေယူသူ ပေါ်တယ် ရပ်နားမည်။',
+  bannerEn: 'Scheduled maintenance: Borrower portal unavailable Sat 27 Nov 22:00–02:00.',
+  bannerMm: 'စနစ်ပြုပြင်ထိန်းသိမ်းမှု - နိုဝင်ဘာ ၂၇ စနေ ၂၂:၀၀–၀၂:၀၀ တွင် ချေးငွေယူသူ ပေါ်တယ် ရပ်နားမည်။',
 };
 
 export const VIEWS_TREND = [
-  { week: '28 Jul', en: 18200, mm: 26400 }, { week: '04 Aug', en: 19100, mm: 28900 }, { week: '11 Aug', en: 17600, mm: 27300 },
-  { week: '18 Aug', en: 20400, mm: 31200 }, { week: '25 Aug', en: 22800, mm: 34600 }, { week: '01 Sep', en: 21900, mm: 35800 },
-  { week: '08 Sep', en: 23500, mm: 38100 }, { week: '15 Sep', en: 24700, mm: 40200 }, { week: '22 Sep', en: 25300, mm: 41900 },
+  { week: '28 Jul', en: 18200, mm: 26400 }, { week: '04 Oct', en: 19100, mm: 28900 }, { week: '11 Oct', en: 17600, mm: 27300 },
+  { week: '18 Oct', en: 20400, mm: 31200 }, { week: '25 Oct', en: 22800, mm: 34600 }, { week: '01 Nov', en: 21900, mm: 35800 },
+  { week: '08 Nov', en: 23500, mm: 38100 }, { week: '15 Nov', en: 24700, mm: 40200 }, { week: '22 Nov', en: 25300, mm: 41900 },
 ];
 
 export const TOP_PAGES = [

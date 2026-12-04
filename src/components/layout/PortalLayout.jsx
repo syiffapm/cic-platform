@@ -12,13 +12,13 @@ import BrandMark from './BrandMark';
  * Shared shell for Portals 2–5.
  * navGroups: [{ label, items: [{ to, label, icon, roles?: string[], badge? }] }]
  * Items with `roles` are hidden for other roles (UI only — server enforces SEC-02).
- * An item with `children` is a collapsible parent ({ label, icon, children: [{ to, label, end?, badge? }] }).
+ * An item with `children` is a collapsible parent ({ label, icon, defaultOpen?, children: [{ to, label, end?, badge? }] }).
  * A group with `static: true` shows its label as a plain heading.
  */
 function NavParent({ item, pathname, forceOpen, collapsed, setCollapsed, onNavigate }) {
   const key = `item:${item.label}`;
   const active = item.children.some((c) => (c.end ? pathname === c.to : pathname === c.to || pathname.startsWith(`${c.to}/`)));
-  const open = forceOpen || (collapsed[key] === undefined ? active : !collapsed[key]);
+  const open = forceOpen || (collapsed[key] === undefined ? (item.defaultOpen || active) : !collapsed[key]);
   const Icon = item.icon;
   return (
     <li>

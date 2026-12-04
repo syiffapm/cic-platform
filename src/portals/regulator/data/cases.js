@@ -6,14 +6,14 @@ export const CASES = [
   {
     id: 'CASE-2026-041', title: 'Golden Delta Finance — PAR30 18.3% and capital shortfall', mfiId: 'MFI-007', source: 'EWS alert', sourceRef: 'ALT-2026-0214',
     severity: 'Critical', owner: 'U Min Htet', stage: 3, openedAt: '2026-11-11', slaDue: '2026-12-11',
-    summary: 'Suspended MFI continues to deteriorate. Recapitalisation plan overdue since 31 Aug. Assess whether to recommend licence revocation.',
+    summary: 'Suspended MFI continues to deteriorate. Recapitalisation plan overdue since 31 Oct. Assess whether to recommend licence revocation.',
     documents: [
       { name: 'GDF-recap-plan-draft.pdf', size: '1.8 MB', by: 'Golden Delta Finance', at: '2026-11-02' },
       { name: 'Onsite-exam-notes-Sep26.docx', size: '240 KB', by: 'U Min Htet', at: '2026-11-15' },
     ],
     correspondence: [
       { at: '2026-11-11 10:05', from: 'U Min Htet', to: 'GDF Board', channel: 'Portal notice', message: 'Supervisory case opened following EWS alerts ALT-2026-0214 and ALT-2026-0219.' },
-      { at: '2026-11-16 14:20', from: 'GDF CEO', to: 'U Min Htet', channel: 'Letter', message: 'Shareholder injection of 400M MMK expected by end October.' },
+      { at: '2026-11-16 14:20', from: 'GDF CEO', to: 'U Min Htet', channel: 'Letter', message: 'Shareholder injection of 400M MMK expected by end December.' },
     ],
     decision: { text: 'Recommend licence revocation if recapitalisation is not completed by 31 Dec 2026; impose fine of 5,000,000 MMK for late reporting.', proposedBy: 'U Min Htet', proposedById: 'U-G002', status: 'Pending approval', approver: null },
     action: null, publishIfPublic: true, closedAt: null,
@@ -21,7 +21,7 @@ export const CASES = [
   {
     id: 'CASE-2026-038', title: 'Myanmar Ahtwin — PAR30 breach, late reporting, dispute SLA breach', mfiId: 'MFI-006', source: 'EWS alert', sourceRef: 'ALT-2026-0223',
     severity: 'High', owner: 'U Min Htet', stage: 2, openedAt: '2026-10-21', slaDue: '2026-11-30',
-    summary: 'Multiple early-warning triggers. On-site examination scheduled 7–11 Oct. Awaiting portfolio-at-risk breakdown by branch.',
+    summary: 'Multiple early-warning triggers. On-site examination scheduled 7–11 Dec. Awaiting portfolio-at-risk breakdown by branch.',
     documents: [{ name: 'Ahtwin-branch-PAR-request.pdf', size: '96 KB', by: 'U Min Htet', at: '2026-11-02' }],
     correspondence: [
       { at: '2026-10-21 09:00', from: 'U Min Htet', to: 'Ahtwin Compliance', channel: 'Portal notice', message: 'Case opened. Please nominate a contact person.' },

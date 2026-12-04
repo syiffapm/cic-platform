@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Layers, Search, TrendingUp, Wallet } from 'lucide-react';
-import { ChartCard, StatCard } from '@/components/ui';
+import { StatCard } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { formatNumber } from '@/lib/format';
 import { DASH_AS_OF, INQUIRIES_BY_MFI, INQUIRIES_BY_PURPOSE, REVENUE } from '../../../data/ops';
 import { C, axis } from './chartTheme';

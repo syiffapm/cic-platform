@@ -14,7 +14,7 @@ import VerifyStep from './VerifyStep';
 
 const STEPS = ['Your details', 'Identity check', 'Account confirmed'];
 const MAX_ATTEMPTS = 3;
-const ROUTE_LABEL = { ekyc: 'NRC + selfie eKYC', otp: 'OTP to phone on record at an MFI', code: 'In-person activation code' };
+const ROUTE_LABEL = { ekyc: 'Identity verification — NRC photo + selfie', otp: 'OTP to phone on record at an MFI', code: 'In-person activation code' };
 const STATES = ['', 'Kachin', 'Kayah', 'Kayin', 'Chin', 'Sagaing', 'Tanintharyi', 'Bago', 'Magway', 'Mandalay', 'Mon', 'Rakhine', 'Yangon', 'Shan', 'Ayeyarwady'];
 
 /** Details step saved on this device only (never the password or the consents) so a citizen can come back to it. */

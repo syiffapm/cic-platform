@@ -17,6 +17,7 @@ import SearchPage from './pages/Search/SearchPage';
 import LegalPage from './pages/Legal/LegalPage';
 import MyCreditPage from './pages/Guides/MyCreditPage';
 import HowItWorksPage from './pages/Guides/HowItWorksPage';
+import DevelopersPage from './pages/Developers/DevelopersPage';
 
 /** Public website. Mounted at /* in App.jsx; no login, no personal data. */
 export default function PublicRoutes() {
@@ -35,6 +36,7 @@ export default function PublicRoutes() {
         <Route path="verify" element={<VerifyPage />} />
         <Route path="my-credit" element={<MyCreditPage />} />
         <Route path="how-it-works" element={<HowItWorksPage />} />
+        <Route path="developers" element={<DevelopersPage />} />
         <Route path="help" element={<HelpPage />} />
         <Route path="help/grievance" element={<GrievancePage />} />
         <Route path="search" element={<SearchPage />} />

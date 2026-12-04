@@ -59,7 +59,7 @@ export const LEDGER = Array.from({ length: 28 }, (_, i) => {
 });
 
 export const CREDIT_NOTES_SEED = [
-  { id: 'CN-2026-014', invoice: 'INV-2026-10-004', mfiId: 'MFI-004', amount: 187_500, reason: 'Retries billed during API outage 12 Aug (INC-2026-088)', status: 'Issued', date: '2026-11-03', maker: 'U Tin Maung' },
+  { id: 'CN-2026-014', invoice: 'INV-2026-10-004', mfiId: 'MFI-004', amount: 187_500, reason: 'Retries billed during API outage 12 Oct (INC-2026-088)', status: 'Issued', date: '2026-11-03', maker: 'U Tin Maung' },
   { id: 'CN-2026-013', invoice: 'INV-2026-10-006', mfiId: 'MFI-006', amount: 75_000, reason: 'Pro-rata subscription — supervisory review period', status: 'Issued', date: '2026-11-02', maker: 'U Tin Maung' },
   { id: 'CN-2026-011', invoice: 'INV-2026-09-001', mfiId: 'MFI-001', amount: 42_000, reason: 'Duplicate Full report (officer double-click)', status: 'Applied', date: '2026-10-09', maker: 'U Tin Maung' },
 ];
@@ -72,7 +72,7 @@ export const RECON = [
   { mfiId: 'MFI-004', billable: 2_301, invoiced: 2_426, note: 'Invoice included 125 retries during API outage — credit note CN-2026-014 raised' },
   { mfiId: 'MFI-005', billable: 2_075, invoiced: 2_075 },
   { mfiId: 'MFI-006', billable: 502, invoiced: 502 },
-  { mfiId: 'MFI-008', billable: 1_486, invoiced: 1_479, note: '7 late-arriving events after cut-off — carried into September' },
+  { mfiId: 'MFI-008', billable: 1_486, invoiced: 1_479, note: '7 late-arriving events after cut-off — carried into November' },
   { mfiId: 'MFI-009', billable: 544, invoiced: 544 },
   { mfiId: 'MFI-010', billable: 231, invoiced: 231 },
   { mfiId: 'MFI-012', billable: 1_402, invoiced: 1_402 },

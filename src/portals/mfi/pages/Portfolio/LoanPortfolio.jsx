@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Download } from 'lucide-react';
-import { Card, CardBody, CardHeader, PageHeader, StatCard } from '@/components/ui';
+import { Card, CardBody, CardHeader, KpiTile, PageHeader } from '@/components/ui';
+import { CountUp, DATA_AS_OF_LABEL } from '../../components/dashboard/live';
 import { formatMMK, formatNumber } from '@/lib/format';
 import { useTenant } from '../../components/MfiState';
 import { PermButton } from '../../components/access';
@@ -63,13 +64,13 @@ export default function LoanPortfolio() {
         eyebrow="Credit & Lending"
         title="Loan Portfolio"
         subtitle="Size, quality and mix of your active loan book, from the loans your institution reports to CIC."
-        actions={<PermButton feature="mfi.monitoring" action="read" what="export the portfolio" variant="outline" icon={Download} onClick={exportSummary}>Export Summary</PermButton>}
+        actions={<PermButton feature="mfi.monitoring" action="read" what="export the portfolio" variant="ghost" size="sm" icon={Download} onClick={exportSummary}>Export summary</PermButton>}
       />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <StatCard label="Active loans" value={formatNumber(active.length)} note={`${formatNumber(book.length - active.length)} closed`} />
-        <StatCard label="Outstanding balance" value={formatMMK(outstanding, { compact: true })} note="Principal still to be repaid" />
-        <StatCard label="Portfolio at risk (PAR30)" value={`${outstanding ? ((par30 / outstanding) * 100).toFixed(1) : '0.0'}%`} note="Outstanding on loans over 30 days late" />
-        <StatCard label="Disbursed in 2026" value={formatMMK(ytd, { compact: true })} note="Year to date" />
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
+        <KpiTile label="Active loans" value={<CountUp value={active.length} />} unit={`${formatNumber(book.length - active.length)} closed`} meaning="Loans still being repaid" to="/mfi/credit/records" />
+        <KpiTile label="Outstanding balance" termId="portfolio" value={formatMMK(outstanding, { compact: true })} meaning="Principal still to be repaid" asOf={DATA_AS_OF_LABEL} />
+        <KpiTile label="Portfolio at risk (PAR30)" termId="par30" value={<CountUp value={outstanding ? (par30 / outstanding) * 100 : 0} decimals={1} suffix="%" />} target="≤ 3.0%" pct={outstanding ? Math.min(100, Math.round((3 / Math.max(0.01, (par30 / outstanding) * 100)) * 100)) : 100} direction="down" meaning="Outstanding on loans over 30 days late" to="/mfi/credit/overdue" />
+        <KpiTile label="Disbursed in 2026" value={formatMMK(ytd, { compact: true })} meaning="Year to date" />
       </div>
       <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
         <Card>

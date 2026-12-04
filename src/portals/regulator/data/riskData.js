@@ -31,7 +31,7 @@ export function borrowerRowsFor(townshipCode) {
 }
 
 /**
- * Historical borrower distribution (Oct 2026 DWH snapshot) used by the policy simulator (GOV-19).
+ * Historical borrower distribution (Oct 2026 data warehouse snapshot) used by the policy simulator (GOV-19).
  * Buckets by DTI (%) and number of active loans; count = borrowers, portfolio = MMK billions.
  */
 export const DTI_DISTRIBUTION = [
@@ -73,7 +73,7 @@ export const AI_INSIGHTS = [
   },
   {
     id: 'AI-0088', title: 'Repayment reporting pattern anomaly — Mon Coastal', kind: 'Data integrity', score: 0.81, mfis: ['MCM'],
-    finding: '96% of instalments reported as paid exactly on the due date in August (sector median 71%). Possible back-filling.',
+    finding: '96% of instalments reported as paid exactly on the due date in October (sector median 71%). Possible back-filling.',
     drivers: [['Paid-on-due-date share', '96% vs 71%'], ['Rows modified after cut-off', '1,240'], ['DQ score change', '−3.6 pp']],
     model: 'Benford + distribution drift v2.0', confidence: 'Medium',
   },

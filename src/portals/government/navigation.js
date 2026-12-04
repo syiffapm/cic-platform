@@ -2,7 +2,7 @@ import {
   Activity, AlertTriangle, BarChart3, Bell, BellRing, BookOpen, Building2, Calculator, CheckSquare, ClipboardCheck,
   ClipboardList, Database, DatabaseZap, FileBarChart, FileCheck2, FileSignature, FileText, Fingerprint, FolderKanban,
   Gauge, Headphones, Image, Inbox, KeyRound, Languages, LayoutDashboard, LayoutGrid, Map, Megaphone, Menu,
-  MessageSquareWarning, Receipt, SatelliteDish, Scale, ScrollText, Send, Server, Settings, ShieldCheck,
+  MessageSquareWarning, Plug, Receipt, SatelliteDish, Scale, ScrollText, Send, Server, Settings, ShieldCheck,
   SlidersHorizontal, Sparkles, TrendingUp, UserCog, Users,
 } from 'lucide-react';
 import { FEATURES, featureById } from '@/data/rbac';
@@ -69,6 +69,11 @@ export function buildGovNav(can, badges = {}) {
     if (group === 'Data & analytics' && can('gov.reports', 'create')) {
       const at = items.findIndex((i) => i.feature === 'gov.reports');
       items.splice(at + 1, 0, { to: '/gov/analytics', label: 'Ad-hoc builder', icon: BarChart3, feature: 'gov.reports' });
+    }
+    // API management (keys, quotas, traffic) belongs to the platform/system administrators.
+    if (group === 'Platform administration' && can('adm.system', 'read')) {
+      const at = items.findIndex((i) => i.feature === 'adm.system');
+      items.splice(at + 1, 0, { to: '/gov/admin/api', label: 'API management', icon: Plug, feature: 'adm.system' });
     }
     return { label: group, items };
   }).filter((g) => g.items.length);
