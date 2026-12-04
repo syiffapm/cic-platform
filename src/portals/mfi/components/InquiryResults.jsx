@@ -10,7 +10,7 @@ export function NoHit({ query, inquiryId, onNewSearch }) {
         <h2 className="mt-4 text-lg font-semibold text-slate-900">No record found — you are not charged</h2>
         <p className="mt-1 text-sm text-slate-500">Search: <span className="font-mono">{query}</span> · Inquiry {inquiryId}</p>
         <Alert tone="info" title="No credit record ≠ low risk" className="mt-5 max-w-xl text-left">
-          No licensed institution has reported a loan for this identity as of 31 Aug 2026. This is not a positive or negative signal and <b>no grade is produced</b>.
+          No licensed institution has reported a loan for this identity as of 31 Oct 2026. This is not a positive or negative signal and <b>no grade is produced</b>.
           The person may be new to credit, or may have borrowed under a previous NRC — search again with the previous NRC or the CIC borrower ID.
         </Alert>
         <Button variant="outline" className="mt-5" onClick={onNewSearch}>New search</Button>

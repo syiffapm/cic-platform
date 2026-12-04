@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { Card, CardBody, CardHeader, DataTable, PageHeader, useToast } from '@/components/ui';
@@ -6,7 +6,8 @@ import { useStore } from '@/context/StoreContext';
 import { REPORT_TIERS, entitlementFor } from '@/lib/reportAccess';
 import { maskNrc } from '@/lib/format';
 import { methodLabel } from '../../data/billingPlans';
-import { findById, findByNrc, getBorrowerFile } from '../../data/borrowers';
+import { getBorrowerFile } from '../../data/borrowers';
+import { consentOnFile, lookupBorrowerId } from '../../components/borrowerLookup';
 import { useTenant } from '../../components/MfiState';
 import InquiryForm from '../../components/InquiryForm';
 import { NoHit } from '../../components/InquiryResults';
@@ -59,17 +60,28 @@ export default function InquiryPage() {
     logAudit({ ...actor, action: 'REPORT_VIEW', module: 'Inquiry', target: openId, outcome: 'Unlocked report — no charge' });
   }, [openId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Pre-fill from the dashboard "Check a borrower" panel: ?mode=nrc|phone|id&value=…&purpose=NL&auto=1
+  const prefill = params.get('value') ? { mode: params.get('mode') ?? 'nrc', value: params.get('value'), purpose: params.get('purpose') ?? '' } : null;
+  const autoSubmit = params.get('auto') === '1';
+  const findConsent = useCallback(
+    (mode, value) => consentOnFile(store, tenant, lookupBorrowerId(mode, value, store)),
+    [store.inquiries, store.loanApplications, store.accounts, tenant], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+
   const reset = () => { setFound(null); setNohit(null); opened.current = null; if (openId) setParams({}); };
 
   const onSubmit = (req) => {
     setBusy(true);
     reset();
+    if (prefill) setParams({}, { replace: true });
+    if (req.consentSource === 'on file') {
+      logAudit({ ...actor, action: 'CONSENT_ON_FILE_REUSED', module: 'Inquiry', target: req.query.value, purpose: req.purpose, outcome: `Consent ${req.consentRef} reused` });
+    }
     setTimeout(() => {
       setBusy(false);
       const { query } = req;
-      const acc = query.mode === 'nrc' ? store.accounts.find((a) => a.nrc?.toUpperCase() === query.value.toUpperCase()) : null;
-      const match = query.mode === 'nrc' ? findByNrc(query.value) ?? (acc && { borrowerId: acc.borrowerId }) : findById(query.value);
-      const file = match && getBorrowerFile(match.borrowerId, store);
+      const borrowerId = lookupBorrowerId(query.mode, query.value, store);
+      const file = borrowerId && getBorrowerFile(borrowerId, store);
       if (!file || file.noHit) {
         const id = newInquiryId();
         add('inquiries', { id, borrowerId: null, query: query.value, mfiId: tenant, user: user.name, purpose: req.purpose, consentRef: req.consentRef, reportType: '—', reportId: null, ruleVersion: RULE_VERSION, dataDate: DATA_AS_OF, at: stampNow(), billable: false, price: 0, currency: 'USD', result: 'No hit' });
@@ -128,10 +140,10 @@ export default function InquiryPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Credit inquiry" subtitle="Search by NRC or CIC borrower ID. A purpose code and signed borrower consent are mandatory for every inquiry." />
+      <PageHeader title="Credit inquiry" subtitle="Search by NRC, phone number or CIC borrower ID. A purpose code and signed borrower consent are mandatory for every inquiry." />
       <ViewOnlyBanner feature="mfi.inquiry" />
 
-      {!view && can('mfi.inquiry', 'create') && <InquiryForm onSubmit={onSubmit} busy={busy} />}
+      {!view && can('mfi.inquiry', 'create') && <InquiryForm onSubmit={onSubmit} busy={busy} initial={prefill ?? {}} findConsent={findConsent} autoSubmit={autoSubmit} />}
       {view}
       {found && (
         <QuickBuyDialog

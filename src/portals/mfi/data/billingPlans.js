@@ -21,9 +21,9 @@ export const BILLING_PLANS = {
   'MFI-001': {
     type: 'Pay per report', walletBalance: 50, subscription: null, defaultMethod: 'invoice',
     walletLedger: [
-      { id: 'WLT-2026-0412', at: '2026-09-02 10:14', type: 'Top-up', amount: 50, method: 'Bank transfer (CBM / KBZ / AYA)', ref: 'KBZ TT 88230117', by: 'U Kyaw Zin' },
+      { id: 'WLT-2026-0412', at: '2026-11-02 10:14', type: 'Top-up', amount: 50, method: 'Bank transfer (CBM / KBZ / AYA)', ref: 'KBZ TT 88230117', by: 'U Kyaw Zin' },
     ],
   },
-  'MFI-002': { type: 'Subscription', walletBalance: 0, walletLedger: [], subscription: { plan: 'Unlimited checks', priceMonthly: 300, currency: 'USD', startedAt: '2026-07-01', renewsOn: '2026-10-01', status: 'Active' } },
+  'MFI-002': { type: 'Subscription', walletBalance: 0, walletLedger: [], subscription: { plan: 'Unlimited checks', priceMonthly: 300, currency: 'USD', startedAt: '2026-09-01', renewsOn: '2026-12-01', status: 'Active' } },
 };
 export const defaultPlan = () => ({ type: 'Pay per report', walletBalance: 0, subscription: null, walletLedger: [], defaultMethod: DEFAULT_PAYMENT_METHOD });

@@ -30,7 +30,7 @@ export default function RepaymentGrid({ loans }) {
     <div className="space-y-3">
       <div className="relative overflow-x-auto scrollbar-thin" tabIndex={0} role="region" aria-label="24-month payment history — scroll horizontally for earlier months">
         <table className="w-full border-separate border-spacing-[3px] text-[11px]">
-          <caption className="sr-only">Monthly repayment status for each loan, September 2024 to August 2026</caption>
+          <caption className="sr-only">Monthly repayment status for each loan, November 2024 to October 2026</caption>
           <thead>
             <tr>
               <th scope="col" className="sticky left-0 z-10 bg-white pr-2 text-left font-semibold text-slate-500">Loan</th>

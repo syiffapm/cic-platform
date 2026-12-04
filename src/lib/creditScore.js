@@ -1,7 +1,7 @@
 import { OTHER_INQUIRIES } from '@/data/registry';
 
 export const RULE_VERSION = 'GR-2026.2';
-export const DATA_AS_OF = '2026-08-31';
+export const DATA_AS_OF = '2026-10-31';
 
 /**
  * Rule-based grade (not a statistical score). Each reason code deducts points from 100;
@@ -31,8 +31,8 @@ export function buildReport(borrower, storeInquiries = [], disputes = []) {
   const inquiries = [
     ...storeInquiries.filter((q) => q.borrowerId === borrower.borrowerId).map((q) => ({ at: q.at.slice(0, 10), mfiId: q.mfiId, purpose: q.purpose })),
     ...OTHER_INQUIRIES.filter((q) => q.borrowerId === borrower.borrowerId),
-  ].filter((q) => q.at >= '2025-09-25').sort((a, b) => b.at.localeCompare(a.at));
-  const recentInquiries = inquiries.filter((q) => q.at >= '2026-03-25').length;
+  ].filter((q) => q.at >= '2025-11-25').sort((a, b) => b.at.localeCompare(a.at));
+  const recentInquiries = inquiries.filter((q) => q.at >= '2026-05-25').length;
 
   const disputeFlags = disputes.filter((d) => d.borrowerId === borrower.borrowerId && !['Resolved', 'Closed', 'Rejected'].includes(d.status));
 

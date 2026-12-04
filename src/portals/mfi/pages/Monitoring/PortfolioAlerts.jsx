@@ -42,7 +42,7 @@ export default function PortfolioAlerts() {
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         {ALERT_TYPES.map((t, i) => (
-          <StatCard key={t} label={t} value={byType(t)} tone={['navy', 'red', 'violet', 'warm'][i]} definition="New (unacknowledged) alerts of this type on your borrowers." asOf="24 Sep 2026 02:10" />
+          <StatCard key={t} label={t} value={byType(t)} tone={['navy', 'red', 'violet', 'warm'][i]} definition="New (unacknowledged) alerts of this type on your borrowers." asOf="24 Nov 2026 02:10" />
         ))}
       </div>
 

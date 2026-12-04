@@ -31,8 +31,8 @@ function illustrativeBook(tenant, short) {
     const [product, base] = PRODUCTS[Math.floor(rnd() * PRODUCTS.length)];
     const amount = Math.round((base * (0.6 + rnd() * 0.9)) / 50_000) * 50_000;
     const tenor = [6, 9, 12, 12, 18, 24][Math.floor(rnd() * 6)];
-    const month = 1 + Math.floor(rnd() * 20); // months before Sep 2026
-    const d = new Date(2026, 8 - month, 1 + Math.floor(rnd() * 27));
+    const month = 1 + Math.floor(rnd() * 20); // months before Nov 2026
+    const d = new Date(2026, 10 - month, 1 + Math.floor(rnd() * 27));
     const closed = month > tenor;
     const dpd = closed ? 0 : DPDS[i % DPDS.length];
     const paidShare = closed ? 1 : Math.min(0.95, month / tenor);

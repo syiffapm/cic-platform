@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Download } from 'lucide-react';
-import { Badge, Card, CardHeader, DataTable, PageHeader, StatCard } from '@/components/ui';
+import { Badge, Card, CardHeader, DataTable, KpiTile, PageHeader } from '@/components/ui';
+import { CountUp } from '../../components/dashboard/live';
 import { formatMMK } from '@/lib/format';
 import { useTenant } from '../../components/MfiState';
 import { PermButton } from '../../components/access';
@@ -32,10 +33,10 @@ export default function OverdueLoans() {
         subtitle="Active loans with a missed instalment, most overdue first. Follow up early — loans over 30 days late count towards PAR30."
         actions={<PermButton feature="mfi.monitoring" action="read" what="export overdue loans" variant="outline" icon={Download} onClick={exportCsv} disabled={!rows.length}>Export CSV</PermButton>}
       />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
         {BUCKETS.map((b) => {
           const list = inBucket(b.id);
-          return <StatCard key={b.id} label={b.label} value={list.length} note={`${formatMMK(sum(list), { compact: true })} outstanding`} />;
+          return <KpiTile key={b.id} label={`${b.label} late`} termId={b.id === '1-30' ? undefined : 'par30'} value={<CountUp value={list.length} />} unit={`loan${list.length === 1 ? '' : 's'}`} meaning={`${formatMMK(sum(list), { compact: true })} outstanding`} />;
         })}
       </div>
       <Card>

@@ -20,16 +20,16 @@ export const INSTITUTIONS = [
 export const LICENCE_HISTORY = {
   'MFI-006': [
     { date: '2017-08-30', status: 'Licensed', note: 'Initial licence granted' },
-    { date: '2026-07-12', status: 'Under Review', note: 'Late submissions and PAR30 above threshold; supervisory review opened' },
+    { date: '2026-09-12', status: 'Under Review', note: 'Late submissions and PAR30 above threshold; supervisory review opened' },
   ],
   'MFI-007': [
     { date: '2017-11-02', status: 'Licensed', note: 'Initial licence granted' },
-    { date: '2025-12-04', status: 'Under Review', note: 'Capital adequacy shortfall' },
-    { date: '2026-05-18', status: 'Suspended', note: 'Suspended by FRD Order 14/2026 pending recapitalisation' },
+    { date: '2026-02-04', status: 'Under Review', note: 'Capital adequacy shortfall' },
+    { date: '2026-07-18', status: 'Suspended', note: 'Suspended by FRD Order 14/2026 pending recapitalisation' },
   ],
   'MFI-011': [
     { date: '2021-03-01', status: 'Licensed', note: 'Initial licence granted' },
-    { date: '2025-08-09', status: 'Revoked', note: 'Licence revoked — voluntary wind-down completed' },
+    { date: '2025-10-09', status: 'Revoked', note: 'Licence revoked — voluntary wind-down completed' },
   ],
 };
 

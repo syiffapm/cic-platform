@@ -1,5 +1,5 @@
 /** KPI dictionary (BRD §7.3). Every tile references one of these so numbers match everywhere. */
-export const AS_OF = '31 Aug 2026';
+export const AS_OF = '31 Oct 2026';
 
 export const KPI_DICTIONARY = [
   { id: 'coverage', name: 'Reporting coverage', definition: 'MFIs submitting on time ÷ licensed MFIs', frequency: 'Monthly', source: 'C4 Ingestion, C2 Institution Master', value: 83.3, unit: '%' },
@@ -17,18 +17,18 @@ export const kpi = (id) => KPI_DICTIONARY.find((k) => k.id === id);
 
 /** 12-month sector trend, published aggregates. */
 export const SECTOR_TREND = [
-  { month: 'Sep 25', portfolio: 1210, par30: 3.9, npl: 2.6, borrowers: 1102, inquiries: 38.1 },
-  { month: 'Oct 25', portfolio: 1228, par30: 3.8, npl: 2.6, borrowers: 1110, inquiries: 39.4 },
-  { month: 'Nov 25', portfolio: 1241, par30: 3.8, npl: 2.5, borrowers: 1118, inquiries: 40.2 },
-  { month: 'Dec 25', portfolio: 1262, par30: 3.7, npl: 2.5, borrowers: 1126, inquiries: 42.8 },
-  { month: 'Jan 26', portfolio: 1270, par30: 3.6, npl: 2.4, borrowers: 1131, inquiries: 41.0 },
-  { month: 'Feb 26', portfolio: 1284, par30: 3.6, npl: 2.4, borrowers: 1140, inquiries: 41.9 },
-  { month: 'Mar 26', portfolio: 1301, par30: 3.5, npl: 2.3, borrowers: 1152, inquiries: 43.6 },
-  { month: 'Apr 26', portfolio: 1319, par30: 3.4, npl: 2.3, borrowers: 1161, inquiries: 44.1 },
-  { month: 'May 26', portfolio: 1336, par30: 3.4, npl: 2.2, borrowers: 1172, inquiries: 45.5 },
-  { month: 'Jun 26', portfolio: 1352, par30: 3.3, npl: 2.2, borrowers: 1184, inquiries: 46.0 },
-  { month: 'Jul 26', portfolio: 1371, par30: 3.3, npl: 2.1, borrowers: 1195, inquiries: 47.3 },
-  { month: 'Aug 26', portfolio: 1393, par30: 3.2, npl: 2.1, borrowers: 1203, inquiries: 48.2 },
+  { month: 'Nov 25', portfolio: 1210, par30: 3.9, npl: 2.6, borrowers: 1102, inquiries: 38.1 },
+  { month: 'Dec 25', portfolio: 1228, par30: 3.8, npl: 2.6, borrowers: 1110, inquiries: 39.4 },
+  { month: 'Jan 26', portfolio: 1241, par30: 3.8, npl: 2.5, borrowers: 1118, inquiries: 40.2 },
+  { month: 'Feb 26', portfolio: 1262, par30: 3.7, npl: 2.5, borrowers: 1126, inquiries: 42.8 },
+  { month: 'Mar 26', portfolio: 1270, par30: 3.6, npl: 2.4, borrowers: 1131, inquiries: 41.0 },
+  { month: 'Apr 26', portfolio: 1284, par30: 3.6, npl: 2.4, borrowers: 1140, inquiries: 41.9 },
+  { month: 'May 26', portfolio: 1301, par30: 3.5, npl: 2.3, borrowers: 1152, inquiries: 43.6 },
+  { month: 'Jun 26', portfolio: 1319, par30: 3.4, npl: 2.3, borrowers: 1161, inquiries: 44.1 },
+  { month: 'Jul 26', portfolio: 1336, par30: 3.4, npl: 2.2, borrowers: 1172, inquiries: 45.5 },
+  { month: 'Aug 26', portfolio: 1352, par30: 3.3, npl: 2.2, borrowers: 1184, inquiries: 46.0 },
+  { month: 'Sep 26', portfolio: 1371, par30: 3.3, npl: 2.1, borrowers: 1195, inquiries: 47.3 },
+  { month: 'Oct 26', portfolio: 1393, par30: 3.2, npl: 2.1, borrowers: 1203, inquiries: 48.2 },
 ];
 
 export const PORTFOLIO_BY_REGION = [

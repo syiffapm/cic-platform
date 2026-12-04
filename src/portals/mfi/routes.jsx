@@ -24,7 +24,9 @@ import DisputeInbox from './pages/Disputes/DisputeInbox';
 import DisputeDetail from './pages/Disputes/DisputeDetail';
 import PortfolioAlerts from './pages/Monitoring/PortfolioAlerts';
 import Users from './pages/Institution/Users';
-import ApiKeys from './pages/Institution/ApiKeys';
+import Integration from './pages/Institution/Integration';
+import DisbursementReporting from './pages/Disbursements/DisbursementReporting';
+import useDisbursements from './components/useDisbursements';
 import Billing from './pages/Institution/Billing';
 import Audit from './pages/Institution/Audit';
 import Census from './pages/Resources/Census';
@@ -44,6 +46,7 @@ function MfiShell() {
   const { disputes, loanApplications, announcementsFor } = useStore();
   const { can } = useAccess();
   const tasks = useAttentionItems();
+  const disb = useDisbursements();
 
   const counts = useMemo(() => {
     const own = disputes.filter((d) => d.mfiId === tenant && OPEN_DISPUTE.includes(d.status));
@@ -60,13 +63,14 @@ function MfiShell() {
     };
   }, [disputes, loanApplications, tenant, alerts, batches, announcementsFor, reads, user?.id]);
 
-  const navGroups = buildNav({ ...counts, unreadNotices: counts.unread.length, pendingTasks: tasks.length }, can);
+  const navGroups = buildNav({ ...counts, pendingDisbursements: can('mfi.applications', 'read') ? disb.pending.length : 0, unreadNotices: counts.unread.length, pendingTasks: tasks.length }, can);
   const readable = (id) => can(id, 'read');
   const notifications = [
     ...(readable('mfi.applications') ? counts.newApplications : []).map((a) => ({ title: `New loan application ${a.id} — ${a.applicant.name}`, time: `Received ${a.submittedAt}` })),
     ...(readable('mfi.disputes') ? counts.dueSoon : []).map((d) => ({ title: `Dispute ${d.id} — MFI response due ${d.mfiDueAt}`, time: `SLA ${slaDaysLeft(d.mfiDueAt)} day(s)` })),
     ...(counts.awaitingApproval && readable('mfi.submissions') ? [{ title: `${counts.awaitingApproval} batch(es) awaiting checker approval`, time: 'Data submission' }] : []),
     ...(readable('mfi.announcements') ? counts.unread : []).filter((n) => n.mandatory).map((n) => ({ title: `Mandatory notice: ${n.title.en}`, time: `Published ${n.publishedAt}` })),
+    ...(disb.overdue.length && readable('mfi.applications') ? [{ title: `${disb.overdue.length} disbursement(s) not reported to CIC within 24 hours`, time: 'Disbursement reporting' }] : []),
     ...(counts.newAlerts && readable('mfi.monitoring') ? [{ title: `${counts.newAlerts} new portfolio alert(s)`, time: 'Nightly monitoring run 02:10' }] : []),
   ];
 
@@ -103,6 +107,7 @@ export default function MfiRoutes() {
           <Route path="credit" element={<Outlet />}>
             <Route index element={<FirstTab tabs={CREDIT_TABS} />} />
             <Route path="applications" element={gate('credit/applications', <ApplicationInbox />)} />
+            <Route path="disbursements" element={gate('credit/disbursements', <DisbursementReporting />)} />
             <Route path="inquiry" element={gate('credit/inquiry', <InquiryPage />)} />
             <Route path="batch" element={gate('credit/batch', <BatchInquiry />)} />
             <Route path="unlocked" element={gate('credit/unlocked', <UnlockedReports />)} />
@@ -125,7 +130,8 @@ export default function MfiRoutes() {
           <Route path="disputes/:disputeId" element={gate('disputes/:disputeId', <DisputeDetail />)} />
           <Route path="monitoring" element={gate('monitoring', <PortfolioAlerts />)} />
           <Route path="institution/users" element={gate('institution/users', <Users />)} />
-          <Route path="institution/api-keys" element={gate('institution/api-keys', <ApiKeys />)} />
+          <Route path="institution/integration" element={gate('institution/integration', <Integration />)} />
+          <Route path="institution/api-keys" element={<Moved to="/mfi/institution/integration" />} />
           <Route path="institution/billing" element={gate('institution/billing', <Billing />)} />
           <Route path="institution/audit" element={gate('institution/audit', <Audit />)} />
           <Route path="resources/announcements" element={gate('resources/announcements', <Announcements />)} />

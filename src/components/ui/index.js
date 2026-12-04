@@ -14,3 +14,5 @@ export { default as Timeline } from './Timeline';
 export { default as Stepper } from './Stepper';
 export { default as MakerCheckerBanner } from './MakerCheckerBanner';
 export { default as ChartCard } from './ChartCard';
+export { default as KpiTile, Sparkline } from './KpiTile';
+export { default as Term } from './Term';
