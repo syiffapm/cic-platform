@@ -10,7 +10,7 @@ import CaseQueue from './components/CaseQueue';
 import CaseDetail from './components/CaseDetail';
 import EscalationMatrix from './components/EscalationMatrix';
 
-const AS_OF_NOW = '24 Sep 2026 10:00';
+const AS_OF_NOW = '24 Nov 2026 10:00';
 
 export default function Helpdesk() {
   const { piiUnmasked, can, store } = useAdmin('adm.helpdesk');

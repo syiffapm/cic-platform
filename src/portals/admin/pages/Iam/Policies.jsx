@@ -117,7 +117,7 @@ export default function Policies() {
               onChange={(e) => setDraft({ ...draft, recertMonths: Number(e.target.value) })} />
             <div className="flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-600 sm:col-span-2">
               <UserX className="mt-0.5 h-4 w-4 shrink-0 text-slate-500" aria-hidden="true" />
-              Nightly job IAM-DORMANT runs at 01:00 and disables accounts idle for more than {draft.dormantDays} days; 2 accounts were disabled in September 2026.
+              Nightly job IAM-DORMANT runs at 01:00 and disables accounts idle for more than {draft.dormantDays} days; 2 accounts were disabled in November 2026.
             </div>
           </div>
         </Card>

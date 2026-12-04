@@ -21,7 +21,7 @@ function mfiResponseDays(d) {
   const h = d.history?.find((x) => /MFI responded|Correction submitted|correction/i.test(x.action) && !/Dispute filed/.test(x.action));
   if (h) return { days: days(d.filedAt, h.at.slice(0, 10)), pending: false };
   if (d.mfiResponse) return { days: null, pending: false };
-  return { days: days(d.filedAt, '2026-09-24'), pending: true };
+  return { days: days(d.filedAt, '2026-11-24'), pending: true };
 }
 
 function slaKey(d) {

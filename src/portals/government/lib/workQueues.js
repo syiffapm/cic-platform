@@ -26,7 +26,7 @@ const readSaved = (key) => {
 /** Supervision records: live store when mounted, otherwise the last saved copy (or the seed). */
 export function useSupervisionRecords() {
   const reg = useRegulator();
-  const saved = useMemo(() => (reg ? null : readSaved('cic.regulator.v1')), [reg]);
+  const saved = useMemo(() => (reg ? null : readSaved('cic.regulator.v2')), [reg]);
   const src = reg ?? saved ?? {};
   const { alerts, cases, infoRequests, statReleases } = src;
   return useMemo(() => ({
@@ -40,7 +40,7 @@ export function useSupervisionRecords() {
 /** Platform-administration collections: live store when mounted, otherwise saved copy or seed. */
 function useAdminRecords() {
   const admin = useAdminStore();
-  const saved = useMemo(() => (admin ? null : readSaved('cic.admin.v1')), [admin]);
+  const saved = useMemo(() => (admin ? null : readSaved('cic.admin.v2')), [admin]);
   return admin?.state ?? saved ?? {};
 }
 

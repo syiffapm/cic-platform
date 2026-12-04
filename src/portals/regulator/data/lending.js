@@ -1,11 +1,11 @@
 /**
- * Lending activity aggregates (DWH monthly cube, cut-off last day of month). Sector-wide counts of
+ * Lending activity aggregates (data warehouse monthly aggregates, cut-off last day of month). Sector-wide counts of
  * loan applications reported by MFIs and made through the Borrower portal. No borrower-level rows.
  */
-export const LENDING_AS_OF = '31 Aug 2026';
+export const LENDING_AS_OF = '31 Oct 2026';
 const AVG_LOAN_MMK = 1_080_000;
 
-const MONTHS = ['Sep 25', 'Oct 25', 'Nov 25', 'Dec 25', 'Jan 26', 'Feb 26', 'Mar 26', 'Apr 26', 'May 26', 'Jun 26', 'Jul 26', 'Aug 26'];
+const MONTHS = ['Nov 25', 'Dec 25', 'Jan 26', 'Feb 26', 'Mar 26', 'Apr 26', 'May 26', 'Jun 26', 'Jul 26', 'Aug 26', 'Sep 26', 'Oct 26'];
 const ONLINE = [2410, 2930, 3480, 4120, 4870, 5610, 6390, 7180, 7940, 8820, 9610, 10420];
 const BRANCH = [58240, 57610, 59080, 61790, 55420, 56930, 58310, 57240, 56080, 55790, 54910, 54180];
 const APPROVAL = [74.8, 75.2, 74.1, 73.6, 74.9, 75.4, 74.2, 73.1, 72.6, 72.9, 73.4, 73.8];
@@ -61,7 +61,7 @@ export const DISBURSED_BY_MFI = {
 /** How citizen accounts were verified at registration (share of all accounts). */
 export const VERIFICATION_SPLIT = [
   { method: 'OTP to phone on record at an MFI', pct: 58 },
-  { method: 'NRC + selfie eKYC', pct: 34 },
+  { method: 'Identity verification for self-service (NRC + selfie)', pct: 34 },
   { method: 'In person at a CIC help desk', pct: 8 },
 ];
 

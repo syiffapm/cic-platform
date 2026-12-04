@@ -10,7 +10,7 @@ export default function RecertCampaign({ months }) {
   const certified = c.managers.reduce((s, m) => s + m.certified, 0);
   const revoked = c.managers.reduce((s, m) => s + m.revoked, 0);
   const pct = Math.round((certified / total) * 100);
-  const daysLeft = Math.ceil((new Date(c.due) - new Date('2026-09-25')) / 86400000);
+  const daysLeft = Math.ceil((new Date(c.due) - new Date('2026-11-25')) / 86400000);
 
   return (
     <Card>

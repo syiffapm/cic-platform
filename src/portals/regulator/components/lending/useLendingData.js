@@ -8,7 +8,7 @@ const STATUSES = ['Submitted', 'Credit check', 'Approved', 'Rejected', 'Disburse
 const PERIOD = { '3m': 3, '6m': 6, '12m': 12 };
 
 /**
- * Aggregated view of the citizen lending journey: monthly DWH aggregates plus today's live
+ * Aggregated view of the citizen lending journey: monthly data warehouse aggregates plus today's live
  * application pipeline. Returns counts only — never names, NRCs or application IDs.
  */
 export default function useLendingData(period = '12m') {

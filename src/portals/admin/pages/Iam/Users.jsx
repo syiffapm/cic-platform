@@ -46,7 +46,7 @@ export default function Users() {
   const mfaPct = active.length ? Math.round((active.filter((u) => u.mfa).length / active.length) * 100) : 0;
   const dormant = accounts.filter((u) => u.status.startsWith('Dormant')).length;
   const locked = accounts.filter((u) => u.status === 'Locked').length;
-  const recertDue = accounts.filter((u) => u.recertDue !== '—' && u.recertDue <= '2026-10-31').length;
+  const recertDue = accounts.filter((u) => u.recertDue !== '—' && u.recertDue <= '2026-12-31').length;
 
   const effect = (id, changes) => ({ target: 'admin', collection: 'adminUsers', op: 'patch', id, changes });
 
@@ -148,7 +148,7 @@ export default function Users() {
         <StatCard label="MFA enrolled" value={`${mfaPct}%`} icon={ShieldCheck} tone="teal" definition="Share of active accounts with a verified MFA factor." asOf={AS_OF} />
         <StatCard label="Dormant auto-disabled" value={dormant} icon={UserX} tone="warm" definition="Accounts disabled automatically after 90 days without sign-in." asOf={AS_OF} />
         <StatCard label="Locked" value={locked} icon={Lock} tone="red" definition="Accounts locked after 5 consecutive failed sign-ins." asOf={AS_OF} />
-        <StatCard label="Recertification due" value={recertDue} icon={ClipboardCheck} tone="violet" definition="Accounts whose 6-monthly access recertification falls due by 31 Oct 2026." asOf={AS_OF} />
+        <StatCard label="Recertification due" value={recertDue} icon={ClipboardCheck} tone="violet" definition="Accounts whose 6-monthly access recertification falls due by 31 Dec 2026." asOf={AS_OF} />
       </div>
 
       <Card>

@@ -20,7 +20,7 @@ export const median = (arr) => {
 };
 
 /** Demo "today" shared with slaDaysLeft in @/lib/format. */
-export const TODAY = '2026-09-24';
+export const TODAY = '2026-11-24';
 export const nowStamp = () => {
   const t = new Date().toTimeString().slice(0, 5);
   return `${TODAY} ${t}`;

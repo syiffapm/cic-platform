@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 /** `reqIds` is kept for traceability in code only — requirement IDs are never shown to users. */
 // eslint-disable-next-line no-unused-vars
-export default function PageHeader({ title, subtitle, breadcrumbs, actions, reqIds }) {
+export default function PageHeader({ title, subtitle, eyebrow, breadcrumbs, actions, reqIds }) {
   return (
     <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <div>
@@ -17,6 +17,7 @@ export default function PageHeader({ title, subtitle, breadcrumbs, actions, reqI
             ))}
           </nav>
         )}
+        {eyebrow && <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-teal-700">{eyebrow}</p>}
         <h1 className="text-2xl font-bold tracking-tight text-slate-900">{title}</h1>
         {subtitle && <p className="mt-1 max-w-3xl text-sm text-slate-500">{subtitle}</p>}
       </div>

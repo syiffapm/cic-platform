@@ -8,7 +8,7 @@ import { INFO_REQUESTS, STAT_RELEASES } from '../data/supervision';
  * statistics releases). Cross-portal records (institutions, approvals, disputes, grievances,
  * announcements, audit log) stay in the shared StoreContext.
  */
-const KEY = 'cic.regulator.v1';
+const KEY = 'cic.regulator.v2';
 const initial = () => ({ cases: CASES, alerts: EWS_ALERTS, rules: EWS_RULES, infoRequests: INFO_REQUESTS, statReleases: STAT_RELEASES });
 
 const Ctx = createContext(null);

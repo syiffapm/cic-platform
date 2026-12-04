@@ -1,12 +1,13 @@
 import { useId, useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { formatNumber } from '@/lib/format';
-import { Alert, Card, CardBody, CardHeader, ChartCard, PageHeader, StatCard } from '@/components/ui';
+import { Alert, Card, CardBody, CardHeader, PageHeader, StatCard } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { DTI_DISTRIBUTION, LOANS_DISTRIBUTION } from '../../data/riskData';
 import { C, axis, axisLabel, tooltip } from '../../lib/chart';
 import { round } from '../../lib/util';
 
-const SNAPSHOT = 'Aug 2026 DWH snapshot';
+const SNAPSHOT = 'Oct 2026 data warehouse snapshot';
 const TOTAL_B = DTI_DISTRIBUTION.reduce((s, d) => s + d.count, 0);
 const TOTAL_P = DTI_DISTRIBUTION.reduce((s, d) => s + d.portfolio, 0);
 

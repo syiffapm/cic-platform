@@ -1,15 +1,16 @@
+import { Link } from 'react-router-dom';
 import { KeyRound, Plug } from 'lucide-react';
 import { Badge, Button, Card, CardHeader, DataTable, useToast } from '@/components/ui';
 import { roleName } from '@/data/roles';
 import { slaDaysLeft } from '@/lib/format';
 import { useAdminCollection } from '../../../context/AdminStore';
 import { today } from '../../../lib/time';
-import { API_CLIENTS } from '../../../data/system';
+import { API_CLIENTS_EXT } from '../../../data/apiManagement';
 
 /** API client registry (ADM-13): mTLS cert expiry, key rotation via maker-checker. */
 export default function ApiClientsCard({ role, readOnly, requestApproval, approvals }) {
   const toast = useToast();
-  const [clients] = useAdminCollection('apiClients', API_CLIENTS);
+  const [clients] = useAdminCollection('apiClientsV2', API_CLIENTS_EXT);
   const checkerRole = role === 'adm_super' ? 'adm_security' : 'adm_super';
   const pendingFor = (id) => approvals.some((a) => a.status === 'Pending' && a.payload?.clientId === id);
 
@@ -18,7 +19,7 @@ export default function ApiClientsCard({ role, readOnly, requestApproval, approv
       type: 'API key rotation',
       summary: `Rotate API key for ${c.id} (${c.mfi})`,
       checkerRole,
-      payload: { clientId: c.id, diff: [{ field: 'Key rotated', from: c.keyRotated, to: today() }], effect: { target: 'admin', collection: 'apiClients', op: 'patch', id: c.id, changes: { keyRotated: today() } } },
+      payload: { clientId: c.id, diff: [{ field: 'Key rotated', from: c.keyRotated, to: today() }], effect: { target: 'admin', collection: 'apiClientsV2', op: 'patch', id: c.id, changes: { keyRotated: today() } } },
     });
     toast(`${a.id} submitted — new key issued after approval`, 'info');
   };
@@ -51,7 +52,7 @@ export default function ApiClientsCard({ role, readOnly, requestApproval, approv
 
   return (
     <Card>
-      <CardHeader icon={Plug} title="API client registry" subtitle={`Rotation requires approval by ${roleName(checkerRole)} · policy: rotate every 180 days`} />
+      <CardHeader icon={Plug} title="API client registry" subtitle={`Rotation requires approval by ${roleName(checkerRole)} · policy: rotate every 180 days`} action={<Link to="/gov/admin/api" className="text-xs font-medium text-primary hover:underline">Open API management →</Link>} />
       <DataTable columns={columns} rows={clients} pageSize={10} searchKeys={['id', 'mfi', 'scopes']} />
     </Card>
   );

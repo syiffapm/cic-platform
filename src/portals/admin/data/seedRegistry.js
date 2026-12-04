@@ -12,8 +12,9 @@ import { TEMPLATE_SEED } from './notifications';
 import { RULE_SETS } from './rules';
 import { SECURITY_EVENTS, SIEM_DEFAULTS } from './security';
 import { REFERENCE_TABLES } from './masterData';
+import { API_CLIENTS_EXT } from './apiManagement';
 
-export const NAV_SEED = { blocks: LANDING_BLOCKS, menu: MENU_ITEMS, publishedAt: '2026-09-12 14:05', publishedBy: 'Daw Moe Moe' };
+export const NAV_SEED = { blocks: LANDING_BLOCKS, menu: MENU_ITEMS, publishedAt: '2026-11-12 14:05', publishedBy: 'Daw Moe Moe' };
 
 /**
  * Starting value of every admin collection, keyed by storage key. The store falls back to
@@ -26,6 +27,7 @@ export const SEED_REGISTRY = {
   iamPolicy: POLICY_SEED,
   roleMatrix: {},
   apiClients: API_CLIENTS,
+  apiClientsV2: API_CLIENTS_EXT,
   featureFlags: FEATURE_FLAGS,
   systemJobs: JOBS,
   systemConfig: SYSTEM_DEFAULTS,

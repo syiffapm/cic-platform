@@ -3,14 +3,14 @@
 export const MEDIA_LIMITS = { image: 10, pdf: 25 }; // MB
 
 export const MEDIA = [
-  { id: 'MED-1041', name: 'cic-hero-yangon.jpg', type: 'image', sizeMb: 2.4, altEn: 'CIC staff assisting a borrower at the Yangon help desk', altMm: 'ရန်ကုန် အကူအညီဌာနတွင် CIC ဝန်ထမ်းက ချေးငွေယူသူကို ကူညီနေပုံ', scan: 'Clean', usage: 3, uploadedBy: 'Ma Yamin', uploadedAt: '2026-09-18 10:12' },
-  { id: 'MED-1042', name: 'annual-report-2025.pdf', type: 'pdf', sizeMb: 18.6, altEn: 'CIC Annual Report 2025 (PDF)', altMm: 'CIC နှစ်ပတ်လည်အစီရင်ခံစာ ၂၀၂၅', scan: 'Clean', usage: 2, uploadedBy: 'Daw Moe Moe', uploadedAt: '2026-08-30 15:40' },
-  { id: 'MED-1043', name: 'statistical-bulletin-q2-2026.pdf', type: 'pdf', sizeMb: 6.2, altEn: 'Statistical bulletin Q2 2026', altMm: 'စာရင်းအင်း သတင်းလွှာ Q2 ၂၀၂၆', scan: 'Clean', usage: 1, uploadedBy: 'Ma Yamin', uploadedAt: '2026-09-02 09:05' },
-  { id: 'MED-1044', name: 'how-it-works-steps.png', type: 'image', sizeMb: 0.8, altEn: 'Four steps: MFI reports, CIC validates, inquiry with consent, borrower checks', altMm: 'အဆင့်လေးဆင့် ပုံကြမ်း', scan: 'Clean', usage: 1, uploadedBy: 'Ma Yamin', uploadedAt: '2026-07-14 11:22' },
-  { id: 'MED-1045', name: 'cbm-logo-footer.svg', type: 'image', sizeMb: 0.1, altEn: 'Central Bank of Myanmar logo', altMm: 'မြန်မာနိုင်ငံတော်ဗဟိုဘဏ် တံဆိပ်', scan: 'Clean', usage: 12, uploadedBy: 'U Soe Paing', uploadedAt: '2026-01-05 08:30' },
-  { id: 'MED-1046', name: 'dispute-guideline-2026.pdf', type: 'pdf', sizeMb: 1.9, altEn: 'Borrower dispute guideline 2026', altMm: 'အငြင်းပွားမှု လမ်းညွှန် ၂၀၂၆', scan: 'Quarantined', usage: 0, uploadedBy: 'Ma Yamin', uploadedAt: '2026-09-24 16:48' },
-  { id: 'MED-1047', name: 'mfi-directory-banner.jpg', type: 'image', sizeMb: 3.1, altEn: 'Map of Myanmar with licensed MFI branch locations', altMm: 'လိုင်စင်ရ MFI ရုံးခွဲများ မြေပုံ', scan: 'Clean', usage: 0, uploadedBy: 'Daw Moe Moe', uploadedAt: '2026-09-10 13:15' },
-  { id: 'MED-1048', name: 'privacy-notice-v3.pdf', type: 'pdf', sizeMb: 0.6, altEn: 'Privacy notice version 3', altMm: 'ကိုယ်ရေးအချက်အလက် ကာကွယ်မှု သတိပေးချက် ဗားရှင်း ၃', scan: 'Clean', usage: 4, uploadedBy: 'U Nay Lin', uploadedAt: '2026-06-21 10:00' },
+  { id: 'MED-1041', name: 'cic-hero-yangon.jpg', type: 'image', sizeMb: 2.4, altEn: 'CIC staff assisting a borrower at the Yangon help desk', altMm: 'ရန်ကုန် အကူအညီဌာနတွင် CIC ဝန်ထမ်းက ချေးငွေယူသူကို ကူညီနေပုံ', scan: 'Clean', usage: 3, uploadedBy: 'Ma Yamin', uploadedAt: '2026-11-18 10:12' },
+  { id: 'MED-1042', name: 'annual-report-2025.pdf', type: 'pdf', sizeMb: 18.6, altEn: 'CIC Annual Report 2025 (PDF)', altMm: 'CIC နှစ်ပတ်လည်အစီရင်ခံစာ ၂၀၂၅', scan: 'Clean', usage: 2, uploadedBy: 'Daw Moe Moe', uploadedAt: '2026-10-30 15:40' },
+  { id: 'MED-1043', name: 'statistical-bulletin-q2-2026.pdf', type: 'pdf', sizeMb: 6.2, altEn: 'Statistical bulletin Q2 2026', altMm: 'စာရင်းအင်း သတင်းလွှာ Q2 ၂၀၂၆', scan: 'Clean', usage: 1, uploadedBy: 'Ma Yamin', uploadedAt: '2026-11-02 09:05' },
+  { id: 'MED-1044', name: 'how-it-works-steps.png', type: 'image', sizeMb: 0.8, altEn: 'Four steps: MFI reports, CIC validates, inquiry with consent, borrower checks', altMm: 'အဆင့်လေးဆင့် ပုံကြမ်း', scan: 'Clean', usage: 1, uploadedBy: 'Ma Yamin', uploadedAt: '2026-09-14 11:22' },
+  { id: 'MED-1045', name: 'cbm-logo-footer.svg', type: 'image', sizeMb: 0.1, altEn: 'Central Bank of Myanmar logo', altMm: 'မြန်မာနိုင်ငံတော်ဗဟိုဘဏ် တံဆိပ်', scan: 'Clean', usage: 12, uploadedBy: 'U Soe Paing', uploadedAt: '2026-03-05 08:30' },
+  { id: 'MED-1046', name: 'dispute-guideline-2026.pdf', type: 'pdf', sizeMb: 1.9, altEn: 'Borrower dispute guideline 2026', altMm: 'အငြင်းပွားမှု လမ်းညွှန် ၂၀၂၆', scan: 'Quarantined', usage: 0, uploadedBy: 'Ma Yamin', uploadedAt: '2026-11-24 16:48' },
+  { id: 'MED-1047', name: 'mfi-directory-banner.jpg', type: 'image', sizeMb: 3.1, altEn: 'Map of Myanmar with licensed MFI branch locations', altMm: 'လိုင်စင်ရ MFI ရုံးခွဲများ မြေပုံ', scan: 'Clean', usage: 0, uploadedBy: 'Daw Moe Moe', uploadedAt: '2026-11-10 13:15' },
+  { id: 'MED-1048', name: 'privacy-notice-v3.pdf', type: 'pdf', sizeMb: 0.6, altEn: 'Privacy notice version 3', altMm: 'ကိုယ်ရေးအချက်အလက် ကာကွယ်မှု သတိပေးချက် ဗားရှင်း ၃', scan: 'Clean', usage: 4, uploadedBy: 'U Nay Lin', uploadedAt: '2026-08-21 10:00' },
 ];
 
 export const LANDING_BLOCKS = [
@@ -39,12 +39,12 @@ export const TIERS = ['Tier 1', 'Tier 2', 'Tier 3'];
 
 /** acks: { [mfiId]: { readAt, by, ackAt } } */
 export const NOTICES = [
-  { id: 'TN-2031', title: 'Mandatory NRC format change for October submissions', body: 'From the October 2026 reporting cycle, NRC numbers must use the Unicode format 12/OUKAMA(N)245781. Legacy Zawgyi values will be rejected at validation.', tiers: ['Tier 1', 'Tier 2', 'Tier 3'], regions: [], due: '2026-09-30', sentAt: '2026-09-15 09:00', sentBy: 'Daw Moe Moe',
-    acks: { 'MFI-001': { readAt: '2026-09-15 10:02', by: 'Daw Khin Myat (Compliance)', ackAt: '2026-09-15 10:05' }, 'MFI-002': { readAt: '2026-09-16 08:44', by: 'U Kyaw Zin', ackAt: '2026-09-16 09:10' }, 'MFI-003': { readAt: '2026-09-15 14:20', by: 'Ma Thiri', ackAt: '2026-09-17 11:00' }, 'MFI-005': { readAt: '2026-09-18 13:30', by: 'Ko Aung Min', ackAt: '2026-09-18 13:31' }, 'MFI-008': { readAt: '2026-09-20 09:15' }, 'MFI-012': { readAt: '2026-09-16 16:00', by: 'Daw Nwe Nwe', ackAt: '2026-09-16 16:12' } } },
-  { id: 'TN-2027', title: 'Tier 3 capital adequacy data call — Q3 2026', body: 'Tier 3 institutions must upload the capital adequacy template by 20 September 2026.', tiers: ['Tier 3'], regions: [], due: '2026-09-20', sentAt: '2026-09-05 11:30', sentBy: 'U Soe Paing',
-    acks: { 'MFI-009': { readAt: '2026-09-06 09:00', by: 'U Min Thu', ackAt: '2026-09-06 09:20' }, 'MFI-010': { readAt: '2026-09-12 10:10' } } },
-  { id: 'TN-2019', title: 'Ayeyarwady flood relief: repayment reporting guidance', body: 'Rescheduled loans in flood-affected townships must be flagged with restructure code R2.', tiers: [], regions: ['Ayeyarwady'], due: '2026-10-05', sentAt: '2026-09-22 15:00', sentBy: 'Daw Moe Moe',
-    acks: { 'MFI-003': { readAt: '2026-09-22 16:40', by: 'Ma Thiri', ackAt: '2026-09-23 09:00' } } },
+  { id: 'TN-2031', title: 'Mandatory NRC format change for December submissions', body: 'From the December 2026 reporting cycle, NRC numbers must use the Unicode format 12/OUKAMA(N)245781. Legacy Zawgyi values will be rejected at validation.', tiers: ['Tier 1', 'Tier 2', 'Tier 3'], regions: [], due: '2026-11-30', sentAt: '2026-11-15 09:00', sentBy: 'Daw Moe Moe',
+    acks: { 'MFI-001': { readAt: '2026-11-15 10:02', by: 'Daw Khin Myat (Compliance)', ackAt: '2026-11-15 10:05' }, 'MFI-002': { readAt: '2026-11-16 08:44', by: 'U Kyaw Zin', ackAt: '2026-11-16 09:10' }, 'MFI-003': { readAt: '2026-11-15 14:20', by: 'Ma Thiri', ackAt: '2026-11-17 11:00' }, 'MFI-005': { readAt: '2026-11-18 13:30', by: 'Ko Aung Min', ackAt: '2026-11-18 13:31' }, 'MFI-008': { readAt: '2026-11-20 09:15' }, 'MFI-012': { readAt: '2026-11-16 16:00', by: 'Daw Nwe Nwe', ackAt: '2026-11-16 16:12' } } },
+  { id: 'TN-2027', title: 'Tier 3 capital adequacy data call — Q3 2026', body: 'Tier 3 institutions must upload the capital adequacy template by 20 November 2026.', tiers: ['Tier 3'], regions: [], due: '2026-11-20', sentAt: '2026-11-05 11:30', sentBy: 'U Soe Paing',
+    acks: { 'MFI-009': { readAt: '2026-11-06 09:00', by: 'U Min Thu', ackAt: '2026-11-06 09:20' }, 'MFI-010': { readAt: '2026-11-12 10:10' } } },
+  { id: 'TN-2019', title: 'Ayeyarwady flood relief: repayment reporting guidance', body: 'Rescheduled loans in flood-affected townships must be flagged with restructure code R2.', tiers: [], regions: ['Ayeyarwady'], due: '2026-12-05', sentAt: '2026-11-22 15:00', sentBy: 'Daw Moe Moe',
+    acks: { 'MFI-003': { readAt: '2026-11-22 16:40', by: 'Ma Thiri', ackAt: '2026-11-23 09:00' } } },
 ];
 
 export const FIELD_TYPES = ['text', 'textarea', 'select', 'radio', 'file', 'date'];
@@ -75,12 +75,12 @@ export const FORMS = [
 ];
 
 export const SUBMISSIONS = [
-  { id: 'SUB-88412', form: 'FRM-GRV', at: '2026-09-25 08:41', summary: 'MFI charged extra fee for report copy', township: 'Hlaingthaya', ticket: 'HD-24518', status: 'Open' },
-  { id: 'SUB-88409', form: 'FRM-GRV', at: '2026-09-24 17:05', summary: 'Wrong loan balance shown by Golden Delta', township: 'Hinthada', ticket: 'HD-24511', status: 'In review' },
-  { id: 'SUB-88401', form: 'FRM-FBK', at: '2026-09-24 14:22', summary: 'Partly — Myanmar font too small on mobile', township: 'Mandalay', ticket: 'HD-24503', status: 'Resolved' },
-  { id: 'SUB-88397', form: 'FRM-GRV', at: '2026-09-24 10:18', summary: 'Could not activate account with OTP', township: 'Monywa', ticket: 'HD-24498', status: 'Resolved' },
-  { id: 'SUB-88390', form: 'FRM-SRV', at: '2026-09-23 19:47', summary: 'Survey response (Ayeyarwady)', township: 'Pathein', ticket: 'HD-24490', status: 'Closed' },
-  { id: 'SUB-88386', form: 'FRM-FBK', at: '2026-09-23 12:30', summary: 'Yes — directory search helpful', township: 'Taunggyi', ticket: 'HD-24485', status: 'Closed' },
+  { id: 'SUB-88412', form: 'FRM-GRV', at: '2026-11-25 08:41', summary: 'MFI charged extra fee for report copy', township: 'Hlaingthaya', ticket: 'HD-24518', status: 'Open' },
+  { id: 'SUB-88409', form: 'FRM-GRV', at: '2026-11-24 17:05', summary: 'Wrong loan balance shown by Golden Delta', township: 'Hinthada', ticket: 'HD-24511', status: 'In review' },
+  { id: 'SUB-88401', form: 'FRM-FBK', at: '2026-11-24 14:22', summary: 'Partly — Myanmar font too small on mobile', township: 'Mandalay', ticket: 'HD-24503', status: 'Resolved' },
+  { id: 'SUB-88397', form: 'FRM-GRV', at: '2026-11-24 10:18', summary: 'Could not activate account with OTP', township: 'Monywa', ticket: 'HD-24498', status: 'Resolved' },
+  { id: 'SUB-88390', form: 'FRM-SRV', at: '2026-11-23 19:47', summary: 'Survey response (Ayeyarwady)', township: 'Pathein', ticket: 'HD-24490', status: 'Closed' },
+  { id: 'SUB-88386', form: 'FRM-FBK', at: '2026-11-23 12:30', summary: 'Yes — directory search helpful', township: 'Taunggyi', ticket: 'HD-24485', status: 'Closed' },
 ];
 
 export const GLOBAL_SETTINGS = {
@@ -98,14 +98,14 @@ export const GLOBAL_SETTINGS = {
   telegram: 'https://t.me/cicmyanmar',
   bannerOn: false,
   bannerSeverity: 'Warning',
-  bannerEn: 'Scheduled maintenance: Borrower portal unavailable Sat 27 Sep 22:00–02:00.',
-  bannerMm: 'စနစ်ပြုပြင်ထိန်းသိမ်းမှု - စက်တင်ဘာ ၂၇ စနေ ၂၂:၀၀–၀၂:၀၀ တွင် ချေးငွေယူသူ ပေါ်တယ် ရပ်နားမည်။',
+  bannerEn: 'Scheduled maintenance: Borrower portal unavailable Sat 27 Nov 22:00–02:00.',
+  bannerMm: 'စနစ်ပြုပြင်ထိန်းသိမ်းမှု - နိုဝင်ဘာ ၂၇ စနေ ၂၂:၀၀–၀၂:၀၀ တွင် ချေးငွေယူသူ ပေါ်တယ် ရပ်နားမည်။',
 };
 
 export const VIEWS_TREND = [
-  { week: '28 Jul', en: 18200, mm: 26400 }, { week: '04 Aug', en: 19100, mm: 28900 }, { week: '11 Aug', en: 17600, mm: 27300 },
-  { week: '18 Aug', en: 20400, mm: 31200 }, { week: '25 Aug', en: 22800, mm: 34600 }, { week: '01 Sep', en: 21900, mm: 35800 },
-  { week: '08 Sep', en: 23500, mm: 38100 }, { week: '15 Sep', en: 24700, mm: 40200 }, { week: '22 Sep', en: 25300, mm: 41900 },
+  { week: '28 Jul', en: 18200, mm: 26400 }, { week: '04 Oct', en: 19100, mm: 28900 }, { week: '11 Oct', en: 17600, mm: 27300 },
+  { week: '18 Oct', en: 20400, mm: 31200 }, { week: '25 Oct', en: 22800, mm: 34600 }, { week: '01 Nov', en: 21900, mm: 35800 },
+  { week: '08 Nov', en: 23500, mm: 38100 }, { week: '15 Nov', en: 24700, mm: 40200 }, { week: '22 Nov', en: 25300, mm: 41900 },
 ];
 
 export const TOP_PAGES = [

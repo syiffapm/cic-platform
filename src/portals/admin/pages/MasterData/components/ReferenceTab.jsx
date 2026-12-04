@@ -113,7 +113,7 @@ export default function ReferenceTab({ config }) {
                 return f.options ? <Select key={f.key} {...common} options={f.options} /> : <Input key={f.key} {...common} type={f.type ?? 'text'} hint={locked ? 'Business key cannot be changed' : undefined} />;
               })}
             </div>
-            <Textarea label="Reason for change" required rows={2} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. CBM reference rate update 24 Sep 2026" />
+            <Textarea label="Reason for change" required rows={2} value={reason} onChange={(e) => setReason(e.target.value)} placeholder="e.g. CBM reference rate update 24 Nov 2026" />
             <MakerCheckerBanner maker={user?.name} checker={roleName(checkerRole)} note="Reference data is used by ingestion validation and every portal. The change applies only after a checker approves." />
           </div>
         )}

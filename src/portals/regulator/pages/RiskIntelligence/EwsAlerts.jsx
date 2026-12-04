@@ -10,7 +10,7 @@ import { ScopeChip } from '@/portals/government/components/FeatureGuard';
 import FocusBanner, { useFocusParam } from '@/portals/government/components/FocusBanner';
 import ConfirmReasonModal from '@/portals/government/components/ConfirmReasonModal';
 import { useRegionScope } from '@/portals/government/lib/access';
-import { Badge, Button, Card, DataTable, PageHeader, Select, StatCard, Tabs, useToast } from '@/components/ui';
+import { Badge, Button, Card, DataTable, PageHeader, Select, StatCard, Tabs, useToast, Term } from '@/components/ui';
 import RulesLibrary from '../../components/ews/RulesLibrary';
 import { MfiLink, SeverityBadge, useInstitutionMap } from '../../components/common';
 import { ruleById } from '../../data/ews';
@@ -93,7 +93,7 @@ export default function EwsAlerts() {
     <div>
       <PageHeader
         title="Early-warning system"
-        subtitle={`Alerts raised by versioned EWS rules on the ${AS_OF} data cut. "Investigate" opens a supervisory case with owner and deadline.`}
+        subtitle={<>Alerts raised automatically by versioned <Term id="ews">early-warning</Term> rules on the {AS_OF} data. &quot;Investigate&quot; opens a supervisory case with an owner and deadline.</>}
         actions={<ScopeChip />}
       />
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

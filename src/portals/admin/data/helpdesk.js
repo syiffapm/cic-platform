@@ -12,16 +12,16 @@ export const BORROWER_PII = {
 
 export const ID_TICKETS = [
   {
-    id: 'IDV-2026-0231', borrowerId: 'BRW-012877', borrowerName: 'U Kyaw Zin Htet', subject: 'Cannot pass NRC + phone OTP check — phone number changed', channel: 'Hotline', status: 'Open', createdAt: '2026-09-22', dueAt: '2026-09-25', assignee: 'Ma Hsu Lai',
-    history: [{ at: '2026-09-22 10:14', by: 'Hotline IVR', action: 'Ticket created from call-back request' }],
+    id: 'IDV-2026-0231', borrowerId: 'BRW-012877', borrowerName: 'U Kyaw Zin Htet', subject: 'Cannot pass NRC + phone OTP check — phone number changed', channel: 'Hotline', status: 'Open', createdAt: '2026-11-22', dueAt: '2026-11-25', assignee: 'Ma Hsu Lai',
+    history: [{ at: '2026-11-22 10:14', by: 'Hotline IVR', action: 'Ticket created from call-back request' }],
   },
   {
-    id: 'IDV-2026-0228', borrowerId: 'BRW-013340', borrowerName: 'Daw Khin Mar Lwin', subject: 'Registered with Zawgyi name; self-service login fails name match', channel: 'Borrower portal', status: 'Investigating', createdAt: '2026-09-19', dueAt: '2026-09-23', assignee: 'Ma Hsu Lai',
-    history: [{ at: '2026-09-19 15:02', by: 'Daw Khin Mar Lwin', action: 'Ticket raised from login help page' }, { at: '2026-09-20 09:30', by: 'Ma Hsu Lai (Helpdesk)', action: 'Requested NRC photo via secure upload' }],
+    id: 'IDV-2026-0228', borrowerId: 'BRW-013340', borrowerName: 'Daw Khin Mar Lwin', subject: 'Registered with Zawgyi name; self-service login fails name match', channel: 'Borrower portal', status: 'Investigating', createdAt: '2026-11-19', dueAt: '2026-11-23', assignee: 'Ma Hsu Lai',
+    history: [{ at: '2026-11-19 15:02', by: 'Daw Khin Mar Lwin', action: 'Ticket raised from login help page' }, { at: '2026-11-20 09:30', by: 'Ma Hsu Lai (Helpdesk)', action: 'Requested NRC photo via secure upload' }],
   },
   {
-    id: 'IDV-2026-0219', borrowerId: 'BRW-000921', borrowerName: 'Ko Nay Myo Aung', subject: 'New NRC card issued — report shows old NRC only', channel: 'Walk-in', status: 'Resolved', createdAt: '2026-09-09', dueAt: '2026-09-16', assignee: 'Ko Zaw Lin',
-    history: [{ at: '2026-09-09 11:20', by: 'Ko Zaw Lin (Helpdesk)', action: 'Walk-in verification completed' }, { at: '2026-09-13 16:45', by: 'Ko Pyae Sone (CIC)', action: 'Previous NRC linked; identity lineage updated' }],
+    id: 'IDV-2026-0219', borrowerId: 'BRW-000921', borrowerName: 'Ko Nay Myo Aung', subject: 'New NRC card issued — report shows old NRC only', channel: 'Walk-in', status: 'Resolved', createdAt: '2026-11-09', dueAt: '2026-11-16', assignee: 'Ko Zaw Lin',
+    history: [{ at: '2026-11-09 11:20', by: 'Ko Zaw Lin (Helpdesk)', action: 'Walk-in verification completed' }, { at: '2026-11-13 16:45', by: 'Ko Pyae Sone (CIC)', action: 'Previous NRC linked; identity lineage updated' }],
   },
 ];
 

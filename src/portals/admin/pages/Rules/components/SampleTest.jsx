@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { PlayCircle } from 'lucide-react';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Button, Card, CardBody, CardHeader, ChartCard, Select } from '@/components/ui';
+import { Button, Card, CardBody, CardHeader, Select } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { formatNumber } from '@/lib/format';
 import { useAdmin } from '../../../lib/useAdmin';
 import { nowStamp } from '../../../lib/time';
@@ -65,7 +66,7 @@ export default function SampleTest({ candidate, active, api }) {
 
       {done && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <ChartCard className="lg:col-span-2" title={`${FAMILIES[candidate.family].label} distribution`} subtitle="Borrowers per band — active vs candidate" asOf="31 Aug 2026 (frozen cohort)" height={240}>
+          <ChartCard className="lg:col-span-2" title={`${FAMILIES[candidate.family].label} distribution`} subtitle="Borrowers per band — active vs candidate" asOf="31 Oct 2026 (frozen cohort)" height={240}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />

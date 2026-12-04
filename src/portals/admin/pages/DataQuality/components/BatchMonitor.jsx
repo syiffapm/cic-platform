@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { RefreshCw } from 'lucide-react';
-import { Alert, Badge, Button, Card, DataTable, Modal, Select, useToast } from '@/components/ui';
+import { Alert, Badge, Button, Card, DataTable, Modal, Select, useToast, Term } from '@/components/ui';
 import { formatNumber } from '@/lib/format';
 import { useAdmin } from '../../../lib/useAdmin';
 import { nowStamp } from '../../../lib/time';
@@ -45,7 +45,7 @@ export default function BatchMonitor({ batches, api }) {
       key: 'rej', header: 'Rejected', className: 'text-right',
       render: (b) => (b.dq == null ? '—' : `${(((b.rows - b.accepted) / b.rows) * 100).toFixed(1)}%`),
     },
-    { key: 'dq', header: 'DQ score', sortable: true, className: 'text-right', render: (b) => <span className={`font-semibold ${dqTone(b.dq)}`}>{b.dq == null ? '—' : `${b.dq}%`}</span> },
+    { key: 'dq', header: <Term id="dq">Data quality</Term>, sortable: true, className: 'text-right', render: (b) => <span className={`font-semibold ${dqTone(b.dq)}`}>{b.dq == null ? '—' : `${b.dq}%`}</span> },
     {
       key: 'status', header: 'Status',
       render: (b) => (

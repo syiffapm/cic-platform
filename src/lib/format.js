@@ -48,6 +48,6 @@ export function maskPhone(phone) {
 export const uid = (prefix = 'ID') => `${prefix}-${Date.now().toString(36).toUpperCase()}${Math.random().toString(36).slice(2, 5).toUpperCase()}`;
 
 /** Days remaining until an SLA due date; negative = breached. */
-export function slaDaysLeft(dueDate, now = new Date('2026-09-24T10:00:00')) {
+export function slaDaysLeft(dueDate, now = new Date('2026-11-24T10:00:00')) {
   return Math.ceil((new Date(dueDate) - now) / 86400000);
 }

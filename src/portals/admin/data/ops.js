@@ -4,9 +4,9 @@
  */
 import { SECTOR_TREND } from '@/data/kpis';
 
-export const DASH_AS_OF = '25 Sep 2026 09:00';
+export const DASH_AS_OF = '25 Nov 2026 09:00';
 
-/** Reports issued per day, last 30 days (26 Aug – 24 Sep 2026). Weekends are lower. */
+/** Reports issued per day, last 30 days (26 Aug – 24 Nov 2026). Weekends are lower. */
 export const DAILY_REPORTS = Array.from({ length: 30 }, (_, i) => {
   const d = new Date(Date.UTC(2026, 7, 26 + i));
   const dow = d.getUTCDay();
@@ -34,12 +34,12 @@ export const SYSTEM_HEALTH = [
 ];
 
 export const INCIDENTS = [
-  { id: 'INC-2026-044', title: 'Nightly report generation slow (p95 3.1 s)', severity: 'Medium', status: 'Investigating', opened: '2026-09-25 02:40', owner: 'Ko Htet Naing' },
-  { id: 'INC-2026-043', title: 'SMS gateway delivery delays (Ooredoo route)', severity: 'Low', status: 'Open', opened: '2026-09-24 16:05', owner: 'Ma Hsu Lai' },
-  { id: 'INC-2026-041', title: 'EWS recompute job failed — timeout on MFI-004 batch', severity: 'High', status: 'Open', opened: '2026-09-24 05:12', owner: 'Ko Pyae Sone' },
+  { id: 'INC-2026-044', title: 'Nightly report generation slow (p95 3.1 s)', severity: 'Medium', status: 'Investigating', opened: '2026-11-25 02:40', owner: 'Ko Htet Naing' },
+  { id: 'INC-2026-043', title: 'SMS gateway delivery delays (Ooredoo route)', severity: 'Low', status: 'Open', opened: '2026-11-24 16:05', owner: 'Ma Hsu Lai' },
+  { id: 'INC-2026-041', title: 'EWS recompute job failed — timeout on MFI-004 batch', severity: 'High', status: 'Open', opened: '2026-11-24 05:12', owner: 'Ko Pyae Sone' },
 ];
 
-export const BACKUP_SUMMARY = { last: '2026-09-25 08:30', frequency: 'Hourly', rpoAchieved: '28 min', rpoTarget: '1 h', lastRestoreTest: '2026-07-14', rtoAchieved: '2 h 41 min' };
+export const BACKUP_SUMMARY = { last: '2026-11-25 08:30', frequency: 'Hourly', rpoAchieved: '28 min', rpoTarget: '1 h', lastRestoreTest: '2026-09-14', rtoAchieved: '2 h 41 min' };
 
 /** Content dashboard (CMS-16). */
 export const TOP_PAGES = [

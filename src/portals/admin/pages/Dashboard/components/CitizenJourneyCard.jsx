@@ -9,7 +9,7 @@ import { CITIZEN_AS_OF, CITIZEN_OPS } from '../../../data/citizens';
 
 const STATUSES = ['Submitted', 'Credit check', 'Approved', 'Rejected', 'Disbursed', 'Withdrawn'];
 const STATUS_TONE = { Submitted: 'blue', 'Credit check': 'violet', Approved: 'green', Rejected: 'red', Disbursed: 'teal', Withdrawn: 'slate' };
-const TODAY = '2026-09-25';
+const TODAY = '2026-11-25';
 
 /** Citizen journey as operations sees it: accounts, verification queue, applications, consents. Aggregates only. */
 export default function CitizenJourneyCard({ store, links = {} }) {
@@ -26,7 +26,7 @@ export default function CitizenJourneyCard({ store, links = {} }) {
         <StatCard label={`Citizen accounts (+${formatNumber(CITIZEN_OPS.newThisWeek + liveRegistrations)} this week)`} value={formatNumber(CITIZEN_OPS.totalAccounts + liveRegistrations)} icon={Users} tone="navy"
           definition="Borrower portal accounts (verified and pending), excluding closed accounts" asOf={CITIZEN_AS_OF} />
         <StatCard label={`Identity checks pending (${pendingTickets} helpdesk tickets)`} value={formatNumber(CITIZEN_OPS.pendingVerification)} icon={Fingerprint} tone="warm"
-          definition="Registrations waiting for eKYC review or a walk-in check; tickets are cases raised to the helpdesk" asOf={CITIZEN_AS_OF} />
+          definition="Registrations waiting for identity verification review or a walk-in check; tickets are cases raised to the helpdesk" asOf={CITIZEN_AS_OF} />
         <StatCard label="Loan applications in flight" value={byStatus.filter((s) => ['Submitted', 'Credit check'].includes(s.status)).reduce((a, s) => a + s.count, 0)} icon={UserPlus} tone="teal"
           definition="Applications submitted with digital consent and not yet decided by the MFI" asOf={CITIZEN_AS_OF} />
         <StatCard label="Consents in force" value={formatNumber(CITIZEN_OPS.consentsInForce + liveConsents)} icon={FileSignature} tone="violet"

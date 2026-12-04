@@ -1,6 +1,7 @@
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { FileSignature } from 'lucide-react';
-import { Alert, Badge, Card, CardHeader, ChartCard, DataTable, PageHeader, StatCard, Toggle } from '@/components/ui';
+import { Alert, Badge, Card, CardHeader, DataTable, PageHeader, StatCard, Toggle } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { ALT_DATA_COVERAGE, ALT_DATA_SOURCES } from '../../data/riskData';
 import { C, axis, axisLabel, legend, tooltip } from '../../lib/chart';
 
@@ -27,9 +28,9 @@ export default function AltDataHub() {
       </Alert>
 
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard label="Telco match rate" value="76%" tone="teal" definition="Consented pilot borrowers whose mobile number matched an active subscriber at the partner operator" asOf="31 Aug 2026" />
-        <StatCard label="Utility match rate" value="33%" tone="warm" definition="Consented pilot borrowers matched to an electricity billing account (Yangon and Mandalay)" asOf="31 Aug 2026" />
-        <StatCard label="Partners live" value={`${live} of ${ALT_DATA_SOURCES.length}`} tone="navy" icon={FileSignature} definition="Partners with a signed data-sharing agreement and an active monthly feed" asOf="24 Sep 2026" />
+        <StatCard label="Telco match rate" value="76%" tone="teal" definition="Consented pilot borrowers whose mobile number matched an active subscriber at the partner operator" asOf="31 Oct 2026" />
+        <StatCard label="Utility match rate" value="33%" tone="warm" definition="Consented pilot borrowers matched to an electricity billing account (Yangon and Mandalay)" asOf="31 Oct 2026" />
+        <StatCard label="Partners live" value={`${live} of ${ALT_DATA_SOURCES.length}`} tone="navy" icon={FileSignature} definition="Partners with a signed data-sharing agreement and an active monthly feed" asOf="24 Nov 2026" />
       </div>
 
       <ChartCard title="Pilot coverage by region" subtitle="Share of consented pilot borrowers matched to a partner record (%)" height={300}>

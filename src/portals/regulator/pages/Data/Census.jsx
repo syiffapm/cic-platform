@@ -3,7 +3,8 @@ import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAx
 import { CalendarClock } from 'lucide-react';
 import { AS_OF } from '@/data/kpis';
 import { formatMMK, formatNumber } from '@/lib/format';
-import { Badge, Card, CardBody, CardHeader, ChartCard, DataTable, PageHeader, Tabs } from '@/components/ui';
+import { Badge, Card, CardBody, CardHeader, DataTable, PageHeader, Tabs } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { ScopeChip } from '@/portals/government/components/FeatureGuard';
 import { useRegionScope } from '@/portals/government/lib/access';
 import TownshipMap, { useGeo } from '../../components/TownshipMap';
@@ -96,7 +97,7 @@ export default function Census() {
                 </select>
               </label>
             </div>
-            <p className="mt-2 text-[11px] text-slate-500">Source: credit registry → DWH township aggregates · As of {AS_OF}</p>
+            <p className="mt-2 text-[11px] text-slate-500">Source: credit registry → data warehouse township aggregates · As of {AS_OF}</p>
           </CardBody>
         </Card>
         <Card>

@@ -1,40 +1,71 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Area, Bar, BarChart, CartesianGrid, ComposedChart, Legend, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis,
 } from 'recharts';
 import { ArrowRight } from 'lucide-react';
 import { AS_OF } from '@/data/kpis';
-import { Badge, Card, CardBody, CardHeader, ChartCard } from '@/components/ui';
+import { Badge, Card, CardBody, CardHeader, Term } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { C, axis, axisLabel, legend, par30Tone, tooltip } from '../../lib/chart';
+import { GRANULARITY, GRANULARITY_NOTE } from '../../data/executive';
 
-export function TrendChart({ data }) {
+/** Day / Week / Month switch for time-series charts (GOV-2). */
+export function PeriodToggle({ value, onChange, label = 'Time period' }) {
   return (
-    <ChartCard title="Gross portfolio trend" subtitle="Outstanding principal of active loans, MMK billions" asOf={AS_OF} height={280}>
+    <div role="group" aria-label={label} className="flex rounded-lg border border-slate-200 bg-white p-0.5 text-xs">
+      {GRANULARITY.map(([id, text]) => (
+        <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)}
+          className={`rounded-md px-2.5 py-1 font-medium transition-colors ${value === id ? 'bg-primary text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'}`}>{text}</button>
+      ))}
+    </div>
+  );
+}
+
+const X_LABEL = { day: 'Day', week: 'Week', month: 'Month' };
+const tickGap = (g) => (g === 'day' ? 4 : 1);
+
+/** `getSeries(granularity)` → [{ label, portfolio, par30, … }] */
+export function TrendChart({ getSeries }) {
+  const [g, setG] = useState('month');
+  const data = getSeries(g);
+  return (
+    <ChartCard title="Gross portfolio trend" subtitle={`Total still owed on active loans, MMK billions · ${GRANULARITY_NOTE[g]}`} action={<PeriodToggle value={g} onChange={setG} label="Portfolio trend period" />} asOf={AS_OF} height={280}>
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 16 }}>
           <CartesianGrid stroke={C.grid} vertical={false} />
-          <XAxis dataKey="month" {...axis} label={axisLabel('Month')} />
-          <YAxis yAxisId="p" {...axis} width={56} label={axisLabel('MMK bn', true)} />
+          <XAxis dataKey="label" {...axis} interval={tickGap(g)} label={axisLabel(X_LABEL[g])} />
+          <YAxis yAxisId="p" {...axis} width={56} domain={g === 'month' ? [0, 'auto'] : ['dataMin - 10', 'dataMax + 5']} tickFormatter={(v) => Math.round(v).toLocaleString()} label={axisLabel('MMK bn', true)} />
           <Tooltip {...tooltip} formatter={(v) => [`${v.toLocaleString()} bn MMK`, 'Portfolio']} />
-          <Bar yAxisId="p" dataKey="portfolio" name="Portfolio (MMK bn)" fill={C.navy} radius={[4, 4, 0, 0]} maxBarSize={28} />
+          {g === 'month'
+            ? <Bar yAxisId="p" dataKey="portfolio" name="Portfolio (MMK bn)" fill={C.navy} radius={[4, 4, 0, 0]} maxBarSize={28} />
+            : <Area yAxisId="p" dataKey="portfolio" name="Portfolio (MMK bn)" stroke={C.navy} strokeWidth={2} fill={C.navy} fillOpacity={0.12} />}
         </ComposedChart>
       </ResponsiveContainer>
     </ChartCard>
   );
 }
 
-export function Par30Chart({ data }) {
+export function Par30Chart({ getSeries }) {
+  const [g, setG] = useState('month');
+  const data = getSeries(g);
   return (
-    <ChartCard title="PAR30 trend" subtitle="Share of portfolio ≥ 30 days past due; dashed line = EWS-R01 threshold 5%" asOf={AS_OF} height={280}>
+    <ChartCard
+      title={<Term id="par30">PAR30 trend</Term>}
+      subtitle={<>Share of money lent that is 30+ days late; dashed line = <Term id="ews">early-warning</Term> threshold 5% · {GRANULARITY_NOTE[g]}</>}
+      action={<PeriodToggle value={g} onChange={setG} label="PAR30 trend period" />}
+      asOf={AS_OF}
+      height={280}
+    >
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={data} margin={{ top: 8, right: 8, left: 8, bottom: 16 }}>
           <CartesianGrid stroke={C.grid} vertical={false} />
-          <XAxis dataKey="month" {...axis} label={axisLabel('Month')} />
+          <XAxis dataKey="label" {...axis} interval={tickGap(g)} label={axisLabel(X_LABEL[g])} />
           <YAxis {...axis} width={44} domain={[0, (max) => Math.max(6, Math.ceil(max + 1))]} label={axisLabel('PAR30 %', true)} />
           <Tooltip {...tooltip} formatter={(v) => [`${v}%`, 'PAR30']} />
           <Area dataKey="par30" stroke="none" fill={C.amber} fillOpacity={0.12} tooltipType="none" />
-          <ReferenceLine y={5} stroke={C.slate} strokeDasharray="4 4" label={{ value: 'EWS 5%', position: 'insideTopRight', fontSize: 11, fill: C.slate }} />
-          <Line dataKey="par30" stroke={C.amber} strokeWidth={2} dot={{ r: 3, fill: C.amber, stroke: '#fff', strokeWidth: 2 }} name="PAR30" />
+          <ReferenceLine y={5} stroke={C.slate} strokeDasharray="4 4" label={{ value: 'Early warning 5%', position: 'insideTopRight', fontSize: 11, fill: C.slate }} />
+          <Line dataKey="par30" stroke={C.amber} strokeWidth={2} dot={g === 'day' ? false : { r: 3, fill: C.amber, stroke: '#fff', strokeWidth: 2 }} name="PAR30" />
         </ComposedChart>
       </ResponsiveContainer>
     </ChartCard>
@@ -61,7 +92,7 @@ export function TopRiskList({ rows }) {
   const max = Math.max(10, ...rows.map((r) => r.par30));
   return (
     <Card>
-      <CardHeader title="Top-risk MFIs" subtitle="Ranked by PAR30 within current filters" action={<Link to="/gov/prudential" className="text-xs font-medium text-primary hover:underline">Prudential view</Link>} />
+      <CardHeader title="Institutions with the highest risk" subtitle={<>Who is lagging: ranked by <Term id="par30">PAR30</Term> within the current filters</>} action={<Link to="/gov/prudential" className="text-xs font-medium text-primary hover:underline">Prudential view</Link>} />
       <CardBody className="space-y-3">
         {rows.length === 0 && <p className="text-sm text-slate-500">No institutions match the filters.</p>}
         {rows.map((r) => (
@@ -87,7 +118,7 @@ export function AlertSummary({ rows }) {
   const total = rows.reduce((s, r) => s + r.open + r.inCase, 0);
   return (
     <ChartCard
-      title="EWS alert summary"
+      title={<Term id="ews">Early-warning alerts</Term>}
       subtitle={`${total} active alerts by severity — awaiting triage vs already in a case`}
       action={<Link to="/gov/ews" className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">Queue <ArrowRight className="h-3 w-3" /></Link>}
       height={220}
@@ -110,17 +141,17 @@ export function AlertSummary({ rows }) {
 export function DisputeSla({ sla, compliance }) {
   const total = sla.ok + sla.risk + sla.breached || 1;
   const segs = [
-    { key: 'ok', label: 'Within SLA', color: C.teal, n: sla.ok },
+    { key: 'ok', label: 'On time', color: C.teal, n: sla.ok },
     { key: 'risk', label: 'At risk (≤ 3 days)', color: C.amber, n: sla.risk },
     { key: 'breached', label: 'Breached / escalated', color: C.red, n: sla.breached },
   ];
   return (
     <Card>
-      <CardHeader title="Dispute SLA" subtitle="Open disputes by SLA state; gauge = closed within SLA (KPI)" action={<Link to="/gov/disputes" className="text-xs font-medium text-primary hover:underline">Oversight</Link>} />
+      <CardHeader title={<Term id="disputeSla">Dispute service standard</Term>} subtitle="Open disputes by deadline status; gauge = share closed on time" action={<Link to="/gov/disputes" className="text-xs font-medium text-primary hover:underline">Oversight</Link>} />
       <CardBody>
         <div className="flex items-end gap-3">
           <p className="text-3xl font-bold text-slate-900">{compliance}%</p>
-          <p className="pb-1 text-xs text-slate-500">closed within SLA · target 95%</p>
+          <p className="pb-1 text-xs text-slate-500">closed on time · target 95%</p>
         </div>
         <div className="mt-2 h-2 rounded-full bg-slate-100" role="meter" aria-valuenow={compliance} aria-valuemin={0} aria-valuemax={100} aria-label="Dispute SLA compliance">
           <div className="relative h-2 rounded-full bg-primary" style={{ width: `${compliance}%` }} />

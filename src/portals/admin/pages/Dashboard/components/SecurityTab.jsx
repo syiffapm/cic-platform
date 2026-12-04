@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Fingerprint, Globe, LogIn, ShieldAlert, Siren, UserCog } from 'lucide-react';
-import { Badge, Card, CardHeader, ChartCard, StatCard } from '@/components/ui';
+import { Badge, Card, CardHeader, StatCard } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { DASH_AS_OF } from '../../../data/ops';
 import { SECURITY_EVENTS, SECURITY_KPIS, SECURITY_TREND } from '../../../data/security';
 import { C, axis } from './chartTheme';

@@ -1,7 +1,8 @@
 import { useMemo } from 'react';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Legend, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { BarChart3, Clock, Download, SearchX, ThumbsUp, Users } from 'lucide-react';
-import { Badge, Button, Card, CardHeader, ChartCard, DataTable, PageHeader, StatCard, useToast } from '@/components/ui';
+import { Badge, Button, Card, CardHeader, DataTable, PageHeader, StatCard, useToast } from '@/components/ui';
+import ChartCard from '@/portals/government/components/ChartCard';
 import { useStore } from '@/context/StoreContext';
 import { AS_OF } from '@/data/kpis';
 import { formatNumber } from '@/lib/format';

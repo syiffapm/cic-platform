@@ -8,7 +8,7 @@ import EmptyState from './EmptyState';
  * columns: [{ key, header, render?: (row) => node, className?, sortable? }]
  * searchKeys: row keys matched by the built-in search box (omit to hide the box)
  */
-export default function DataTable({ columns, rows, searchKeys, pageSize = 10, onRowClick, toolbar, emptyTitle = 'No records found', dense = false, rowKey = 'id' }) {
+export default function DataTable({ columns, rows, searchKeys, searchPlaceholder = 'Search…', pageSize = 10, onRowClick, toolbar, emptyTitle = 'No records found', dense = false, rowKey = 'id' }) {
   const [query, setQuery] = useState('');
   const [page, setPage] = useState(0);
   const [sort, setSort] = useState(null);
@@ -41,12 +41,12 @@ export default function DataTable({ columns, rows, searchKeys, pageSize = 10, on
         <div className="flex flex-col gap-3 border-b border-slate-100 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           {searchKeys ? (
             <label className="relative block w-full sm:max-w-xs">
-              <span className="sr-only">Search</span>
+              <span className="sr-only">{searchPlaceholder}</span>
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" aria-hidden="true" />
               <input
                 value={query}
                 onChange={(e) => { setQuery(e.target.value); setPage(0); }}
-                placeholder="Search…"
+                placeholder={searchPlaceholder}
                 className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-sm focus:border-primary-300 focus:bg-white"
               />
             </label>
