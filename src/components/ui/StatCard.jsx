@@ -14,7 +14,7 @@ const ICON_TONES = {
  * KPI tile. `definition` and `asOf` implement the KPI dictionary requirement (GOV-01, G13):
  * every figure shows what it means and when it was measured.
  */
-export default function StatCard({ label, value, icon: Icon, tone = 'navy', delta, deltaLabel, definition, asOf, className }) {
+export default function StatCard({ label, value, icon: Icon, tone = 'navy', delta, deltaLabel, definition, asOf, note, className }) {
   const positive = typeof delta === 'number' ? delta >= 0 : null;
   return (
     <div className={clsx('rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5', className)}>
@@ -32,6 +32,7 @@ export default function StatCard({ label, value, icon: Icon, tone = 'navy', delt
             )}
           </p>
           <p className="mt-2 break-words text-lg font-bold leading-tight text-slate-900 sm:text-2xl">{value}</p>
+          {note && <p className="mt-2 text-[11px] text-slate-500">{note}</p>}
         </div>
         {Icon && (
           <div className={clsx('hidden rounded-lg p-2.5 sm:block', ICON_TONES[tone])}>

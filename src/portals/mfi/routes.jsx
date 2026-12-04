@@ -1,13 +1,14 @@
 import { useMemo } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import PortalLayout from '@/components/layout/PortalLayout';
 import RequireAuth from '@/components/layout/RequireAuth';
 import { useStore } from '@/context/StoreContext';
 import NotFound from '@/pages/NotFound';
-import { buildNav, CREDIT_TABS, ROUTE_FEATURES, SUBMISSION_TABS } from './navigation';
+import { buildNav, CREDIT_TABS, ROUTE_FEATURES } from './navigation';
 import { MfiStateProvider, useMfi, useTenant } from './components/MfiState';
 import { AccessChip, FeatureGate, useAccess } from './components/access';
-import { FirstTab, SectionLayout } from './components/SectionTabs';
+import { FirstTab } from './components/SectionTabs';
+import { useAttentionItems } from './components/AttentionPanel';
 import { slaDaysLeft } from '@/lib/format';
 import Dashboard from './pages/Dashboard/Dashboard';
 import InquiryPage from './pages/Inquiry/InquiryPage';
@@ -29,6 +30,11 @@ import Audit from './pages/Institution/Audit';
 import Census from './pages/Resources/Census';
 import AltData from './pages/Resources/AltData';
 import Announcements from './pages/Resources/Announcements';
+import PendingTasks from './pages/Workspace/PendingTasks';
+import RecentActivities from './pages/Workspace/RecentActivities';
+import LoanPortfolio from './pages/Portfolio/LoanPortfolio';
+import LoanRecords from './pages/Portfolio/LoanRecords';
+import OverdueLoans from './pages/Portfolio/OverdueLoans';
 
 const OPEN_DISPUTE = ['Awaiting MFI', 'Investigating', 'Open'];
 
@@ -37,6 +43,7 @@ function MfiShell() {
   const { batches, alerts, reads } = useMfi();
   const { disputes, loanApplications, announcementsFor } = useStore();
   const { can } = useAccess();
+  const tasks = useAttentionItems();
 
   const counts = useMemo(() => {
     const own = disputes.filter((d) => d.mfiId === tenant && OPEN_DISPUTE.includes(d.status));
@@ -53,7 +60,7 @@ function MfiShell() {
     };
   }, [disputes, loanApplications, tenant, alerts, batches, announcementsFor, reads, user?.id]);
 
-  const navGroups = buildNav({ ...counts, unreadNotices: counts.unread.length }, can);
+  const navGroups = buildNav({ ...counts, unreadNotices: counts.unread.length, pendingTasks: tasks.length }, can);
   const readable = (id) => can(id, 'read');
   const notifications = [
     ...(readable('mfi.applications') ? counts.newApplications : []).map((a) => ({ title: `New loan application ${a.id} — ${a.applicant.name}`, time: `Received ${a.submittedAt}` })),
@@ -67,6 +74,7 @@ function MfiShell() {
     <PortalLayout
       portal="mfi"
       title="MFI Member Portal"
+      brand="CIC Myanmar"
       tenantLabel={`${institution?.name ?? ''} · ${tenant ?? ''}`}
       navGroups={navGroups}
       notifications={notifications}
@@ -81,14 +89,6 @@ function Moved({ to }) {
   return <Navigate to={`${to}${search}`} replace />;
 }
 
-/** Credit & lending tabs, with the open-applications count on the first tab. */
-function CreditSection() {
-  const { tenant } = useTenant();
-  const { loanApplications } = useStore();
-  const open = loanApplications.filter((a) => a.mfiId === tenant && ['Submitted', 'Credit check'].includes(a.status)).length;
-  return <SectionLayout label="Credit & lending" tabs={CREDIT_TABS.map((t, i) => (i === 0 ? { ...t, badge: open || null } : t))} />;
-}
-
 /** Every route is guarded by the feature it belongs to (see ROUTE_FEATURES). */
 const gate = (path, el) => <FeatureGate feature={ROUTE_FEATURES[path]}>{el}</FeatureGate>;
 
@@ -98,12 +98,17 @@ export default function MfiRoutes() {
       <Routes>
         <Route element={<RequireAuth portal="mfi"><MfiShell /></RequireAuth>}>
           <Route index element={gate('', <Dashboard />)} />
-          <Route path="credit" element={<CreditSection />}>
+          <Route path="tasks" element={gate('tasks', <PendingTasks />)} />
+          <Route path="activity" element={gate('activity', <RecentActivities />)} />
+          <Route path="credit" element={<Outlet />}>
             <Route index element={<FirstTab tabs={CREDIT_TABS} />} />
             <Route path="applications" element={gate('credit/applications', <ApplicationInbox />)} />
             <Route path="inquiry" element={gate('credit/inquiry', <InquiryPage />)} />
             <Route path="batch" element={gate('credit/batch', <BatchInquiry />)} />
             <Route path="unlocked" element={gate('credit/unlocked', <UnlockedReports />)} />
+            <Route path="portfolio" element={gate('credit/portfolio', <LoanPortfolio />)} />
+            <Route path="records" element={gate('credit/records', <LoanRecords />)} />
+            <Route path="overdue" element={gate('credit/overdue', <OverdueLoans />)} />
           </Route>
           <Route path="applications" element={<Moved to="/mfi/credit/applications" />} />
           <Route path="applications/:id" element={gate('applications/:id', <ApplicationDetail />)} />
@@ -111,7 +116,7 @@ export default function MfiRoutes() {
           <Route path="inquiry/batch" element={<Moved to="/mfi/credit/batch" />} />
           <Route path="inquiry/unlocked" element={<Moved to="/mfi/credit/unlocked" />} />
           <Route path="checkout" element={<Checkout />} />
-          <Route path="submissions" element={<SectionLayout label="Submissions" tabs={SUBMISSION_TABS} />}>
+          <Route path="submissions" element={<Outlet />}>
             <Route index element={gate('submissions', <SubmissionList />)} />
             <Route path="calendar" element={gate('submissions/calendar', <Calendar />)} />
           </Route>

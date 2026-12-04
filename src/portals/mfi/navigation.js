@@ -1,7 +1,4 @@
-import {
-  BellRing, ClipboardList, FileStack, KeyRound, LayoutDashboard, Megaphone, MessageSquareWarning,
-  Receipt, ScrollText, Signal, Table2, Users,
-} from 'lucide-react';
+import { Building2, ClipboardList, FileStack, LayoutDashboard, Megaphone, MessageSquareWarning } from 'lucide-react';
 
 /**
  * Route → feature map. The sidebar and the route guard both read the live permission matrix
@@ -9,6 +6,11 @@ import {
  */
 export const ROUTE_FEATURES = {
   '': 'mfi.dashboard',
+  tasks: 'mfi.dashboard',
+  activity: 'mfi.dashboard',
+  'credit/portfolio': 'mfi.monitoring',
+  'credit/records': 'mfi.monitoring',
+  'credit/overdue': 'mfi.monitoring',
   'credit/applications': 'mfi.applications',
   'applications/:id': 'mfi.applications',
   'credit/inquiry': 'mfi.inquiry',
@@ -29,7 +31,7 @@ export const ROUTE_FEATURES = {
   'resources/alt-data': 'mfi.altData',
 };
 
-/** Tabs of the "Credit & lending" item. */
+/** Pages of the "Credit & Lending" item (the sidebar lists them; the index route opens the first readable one). */
 export const CREDIT_TABS = [
   { to: '/mfi/credit/applications', label: 'Loan applications', feature: 'mfi.applications' },
   { to: '/mfi/credit/inquiry', label: 'Credit inquiry', feature: 'mfi.inquiry' },
@@ -37,61 +39,68 @@ export const CREDIT_TABS = [
   { to: '/mfi/credit/unlocked', label: 'Unlocked reports', feature: 'mfi.inquiry' },
 ];
 
-/** Tabs of the "Submissions" item. */
+/** Pages of the "Data Submission" item. */
 export const SUBMISSION_TABS = [
   { to: '/mfi/submissions', end: true, label: 'Batches', feature: 'mfi.submissions' },
   { to: '/mfi/submissions/calendar', label: 'Calendar', feature: 'mfi.calendar' },
 ];
 
-const readsAny = (tabs, can) => tabs.some((t) => can(t.feature, 'read'));
-
-/** Sidebar config; badges are passed in from live counts. */
-export function buildNav({ openApplications = 0, openDisputes = 0, newAlerts = 0, unreadNotices = 0, awaitingApproval = 0 } = {}, can = () => false) {
-  const groups = [
+/** Sidebar config; badges are passed in from live counts. Parent items open to show their pages. */
+export function buildNav({ openApplications = 0, openDisputes = 0, newAlerts = 0, unreadNotices = 0, awaitingApproval = 0, pendingTasks = 0 } = {}, can = () => false) {
+  const items = [
     {
-      label: 'Overview',
-      items: [
-        { to: '/mfi', end: true, label: 'Dashboard', icon: LayoutDashboard, feature: 'mfi.dashboard' },
-        { to: '/mfi/monitoring', label: 'Portfolio alerts', icon: BellRing, feature: 'mfi.monitoring', badge: newAlerts || null },
+      label: 'Dashboard', icon: LayoutDashboard,
+      children: [
+        { to: '/mfi', end: true, label: 'Overview', feature: 'mfi.dashboard' },
+        { to: '/mfi/tasks', label: 'Pending Tasks', feature: 'mfi.dashboard', badge: pendingTasks || null },
+        { to: '/mfi/activity', label: 'Recent Activities', feature: 'mfi.dashboard' },
       ],
     },
     {
-      label: 'Lending & inquiry',
-      items: [
-        { to: '/mfi/credit', label: 'Credit & lending', icon: ClipboardList, visible: readsAny(CREDIT_TABS, can), badge: openApplications || null },
+      label: 'Credit & Lending', icon: ClipboardList, badge: openApplications || null,
+      children: [
+        { to: '/mfi/credit/applications', label: 'Loan Applications', feature: 'mfi.applications', badge: openApplications || null },
+        { to: '/mfi/credit/inquiry', label: 'Credit Inquiry', feature: 'mfi.inquiry' },
+        { to: '/mfi/credit/batch', label: 'Batch Inquiry', feature: 'mfi.batchInquiry' },
+        { to: '/mfi/credit/unlocked', label: 'Unlocked Reports', feature: 'mfi.inquiry' },
+        { to: '/mfi/credit/portfolio', label: 'Loan Portfolio', feature: 'mfi.monitoring' },
+        { to: '/mfi/credit/records', label: 'Loan Records', feature: 'mfi.monitoring' },
+        { to: '/mfi/credit/overdue', label: 'Overdue Loans', feature: 'mfi.monitoring' },
+        { to: '/mfi/monitoring', label: 'Portfolio Alerts', feature: 'mfi.monitoring', badge: newAlerts || null },
       ],
     },
     {
-      label: 'Data Submission',
-      items: [
-        { to: can('mfi.submissions', 'read') ? '/mfi/submissions' : '/mfi/submissions/calendar', label: 'Submissions', icon: FileStack, visible: readsAny(SUBMISSION_TABS, can), badge: awaitingApproval || null },
+      label: 'Data Submission', icon: FileStack, badge: awaitingApproval || null,
+      children: [
+        { to: '/mfi/submissions', end: true, label: 'Batches', feature: 'mfi.submissions', badge: awaitingApproval || null },
+        { to: '/mfi/submissions/calendar', label: 'Submission Calendar', feature: 'mfi.calendar' },
       ],
     },
     {
-      label: 'Disputes',
-      items: [
-        { to: '/mfi/disputes', label: 'Dispute inbox', icon: MessageSquareWarning, feature: 'mfi.disputes', badge: openDisputes || null },
+      label: 'Disputes', icon: MessageSquareWarning, badge: openDisputes || null,
+      children: [
+        { to: '/mfi/disputes', label: 'Dispute Inbox', feature: 'mfi.disputes', badge: openDisputes || null },
       ],
     },
     {
-      label: 'Institution',
-      items: [
-        { to: '/mfi/institution/users', label: 'Users & roles', icon: Users, feature: 'mfi.users' },
-        { to: '/mfi/institution/api-keys', label: 'API keys & webhooks', icon: KeyRound, feature: 'mfi.apiKeys' },
-        { to: '/mfi/institution/billing', label: 'Usage & billing', icon: Receipt, feature: 'mfi.billing' },
-        { to: '/mfi/institution/audit', label: 'Audit trail', icon: ScrollText, feature: 'mfi.audit' },
+      label: 'Institution', icon: Building2,
+      children: [
+        { to: '/mfi/institution/users', label: 'Users & Roles', feature: 'mfi.users' },
+        { to: '/mfi/institution/api-keys', label: 'API Keys & Webhooks', feature: 'mfi.apiKeys' },
+        { to: '/mfi/institution/billing', label: 'Usage & Billing', feature: 'mfi.billing' },
+        { to: '/mfi/institution/audit', label: 'Audit Trail', feature: 'mfi.audit' },
       ],
     },
     {
-      label: 'Resources',
-      items: [
-        { to: '/mfi/resources/announcements', label: 'Announcements', icon: Megaphone, feature: 'mfi.announcements', badge: unreadNotices || null },
-        { to: '/mfi/resources/census', label: 'Census data', icon: Table2, feature: 'mfi.census' },
-        { to: '/mfi/resources/alt-data', label: 'Alternative data', icon: Signal, feature: 'mfi.altData' },
+      label: 'Resources', icon: Megaphone, badge: unreadNotices || null,
+      children: [
+        { to: '/mfi/resources/announcements', label: 'Announcements', feature: 'mfi.announcements', badge: unreadNotices || null },
+        { to: '/mfi/resources/census', label: 'Census Data', feature: 'mfi.census' },
+        { to: '/mfi/resources/alt-data', label: 'Alternative Data', feature: 'mfi.altData' },
       ],
     },
-  ];
-  return groups
-    .map((g) => ({ ...g, items: g.items.filter((i) => i.visible ?? can(i.feature, 'read')) }))
-    .filter((g) => g.items.length);
+  ]
+    .map((i) => ({ ...i, children: i.children.filter((c) => can(c.feature, 'read')) }))
+    .filter((i) => i.children.length);
+  return [{ label: 'Member workspace', static: true, items }];
 }
