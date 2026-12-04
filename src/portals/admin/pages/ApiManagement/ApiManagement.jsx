@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { PUBLIC_ORIGIN } from '@/config/access';
 import { Link } from 'react-router-dom';
 import { Bar, CartesianGrid, ComposedChart, Legend, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Ban, BookOpen, ExternalLink, FileJson, Gauge, KeyRound, Plug, Plus, RefreshCw, ScrollText, ShieldCheck, SlidersHorizontal } from 'lucide-react';
@@ -208,10 +209,10 @@ export default function ApiManagement() {
           <Card>
             <CardHeader icon={BookOpen} title="Developer resources" subtitle="Shared with institutions' IT teams" />
             <CardBody className="space-y-3 text-sm">
-              <a href="/developers" target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-lg border border-slate-200 p-3 hover:border-primary-200 hover:bg-primary-50">
+              <a href={`${PUBLIC_ORIGIN}/developers`} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-lg border border-slate-200 p-3 hover:border-primary-200 hover:bg-primary-50">
                 <span className="flex items-center gap-2 font-medium text-slate-800"><BookOpen className="h-4 w-4 text-primary" aria-hidden="true" /> Public developer page</span><ExternalLink className="h-4 w-4 text-slate-400" aria-hidden="true" />
               </a>
-              <a href="/api/openapi.json" target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-lg border border-slate-200 p-3 hover:border-primary-200 hover:bg-primary-50">
+              <a href={`${PUBLIC_ORIGIN}/api/openapi.json`} target="_blank" rel="noreferrer" className="flex items-center justify-between rounded-lg border border-slate-200 p-3 hover:border-primary-200 hover:bg-primary-50">
                 <span className="flex items-center gap-2 font-medium text-slate-800"><FileJson className="h-4 w-4 text-primary" aria-hidden="true" /> OpenAPI specification</span><ExternalLink className="h-4 w-4 text-slate-400" aria-hidden="true" />
               </a>
               <p className="text-xs text-slate-500">Institutions test in the sandbox first; a production key is issued only after a successful sandbox test and CIC approval.</p>

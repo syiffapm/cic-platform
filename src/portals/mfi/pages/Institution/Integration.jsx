@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PUBLIC_ORIGIN } from '@/config/access';
 import {
   Activity, BookOpen, Check, Copy, ExternalLink, FileJson, KeyRound, Plus, RotateCcw, ShieldOff, UserCheck, Webhook, X,
 } from 'lucide-react';
@@ -87,8 +88,8 @@ export default function Integration() {
         subtitle="Connection between your systems and CIC: status, usage, API keys and webhooks. Keys are scoped, bound to one environment and rotated at least every 90 days."
         actions={(
           <>
-            <a href="/developers" target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"><BookOpen className="h-4 w-4" aria-hidden="true" />Developer portal</a>
-            <a href="/api/openapi.json" target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"><FileJson className="h-4 w-4" aria-hidden="true" />OpenAPI spec</a>
+            <a href={`${PUBLIC_ORIGIN}/developers`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"><BookOpen className="h-4 w-4" aria-hidden="true" />Developer portal</a>
+            <a href={`${PUBLIC_ORIGIN}/api/openapi.json`} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50"><FileJson className="h-4 w-4" aria-hidden="true" />OpenAPI spec</a>
             <PermButton feature="mfi.apiKeys" action="create" what="request API keys" icon={Plus} onClick={() => setDraft({ name: '', env: 'Sandbox', scopes: ['inquiry'], reason: '' })}>Request new key</PermButton>
           </>
         )}
@@ -207,7 +208,7 @@ export default function Integration() {
                 </div>
               );
             })}
-            <a href="/developers" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-primary hover:underline">Error codes in the developer portal <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
+            <a href={`${PUBLIC_ORIGIN}/developers`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 pt-1 text-xs font-medium text-primary hover:underline">Error codes in the developer portal <ExternalLink className="h-3 w-3" aria-hidden="true" /></a>
           </CardBody>
         </Card>
       </div>
