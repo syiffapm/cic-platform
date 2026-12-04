@@ -13,7 +13,7 @@ import { RULE_SETS } from './rules';
 import { SECURITY_EVENTS, SIEM_DEFAULTS } from './security';
 import { REFERENCE_TABLES } from './masterData';
 
-export const NAV_SEED = { blocks: LANDING_BLOCKS, menu: MENU_ITEMS, publishedAt: '2026-09-12 14:05', publishedBy: 'Daw Moe Moe' };
+export const NAV_SEED = { blocks: LANDING_BLOCKS, menu: MENU_ITEMS, publishedAt: '2026-11-12 14:05', publishedBy: 'Daw Moe Moe' };
 
 /**
  * Starting value of every admin collection, keyed by storage key. The store falls back to

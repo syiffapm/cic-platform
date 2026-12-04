@@ -116,7 +116,7 @@ export function daysLeft(iso, today = [TODAY, localToday()].sort()[1]) {
   return Math.max(0, Math.round((new Date(`${iso}T00:00:00`) - new Date(`${today}T00:00:00`)) / 864e5));
 }
 
-/** "Valid for 17 more days — until 13 Oct 2026". */
+/** "Valid for 17 more days — until 13 Dec 2026". */
 export function validityText(validUntil) {
   const n = daysLeft(validUntil);
   if (n === 0) return `Valid until the end of today — ${formatDate(validUntil)}`;

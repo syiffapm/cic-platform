@@ -10,7 +10,7 @@ const STEPS = ['Freeze ledger', 'Exclude retries & duplicates', 'Apply tariffs &
 
 /** Monthly invoice run (ADM-10): generate drafts → maker-checker → issue. */
 export default function InvoiceRun({ institutions, invoices, api, readOnly, canExport = true, maker, checkerRole, audit, requestApproval, toast }) {
-  const [period, setPeriod] = useState('2026-09');
+  const [period, setPeriod] = useState('2026-11');
   const [step, setStep] = useState(-1);
   const timer = useRef(null);
   useEffect(() => () => clearInterval(timer.current), []);

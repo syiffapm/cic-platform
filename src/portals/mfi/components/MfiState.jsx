@@ -11,7 +11,7 @@ import { BILLING_PLANS } from '../data/billingPlans';
  * Portal-private state for the MFI portal (batches, alerts, users, keys, census, read receipts, billing plan and wallet).
  * Persisted to localStorage so a maker → checker hand-over survives switching accounts.
  */
-const KEY = 'cic.mfi.v2';
+const KEY = 'cic.mfi.v3';
 const initial = () => ({
   batches: BATCHES, alerts: ALERTS, users: initialUsers(), apiClients: API_CLIENTS, webhooks: WEBHOOKS, census: CENSUS_VERSIONS, reads: {}, billingPlans: BILLING_PLANS,
 });

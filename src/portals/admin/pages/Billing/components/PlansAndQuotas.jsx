@@ -58,7 +58,7 @@ export function Entitlements({ institutions }) {
   ];
   return (
     <Card className="border-0 shadow-none">
-      <CardHeader title="Entitlements & quotas" subtitle="Month-to-date, September 2026 · retries excluded" />
+      <CardHeader title="Entitlements & quotas" subtitle="Month-to-date, November 2026 · retries excluded" />
       <DataTable columns={columns} rows={rows} searchKeys={['name', 'id', 'plan']} pageSize={12} />
     </Card>
   );

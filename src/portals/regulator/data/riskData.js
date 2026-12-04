@@ -31,7 +31,7 @@ export function borrowerRowsFor(townshipCode) {
 }
 
 /**
- * Historical borrower distribution (Aug 2026 DWH snapshot) used by the policy simulator (GOV-19).
+ * Historical borrower distribution (Oct 2026 DWH snapshot) used by the policy simulator (GOV-19).
  * Buckets by DTI (%) and number of active loans; count = borrowers, portfolio = MMK billions.
  */
 export const DTI_DISTRIBUTION = [
@@ -57,8 +57,8 @@ export const ALT_DATA_COVERAGE = [
 ];
 
 export const ALT_DATA_SOURCES = [
-  { name: 'Mobile network operator A — airtime top-up & tenure', type: 'Telco', status: 'Pilot live', records: '41,280 consented borrowers', agreement: 'Data-sharing agreement signed 12 Jul 2026 · monthly feed' },
-  { name: 'YESC / MESC electricity billing', type: 'Utility', status: 'Pilot live', records: '12,940 consented borrowers', agreement: 'Data-sharing agreement signed 2 Aug 2026 · Yangon and Mandalay only' },
+  { name: 'Mobile network operator A — airtime top-up & tenure', type: 'Telco', status: 'Pilot live', records: '41,280 consented borrowers', agreement: 'Data-sharing agreement signed 12 Sep 2026 · monthly feed' },
+  { name: 'YESC / MESC electricity billing', type: 'Utility', status: 'Pilot live', records: '12,940 consented borrowers', agreement: 'Data-sharing agreement signed 2 Oct 2026 · Yangon and Mandalay only' },
   { name: 'Mobile network operator B — mobile money repayment', type: 'Telco', status: 'Agreement in review', records: '≈ 9M wallets', agreement: 'Draft agreement with CBM Legal' },
   { name: 'Water utility (YCDC)', type: 'Utility', status: 'Onboarding', records: '≈ 0.6M accounts', agreement: 'Technical onboarding; go-live planned Q1 2027' },
 ];

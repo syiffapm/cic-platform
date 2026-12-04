@@ -52,7 +52,7 @@ export default function ReportDocument({ open, onClose, onPrinted, borrower, mod
                 <dt>Report ID</dt><dd className="font-mono font-semibold text-slate-900">{meta.reportId}</dd>
                 <dt>Generated</dt><dd>{meta.at}</dd>
                 <dt>Requested by</dt><dd>{meta.user} ({meta.mfiName})</dd>
-                <dt>Data as of</dt><dd>31 Aug 2026 (per record dates below)</dd>
+                <dt>Data as of</dt><dd>31 Oct 2026 (per record dates below)</dd>
               </dl>
             </div>
             <div className="flex flex-col items-center gap-1">

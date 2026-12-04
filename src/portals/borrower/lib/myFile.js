@@ -4,9 +4,9 @@ import { getBorrowerFile } from '@/data/registry';
 import { buildReport, DATA_AS_OF } from '@/lib/creditScore';
 import { useBorrower } from './borrower';
 
-/** Month grid used by the repayment history (Sep 2024 → Aug 2026, oldest first). */
+/** Month grid used by the repayment history (Nov 2024 → Oct 2026, oldest first). */
 export const HISTORY_MONTHS = Array.from({ length: 24 }, (_, i) => {
-  const d = new Date(2024, 8 + i, 1);
+  const d = new Date(2024, 10 + i, 1);
   return { key: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, label: d.toLocaleDateString('en-GB', { month: 'short' }), year: d.getFullYear() };
 });
 
@@ -50,7 +50,7 @@ const monthName = (m) => `${m.label} ${m.year}`;
 
 /**
  * Plain-language summary of the last 12 months of a loan's repayment history, e.g.
- * "Paid on time 9 of the last 12 months · 3 late payments, most recent Aug 2026 (12 days)".
+ * "Paid on time 9 of the last 12 months · 3 late payments, most recent Oct 2026 (12 days)".
  */
 export function summariseHistory(loan) {
   const h = String(loan.history ?? '');

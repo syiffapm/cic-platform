@@ -51,9 +51,9 @@ export default function Billing() {
       <PageHeader title="Billing & entitlements" subtitle="Tariffs, quotas, billable events, invoicing, credit notes, reconciliation and payments" />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <StatCard label="Billable inquiries (Sep MTD)" value={formatNumber(billable)} icon={Receipt} tone="navy" definition="Basic + Full reports with a unique request id, excluding retries and duplicates within 5 minutes." asOf="25 Sep 2026" />
-        <StatCard label="Retries / duplicates excluded" value={formatNumber(excluded)} icon={RefreshCw} tone="warm" definition="Ledger events flagged non-billable under the retry/duplicate rule this month." asOf="25 Sep 2026" />
-        <StatCard label="MFIs over quota" value={overQuota} icon={Coins} tone="teal" definition="MFIs whose inquiries exceed their plan's included monthly quota; overage billed per inquiry." asOf="25 Sep 2026" />
+        <StatCard label="Billable inquiries (Sep MTD)" value={formatNumber(billable)} icon={Receipt} tone="navy" definition="Basic + Full reports with a unique request id, excluding retries and duplicates within 5 minutes." asOf="25 Nov 2026" />
+        <StatCard label="Retries / duplicates excluded" value={formatNumber(excluded)} icon={RefreshCw} tone="warm" definition="Ledger events flagged non-billable under the retry/duplicate rule this month." asOf="25 Nov 2026" />
+        <StatCard label="MFIs over quota" value={overQuota} icon={Coins} tone="teal" definition="MFIs whose inquiries exceed their plan's included monthly quota; overage billed per inquiry." asOf="25 Nov 2026" />
         <StatCard label="Overdue invoices" value={overdue.length} icon={AlertTriangle} tone="red" definition={`August invoices unpaid after due date; ${formatMMK(overdue.reduce((a, p) => a + p.total, 0))} outstanding.`} asOf={AS_OF} />
       </div>
 

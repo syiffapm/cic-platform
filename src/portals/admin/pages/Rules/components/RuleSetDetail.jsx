@@ -14,7 +14,7 @@ export default function RuleSetDetail({ set, sets, api, pending }) {
   const { user, readOnly, requestApproval } = useAdmin('rules');
   const toast = useToast();
   const [modal, setModal] = useState(null); // 'activate' | 'rollback'
-  const [effective, setEffective] = useState('2026-10-01');
+  const [effective, setEffective] = useState('2026-12-01');
   const [reason, setReason] = useState('');
 
   const family = sets.filter((s) => s.family === set.family).sort(byVersion);
@@ -122,9 +122,9 @@ export default function RuleSetDetail({ set, sets, api, pending }) {
         )}
       >
         <div className="space-y-4">
-          {modal === 'activate' && <Input label="Effective date" type="date" required min="2026-09-26" value={effective} onChange={(e) => setEffective(e.target.value)} hint={active ? `${active.id} becomes Superseded on this date` : undefined} />}
+          {modal === 'activate' && <Input label="Effective date" type="date" required min="2026-11-26" value={effective} onChange={(e) => setEffective(e.target.value)} hint={active ? `${active.id} becomes Superseded on this date` : undefined} />}
           {modal === 'rollback' && <Alert tone="warning">Reports generated from now on will use {previous?.id}. Existing reports keep the version they were produced with.</Alert>}
-          <Textarea label="Justification" required rows={3} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={modal === 'activate' ? 'e.g. Back-test within tolerance; approved by Risk Committee 18 Sep 2026' : 'e.g. Unexpected grade shift in flood townships'} />
+          <Textarea label="Justification" required rows={3} value={reason} onChange={(e) => setReason(e.target.value)} placeholder={modal === 'activate' ? 'e.g. Back-test within tolerance; approved by Risk Committee 18 Nov 2026' : 'e.g. Unexpected grade shift in flood townships'} />
           <MakerCheckerBanner maker={user?.name} checker={roleName('adm_super')} />
         </div>
       </Modal>

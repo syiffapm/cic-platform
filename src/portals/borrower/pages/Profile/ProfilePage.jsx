@@ -90,7 +90,7 @@ export default function ProfilePage() {
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p className="text-sm font-medium text-slate-800">Password</p>
-                <p className="text-xs text-slate-500">Last changed 14 Jun 2026</p>
+                <p className="text-xs text-slate-500">Last changed 14 Aug 2026</p>
               </div>
               <Button size="sm" variant="outline" icon={KeyRound} onClick={() => setPwOpen(true)}>Change password</Button>
             </div>

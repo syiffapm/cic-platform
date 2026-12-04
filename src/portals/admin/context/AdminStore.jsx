@@ -6,7 +6,7 @@ import { SEED_REGISTRY } from '../data/seedRegistry';
  * Collections are seeded lazily by the page that first uses them and persisted to
  * localStorage so approvals decided in the inbox can apply their change later.
  */
-const STORAGE_KEY = 'cic.admin.v1';
+const STORAGE_KEY = 'cic.admin.v2';
 const AdminStoreContext = createContext(null);
 const SEEDS = { ...SEED_REGISTRY };
 

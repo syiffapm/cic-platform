@@ -33,9 +33,9 @@ export default function UnlockedReports() {
     <div className="space-y-6">
       <PageHeader title="Unlocked reports" subtitle={`Credit reports ${institution?.short ?? 'your institution'} has already paid for. Any user with inquiry access can open them without a further charge until they expire.`} />
       <div className="grid gap-4 sm:grid-cols-3">
-        <StatCard label="Reports open now" value={rows.length} icon={Unlock} tone="teal" definition={`Borrowers with an active Basic or Full report for ${institution?.short ?? 'your institution'}. Access lasts ${ACCESS_DAYS} days from purchase.`} asOf="25 Sep 2026" />
-        <StatCard label="Full reports" value={full} tone="navy" definition="Full includes everything in Basic plus 24-month history, closed loans, guarantees, inquiries, reason codes and PDF." asOf="25 Sep 2026" />
-        <StatCard label="Basic only" value={rows.length - full} tone="warm" definition="Basic reports can be upgraded to Full for USD 4." asOf="25 Sep 2026" />
+        <StatCard label="Reports open now" value={rows.length} icon={Unlock} tone="teal" definition={`Borrowers with an active Basic or Full report for ${institution?.short ?? 'your institution'}. Access lasts ${ACCESS_DAYS} days from purchase.`} asOf="25 Nov 2026" />
+        <StatCard label="Full reports" value={full} tone="navy" definition="Full includes everything in Basic plus 24-month history, closed loans, guarantees, inquiries, reason codes and PDF." asOf="25 Nov 2026" />
+        <StatCard label="Basic only" value={rows.length - full} tone="warm" definition="Basic reports can be upgraded to Full for USD 4." asOf="25 Nov 2026" />
       </div>
       <Alert tone="info">Opening an unlocked report is free, but it is still recorded against your name in the audit trail and must be used only for the original purpose.</Alert>
       <Card>

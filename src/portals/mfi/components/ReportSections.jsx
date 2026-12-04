@@ -132,7 +132,7 @@ export default function ReportSections({ borrower: b, model: m, reportType, tena
         </div>
       </div>
 
-      <Section title="Summary across all institutions" note="Data as of 31 Aug 2026">
+      <Section title="Summary across all institutions" note="Data as of 31 Oct 2026">
         <dl className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           <Pair label="Active loans" value={m.active.length} />
           <Pair label="Institutions" value={m.institutions.length} />
@@ -160,7 +160,7 @@ export default function ReportSections({ borrower: b, model: m, reportType, tena
 
       {full ? (
         <>
-          <Section title="24-month payment history" note="Sep 2024 – Aug 2026"><RepaymentGrid loans={b.loans} /></Section>
+          <Section title="24-month payment history" note="Nov 2024 – Oct 2026"><RepaymentGrid loans={b.loans} /></Section>
           <Section title={`Closed loans (${m.closed.length})`}>{m.closed.length ? <LoanTable loans={m.closed} tenant={tenant} /> : <p className="text-xs text-slate-500">None reported.</p>}</Section>
           <div className="grid gap-6 md:grid-cols-2">
             <Section title="Guarantees given">

@@ -43,10 +43,10 @@ export default function Billing() {
       <PaymentDefaults />
       <ReportPurchases />
 
-      <h2 className="pt-2 text-sm font-semibold uppercase tracking-wide text-slate-500">Inquiry volume and invoices — August 2026</h2>
+      <h2 className="pt-2 text-sm font-semibold uppercase tracking-wide text-slate-500">Inquiry volume and invoices — October 2026</h2>
 
       <Alert tone="info" title="Retries are never billed">
-        Technical retries, time-outs and duplicate requests with the same idempotency key are never charged. August 2026: {formatNumber(RETRIES_EXCLUDED)} retries excluded.
+        Technical retries, time-outs and duplicate requests with the same idempotency key are never charged. October 2026: {formatNumber(RETRIES_EXCLUDED)} retries excluded.
       </Alert>
 
       <div className="grid gap-4 sm:grid-cols-2">
@@ -55,7 +55,7 @@ export default function Billing() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
-        <ChartCard title="Inquiries by user" subtitle="By report type, August 2026" asOf={AS_OF} height={260}>
+        <ChartCard title="Inquiries by user" subtitle="By report type, October 2026" asOf={AS_OF} height={260}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={users} layout="vertical" margin={{ top: 4, right: 16, left: 24, bottom: 0 }}>
               <CartesianGrid stroke={GRID} horizontal={false} />
@@ -69,7 +69,7 @@ export default function Billing() {
             </BarChart>
           </ResponsiveContainer>
         </ChartCard>
-        <ChartCard title="Inquiries by purpose" subtitle="August 2026" asOf={AS_OF} height={260}>
+        <ChartCard title="Inquiries by purpose" subtitle="October 2026" asOf={AS_OF} height={260}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={purposes} margin={{ top: 4, right: 8, left: -8, bottom: 0 }}>
               <CartesianGrid stroke={GRID} vertical={false} />

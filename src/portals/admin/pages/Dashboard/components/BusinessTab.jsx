@@ -29,9 +29,9 @@ export default function BusinessTab({ institutions }) {
         <StatCard label="New-loan share" value={`${Math.round((INQUIRIES_BY_PURPOSE[0].value / totalInq) * 100)}%`} icon={TrendingUp} tone="teal"
           definition="Inquiries with purpose NL ÷ all billable inquiries" asOf={DASH_AS_OF} />
         <StatCard label="Billed YTD" value={`${formatNumber(ytdBilled)}M MMK`} icon={Wallet} tone="warm"
-          definition="Sum of invoices issued Jan–Aug 2026 (MMK millions)" asOf={DASH_AS_OF} />
+          definition="Sum of invoices issued Jan–Oct 2026 (MMK millions)" asOf={DASH_AS_OF} />
         <StatCard label="Collection rate YTD" value={`${((ytdCollected / ytdBilled) * 100).toFixed(1)}%`} icon={Layers} tone="green"
-          definition="Payments reconciled ÷ amounts billed, Jan–Aug 2026" asOf={DASH_AS_OF} />
+          definition="Payments reconciled ÷ amounts billed, Jan–Oct 2026" asOf={DASH_AS_OF} />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">

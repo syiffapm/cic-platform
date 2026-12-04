@@ -16,8 +16,8 @@ const GR_BASE = [
 ];
 
 export const RULE_SETS = [
-  { id: 'GR-2026.1', family: 'grade', status: 'Superseded', effectiveFrom: '2026-01-01', createdBy: 'Ko Pyae Sone', approvedBy: 'U Soe Paing', note: 'Baseline 2026 scorecard', rules: GR_BASE.filter((r) => r.id !== 'G07') },
-  { id: 'GR-2026.2', family: 'grade', status: 'Active', effectiveFrom: '2026-05-01', createdBy: 'Ko Pyae Sone', approvedBy: 'U Soe Paing', note: 'Adds inquiry-velocity rule G07', rules: GR_BASE },
+  { id: 'GR-2026.1', family: 'grade', status: 'Superseded', effectiveFrom: '2026-03-01', createdBy: 'Ko Pyae Sone', approvedBy: 'U Soe Paing', note: 'Baseline 2026 scorecard', rules: GR_BASE.filter((r) => r.id !== 'G07') },
+  { id: 'GR-2026.2', family: 'grade', status: 'Active', effectiveFrom: '2026-07-01', createdBy: 'Ko Pyae Sone', approvedBy: 'U Soe Paing', note: 'Adds inquiry-velocity rule G07', rules: GR_BASE },
   {
     id: 'GR-2026.3', family: 'grade', status: 'Draft', effectiveFrom: null, createdBy: 'Ko Pyae Sone', note: 'Moratorium-aware DPD; stronger multiple-borrowing penalty',
     rules: [
@@ -28,7 +28,7 @@ export const RULE_SETS = [
     ].sort((a, b) => a.id.localeCompare(b.id)),
   },
   {
-    id: 'EWS-2026.1', family: 'ews', status: 'Active', effectiveFrom: '2026-03-01', createdBy: 'Ko Pyae Sone', approvedBy: 'U Soe Paing', note: 'Portfolio early warning',
+    id: 'EWS-2026.1', family: 'ews', status: 'Active', effectiveFrom: '2026-05-01', createdBy: 'Ko Pyae Sone', approvedBy: 'U Soe Paing', note: 'Portfolio early warning',
     rules: [
       { id: 'E01', condition: 'DPD rises ≥ 15 days month-on-month', points: 40, reason: 'W03' },
       { id: 'E02', condition: 'New loan from another MFI within 30 days', points: 25, reason: 'W05' },
@@ -45,7 +45,7 @@ export const RULE_SETS = [
     ],
   },
   {
-    id: 'OI-2026.1', family: 'oi', status: 'Active', effectiveFrom: '2026-04-01', createdBy: 'Ko Pyae Sone', approvedBy: 'U Soe Paing', note: 'CBM over-indebtedness guidance 2026',
+    id: 'OI-2026.1', family: 'oi', status: 'Active', effectiveFrom: '2026-06-01', createdBy: 'Ko Pyae Sone', approvedBy: 'U Soe Paing', note: 'CBM over-indebtedness guidance 2026',
     rules: [
       { id: 'O01', condition: 'Active loans across MFIs ≥ 4', points: 50, reason: 'I01' },
       { id: 'O02', condition: 'Total instalments ÷ monthly income > 50%', points: 40, reason: 'I02' },
@@ -54,7 +54,7 @@ export const RULE_SETS = [
   },
 ];
 
-/** Result distribution of each set on the standard test sample (10,000 borrowers, Aug 2026), counts per band. */
+/** Result distribution of each set on the standard test sample (10,000 borrowers, Oct 2026), counts per band. */
 export const SAMPLE_DIST = {
   'GR-2026.1': [2410, 3120, 2350, 1310, 810],
   'GR-2026.2': [2280, 3050, 2420, 1380, 870],
@@ -65,8 +65,8 @@ export const SAMPLE_DIST = {
 };
 
 export const SAMPLES = [
-  { value: 'aug26-10k', label: '10,000 borrowers — Aug 2026 stratified back-test cohort' },
-  { value: 'aug26-disaster', label: '2,500 borrowers — flood-affected townships, Aug 2026' },
+  { value: 'aug26-10k', label: '10,000 borrowers — Oct 2026 stratified back-test cohort' },
+  { value: 'aug26-disaster', label: '2,500 borrowers — flood-affected townships, Oct 2026' },
 ];
 
 /** Migration summary active → candidate: net borrowers changing band and net shift into the worse half of bands. */

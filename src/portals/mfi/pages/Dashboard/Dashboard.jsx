@@ -18,18 +18,18 @@ import { AXIS, GRID, SERIES, TOOLTIP } from '../../components/chartTheme';
 import { PermButton } from '../../components/access';
 import { spendFor } from '@/lib/reportAccess';
 
-const USED_BEFORE_TODAY = 16_842; // Sep 2026 month-to-date billable inquiries up to the last billing snapshot
+const USED_BEFORE_TODAY = 16_842; // Nov 2026 month-to-date billable inquiries up to the last billing snapshot
 
 export default function Dashboard() {
   const { user, tenant, institution, can } = useTenant();
   const { batches, alerts, reads } = useMfi();
   const { disputes, inquiries, announcementsFor, reportPurchases } = useStore();
-  const spend = spendFor(reportPurchases, tenant, '2026-09');
+  const spend = spendFor(reportPurchases, tenant, '2026-11');
   const { bi } = useI18n();
 
   const own = batches.filter((b) => b.tenant === tenant);
-  const current = own.filter((b) => b.period === '2026-08').sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt))[0];
-  const used = USED_BEFORE_TODAY + inquiries.filter((q) => q.mfiId === tenant && q.at >= '2026-09-24' && q.billable).length;
+  const current = own.filter((b) => b.period === '2026-10').sort((a, b) => b.uploadedAt.localeCompare(a.uploadedAt))[0];
+  const used = USED_BEFORE_TODAY + inquiries.filter((q) => q.mfiId === tenant && q.at >= '2026-11-24' && q.billable).length;
   const pct = Math.min(100, (used / TARIFF.quota) * 100);
   const openDisputes = disputes.filter((d) => d.mfiId === tenant && !['Resolved', 'Closed', 'Rejected'].includes(d.status));
   const dueInvoices = INVOICES.filter((i) => i.status === 'Unpaid');
@@ -54,10 +54,10 @@ export default function Dashboard() {
 
       <h2 className="sr-only">Key figures</h2>
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
-        <StatCard label="Submission — Aug 2026 period" value={current ? current.status : 'Not submitted'} icon={FileStack} tone="navy" definition="Status of the latest batch for the current reporting period (month end 31 Aug 2026)." asOf="24 Sep 2026" />
-        <StatCard label="Last cut-off" value="07 Sep 2026" icon={CalendarClock} tone="warm" definition="Monthly data must reach CIC by the 7th calendar day after month end. Next cut-off: 07 Oct 2026." asOf="24 Sep 2026 · next 07 Oct" />
+        <StatCard label="Submission — Oct 2026 period" value={current ? current.status : 'Not submitted'} icon={FileStack} tone="navy" definition="Status of the latest batch for the current reporting period (month end 31 Oct 2026)." asOf="24 Nov 2026" />
+        <StatCard label="Last cut-off" value="07 Nov 2026" icon={CalendarClock} tone="warm" definition="Monthly data must reach CIC by the 7th calendar day after month end. Next cut-off: 07 Dec 2026." asOf="24 Nov 2026 · next 07 Oct" />
         <StatCard label={kpi('dq').name} value={`${institution?.dqScore ?? 98.6}%`} icon={Gauge} tone="teal" definition={kpi('dq').definition} asOf={`${AS_OF} · up 0.1 pt vs Jul`} />
-        <StatCard label="Open disputes" value={openDisputes.length} icon={MessageSquareWarning} tone={openDisputes.some((d) => slaDaysLeft(d.mfiDueAt) < 0) ? 'red' : 'violet'} definition="Disputes on your data not yet resolved. MFI response SLA: 10 working days." asOf="24 Sep 2026" />
+        <StatCard label="Open disputes" value={openDisputes.length} icon={MessageSquareWarning} tone={openDisputes.some((d) => slaDaysLeft(d.mfiDueAt) < 0) ? 'red' : 'violet'} definition="Disputes on your data not yet resolved. MFI response SLA: 10 working days." asOf="24 Nov 2026" />
       </div>
 
       {(can('mfi.inquiry', 'read') || can('mfi.billing', 'read')) && (
@@ -107,7 +107,7 @@ export default function Dashboard() {
 
         {(can('mfi.inquiry', 'read') || can('mfi.billing', 'read')) && (
         <Card>
-          <CardHeader title="Inquiries used vs quota" subtitle={`${TARIFF.tier} · September 2026`} icon={Search} />
+          <CardHeader title="Inquiries used vs quota" subtitle={`${TARIFF.tier} · November 2026`} icon={Search} />
           <CardBody className="space-y-4">
             <div>
               <div className="flex items-baseline justify-between">
@@ -117,7 +117,7 @@ export default function Dashboard() {
               <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-100" role="progressbar" aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100} aria-label="Inquiry quota used">
                 <div className={`h-full rounded-full ${pct > 90 ? 'bg-red-500' : pct > 75 ? 'bg-warm' : 'bg-teal'}`} style={{ width: `${pct}%` }} />
               </div>
-              <p className="mt-1.5 text-[11px] text-slate-500">{pct.toFixed(1)}% used · resets 1 Oct 2026 · retries are never counted</p>
+              <p className="mt-1.5 text-[11px] text-slate-500">{pct.toFixed(1)}% used · resets 1 Dec 2026 · retries are never counted</p>
             </div>
             {can('mfi.billing', 'read') && (
             <div className="border-t border-slate-100 pt-4">

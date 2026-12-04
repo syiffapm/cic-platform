@@ -10,7 +10,7 @@ const FORMATS = { csv: 'CSV', xlsx: 'XLSX', xml: 'XML' };
 export default function UploadBatchModal({ open, onClose, onSubmit, duplicate, onTemplate }) {
   const [file, setFile] = useState(null);
   const [schema, setSchema] = useState('v3.2');
-  const [period, setPeriod] = useState('2026-08');
+  const [period, setPeriod] = useState('2026-10');
   const [batchId, setBatchId] = useState('');
   const [records, setRecords] = useState('');
   const [outstanding, setOutstanding] = useState('');

@@ -1,7 +1,7 @@
 import { DEMO_USERS, ROLES } from '@/data/roles';
 
-/** IAM mock data for A4 (ADM-03, ADM-04). "Today" = 2026-09-25. */
-export const TODAY = '2026-09-25';
+/** IAM mock data for A4 (ADM-03, ADM-04). "Today" = 2026-11-25. */
+export const TODAY = '2026-11-25';
 /** Sign-in channels with their own MFA and network policy (Government staff of CBM and CIC sign in from different networks). */
 export const PORTALS = ['borrower', 'mfi', 'regulator', 'admin'];
 export const PORTAL_LABELS = { borrower: 'Borrower portal', mfi: 'MFI portal', regulator: 'Government Portal · Central Bank staff', admin: 'Government Portal · CIC staff', system: 'System' };
@@ -12,24 +12,24 @@ export const USER_PORTAL_LABELS = { gov: 'Government', mfi: 'MFI', borrower: 'Bo
 export const userPortal = (u) => (['regulator', 'admin'].includes(u?.portal) ? 'gov' : u?.portal);
 export const USER_STATUSES = ['Active', 'Dormant — auto-disabled', 'Locked', 'Disabled', 'Sealed (break-glass)'];
 
-const LAST_LOGINS = ['2026-09-25 08:12', '2026-09-24 17:40', '2026-09-25 09:03', '2026-09-23 11:26', '2026-09-24 14:55', '2026-09-22 10:01', '2026-09-25 07:48'];
-const RECERT = ['2026-10-15', '2026-10-31', '2027-01-20', '2027-03-05'];
+const LAST_LOGINS = ['2026-11-25 08:12', '2026-11-24 17:40', '2026-11-25 09:03', '2026-11-23 11:26', '2026-11-24 14:55', '2026-11-22 10:01', '2026-11-25 07:48'];
+const RECERT = ['2026-12-15', '2026-12-31', '2027-01-20', '2027-03-05'];
 
 const base = DEMO_USERS.map((u, i) => ({
   id: u.id, name: u.name, email: u.email, portal: u.portal, role: u.role, tenant: u.tenant ?? (u.portal === 'mfi' ? 'MFI-001' : '—'), scope: u.scope,
   status: 'Active', mfa: u.portal !== 'borrower' || i % 2 === 0, lastLogin: LAST_LOGINS[i % LAST_LOGINS.length], failedLogins: 0,
-  recertDue: u.portal === 'borrower' ? '—' : RECERT[i % RECERT.length], createdAt: '2025-11-03',
+  recertDue: u.portal === 'borrower' ? '—' : RECERT[i % RECERT.length], createdAt: '2026-01-03',
 }));
 
 export const EXTRA_USERS = [
-  { id: 'U-M014', name: 'Ko Nyein Chan', email: 'nyein.chan@alliancemm.com', portal: 'mfi', role: 'mfi_officer', tenant: 'MFI-002', status: 'Active', mfa: true, lastLogin: '2026-09-24 16:22', failedLogins: 0, recertDue: '2026-10-05', createdAt: '2026-02-11' },
-  { id: 'U-M021', name: 'Ma Phyu Sin', email: 'phyu.sin@visionfund.mm', portal: 'mfi', role: 'mfi_maker', tenant: 'MFI-003', status: 'Active', mfa: true, lastLogin: '2026-09-25 08:40', failedLogins: 0, recertDue: '2026-10-05', createdAt: '2026-01-18' },
-  { id: 'U-M033', name: 'U Win Naing', email: 'win.naing@mahamfi.com', portal: 'mfi', role: 'mfi_officer', tenant: 'MFI-004', status: 'Dormant — auto-disabled', mfa: true, lastLogin: '2026-05-30 15:04', failedLogins: 0, recertDue: '2026-10-05', createdAt: '2025-08-02', note: 'No sign-in for 118 days; auto-disabled 2026-08-28 (90-day rule)' },
-  { id: 'U-G011', name: 'Daw Sandar Oo', email: 'sandar.oo@cbm.gov.mm', portal: 'gov', role: 'gov_analyst', tenant: '—', status: 'Dormant — auto-disabled', mfa: true, lastLogin: '2026-06-11 09:37', failedLogins: 0, recertDue: '2026-10-31', createdAt: '2025-06-14', note: 'No sign-in for 106 days; auto-disabled 2026-09-09 (90-day rule)' },
-  { id: 'U-M042', name: 'Ko Zeyar Htun', email: 'zeyar@sathapana.mm', portal: 'mfi', role: 'mfi_checker', tenant: 'MFI-005', status: 'Locked', mfa: true, lastLogin: '2026-09-25 06:58', failedLogins: 5, recertDue: '2026-10-05', createdAt: '2026-03-22', note: 'Locked after 5 failed sign-ins from 103.25.12.40 at 06:58' },
-  { id: 'U-A014', name: 'Ma Thiri Kyaw', email: 'thiri.kyaw@cic.gov.mm', portal: 'gov', role: 'adm_editor', tenant: '—', status: 'Active', mfa: false, lastLogin: '2026-09-24 13:15', failedLogins: 1, recertDue: '2026-10-15', createdAt: '2026-09-01', note: 'MFA enrolment pending (grace period ends 2026-09-30)' },
-  { id: 'U-BG01', name: 'bg-emergency-01', email: 'bg-emergency-01@cic.gov.mm', portal: 'gov', role: 'adm_super', tenant: '—', status: 'Sealed (break-glass)', breakGlass: true, mfa: true, lastLogin: '2026-03-14 02:17', failedLogins: 0, recertDue: '2026-12-31', createdAt: '2024-12-01', lastUse: '2026-03-14 02:17 — DB failover drill (INC-2026-031), sealed again 02:58', custodian: 'CISO safe A (sealed envelope #0417)' },
-  { id: 'U-BG02', name: 'bg-emergency-02', email: 'bg-emergency-02@cic.gov.mm', portal: 'gov', role: 'adm_super', tenant: '—', status: 'Sealed (break-glass)', breakGlass: true, mfa: true, lastLogin: '2025-11-02 21:40', failedLogins: 0, recertDue: '2026-12-31', createdAt: '2024-12-01', lastUse: '2025-11-02 21:40 — Annual DR test, sealed again 22:15', custodian: 'Deputy Governor safe (sealed envelope #0418)' },
+  { id: 'U-M014', name: 'Ko Nyein Chan', email: 'nyein.chan@alliancemm.com', portal: 'mfi', role: 'mfi_officer', tenant: 'MFI-002', status: 'Active', mfa: true, lastLogin: '2026-11-24 16:22', failedLogins: 0, recertDue: '2026-12-05', createdAt: '2026-04-11' },
+  { id: 'U-M021', name: 'Ma Phyu Sin', email: 'phyu.sin@visionfund.mm', portal: 'mfi', role: 'mfi_maker', tenant: 'MFI-003', status: 'Active', mfa: true, lastLogin: '2026-11-25 08:40', failedLogins: 0, recertDue: '2026-12-05', createdAt: '2026-03-18' },
+  { id: 'U-M033', name: 'U Win Naing', email: 'win.naing@mahamfi.com', portal: 'mfi', role: 'mfi_officer', tenant: 'MFI-004', status: 'Dormant — auto-disabled', mfa: true, lastLogin: '2026-07-30 15:04', failedLogins: 0, recertDue: '2026-12-05', createdAt: '2025-10-02', note: 'No sign-in for 118 days; auto-disabled 2026-10-28 (90-day rule)' },
+  { id: 'U-G011', name: 'Daw Sandar Oo', email: 'sandar.oo@cbm.gov.mm', portal: 'gov', role: 'gov_analyst', tenant: '—', status: 'Dormant — auto-disabled', mfa: true, lastLogin: '2026-08-11 09:37', failedLogins: 0, recertDue: '2026-12-31', createdAt: '2025-08-14', note: 'No sign-in for 106 days; auto-disabled 2026-11-09 (90-day rule)' },
+  { id: 'U-M042', name: 'Ko Zeyar Htun', email: 'zeyar@sathapana.mm', portal: 'mfi', role: 'mfi_checker', tenant: 'MFI-005', status: 'Locked', mfa: true, lastLogin: '2026-11-25 06:58', failedLogins: 5, recertDue: '2026-12-05', createdAt: '2026-05-22', note: 'Locked after 5 failed sign-ins from 103.25.12.40 at 06:58' },
+  { id: 'U-A014', name: 'Ma Thiri Kyaw', email: 'thiri.kyaw@cic.gov.mm', portal: 'gov', role: 'adm_editor', tenant: '—', status: 'Active', mfa: false, lastLogin: '2026-11-24 13:15', failedLogins: 1, recertDue: '2026-12-15', createdAt: '2026-11-01', note: 'MFA enrolment pending (grace period ends 2026-11-30)' },
+  { id: 'U-BG01', name: 'bg-emergency-01', email: 'bg-emergency-01@cic.gov.mm', portal: 'gov', role: 'adm_super', tenant: '—', status: 'Sealed (break-glass)', breakGlass: true, mfa: true, lastLogin: '2026-05-14 02:17', failedLogins: 0, recertDue: '2027-02-28', createdAt: '2025-02-01', lastUse: '2026-05-14 02:17 — DB failover drill (INC-2026-031), sealed again 02:58', custodian: 'CISO safe A (sealed envelope #0417)' },
+  { id: 'U-BG02', name: 'bg-emergency-02', email: 'bg-emergency-02@cic.gov.mm', portal: 'gov', role: 'adm_super', tenant: '—', status: 'Sealed (break-glass)', breakGlass: true, mfa: true, lastLogin: '2026-01-02 21:40', failedLogins: 0, recertDue: '2027-02-28', createdAt: '2025-02-01', lastUse: '2026-01-02 21:40 — Annual DR test, sealed again 22:15', custodian: 'Deputy Governor safe (sealed envelope #0418)' },
 ];
 
 export const USER_SEED = [...base, ...EXTRA_USERS];
@@ -122,7 +122,7 @@ export const MFA_METHODS = {
 export const CIDR_RE = /^(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)(\.(25[0-5]|2[0-4]\d|1\d\d|[1-9]?\d)){3}\/(3[0-2]|[12]?\d)$/;
 
 export const RECERT_CAMPAIGN = {
-  id: 'Q3-2026', name: 'Access recertification Q3-2026', started: '2026-09-01', due: '2026-10-05', scope: 'All MFI and Government accounts',
+  id: 'Q3-2026', name: 'Access recertification Q3-2026', started: '2026-11-01', due: '2026-12-05', scope: 'All MFI and Government accounts',
   managers: [
     { manager: 'U Kyaw Zin (PGMF admin)', total: 48, certified: 46, revoked: 2 },
     { manager: 'Daw Hla Hla (AMM admin)', total: 31, certified: 22, revoked: 1 },

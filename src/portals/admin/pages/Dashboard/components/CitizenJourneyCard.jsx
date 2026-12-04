@@ -9,7 +9,7 @@ import { CITIZEN_AS_OF, CITIZEN_OPS } from '../../../data/citizens';
 
 const STATUSES = ['Submitted', 'Credit check', 'Approved', 'Rejected', 'Disbursed', 'Withdrawn'];
 const STATUS_TONE = { Submitted: 'blue', 'Credit check': 'violet', Approved: 'green', Rejected: 'red', Disbursed: 'teal', Withdrawn: 'slate' };
-const TODAY = '2026-09-25';
+const TODAY = '2026-11-25';
 
 /** Citizen journey as operations sees it: accounts, verification queue, applications, consents. Aggregates only. */
 export default function CitizenJourneyCard({ store, links = {} }) {

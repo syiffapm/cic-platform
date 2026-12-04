@@ -9,7 +9,7 @@ import { IDENTITY_PAIRS } from '../../data/identity';
 import PairQueue from './components/PairQueue';
 import PairDetail from './components/PairDetail';
 
-const AS_OF_NOW = '24 Sep 2026 03:10';
+const AS_OF_NOW = '24 Nov 2026 03:10';
 
 export default function IdentityResolution() {
   const [stored, api] = useAdminCollection('identityPairs', IDENTITY_PAIRS);

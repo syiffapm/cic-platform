@@ -3,7 +3,7 @@ import { Alert, Badge, DataTable } from '@/components/ui';
 import { formatDate, formatMMK, formatNumber } from '@/lib/format';
 import { PAYMENTS, RECON } from '../../../data/billing';
 
-const TODAY = '2026-09-25';
+const TODAY = '2026-11-25';
 
 export function Reconciliation({ institutions }) {
   const name = (id) => institutions.find((i) => i.id === id)?.name ?? id;
@@ -21,7 +21,7 @@ export function Reconciliation({ institutions }) {
   return (
     <div>
       <div className="p-4">
-        <Alert tone={off ? 'warning' : 'success'} title={`August 2026 reconciliation: ${rows.length - off} matched, ${off} with variance`}>
+        <Alert tone={off ? 'warning' : 'success'} title={`October 2026 reconciliation: ${rows.length - off} matched, ${off} with variance`}>
           Compares non-retry billable events in the ledger with quantities on issued invoices. Positive variance = over-billed (credit note required).
         </Alert>
       </div>
@@ -46,7 +46,7 @@ export function PaymentStatus({ institutions }) {
   ];
   return (
     <div>
-      <p className="px-4 pt-4 text-sm text-slate-600">August 2026 invoices · outstanding <b className="text-slate-900">{formatMMK(outstanding)}</b>. Overdue MFIs receive a reminder (template NT-10) and inquiry access is throttled after 30 days.</p>
+      <p className="px-4 pt-4 text-sm text-slate-600">October 2026 invoices · outstanding <b className="text-slate-900">{formatMMK(outstanding)}</b>. Overdue MFIs receive a reminder (template NT-10) and inquiry access is throttled after 30 days.</p>
       <DataTable columns={columns} rows={rows} searchKeys={['invoice', 'mfi']} pageSize={12} />
     </div>
   );

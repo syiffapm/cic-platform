@@ -24,7 +24,7 @@ export function useReportRequestAggregates() {
   return useMemo(() => {
     const m = REPORT_REQUESTS_MONTHLY;
     const sum = (k) => m.reduce((s, x) => s + x[k], 0);
-    const live = reportRequests.filter((r) => r.submittedAt >= '2026-09-01');
+    const live = reportRequests.filter((r) => r.submittedAt >= '2026-11-01');
     const liveTimes = live.filter((r) => r.status === 'Ready' && r.reviewedAt).map((r) => hours(r.submittedAt, r.reviewedAt));
     return {
       requested: sum('requested'), issued: sum('issued'), rejected: sum('rejected'),
@@ -62,7 +62,7 @@ export default function ReportRequestsPanel() {
         </ResponsiveContainer>
       </ChartCard>
       <Card>
-        <CardHeader title="Report requests at a glance" subtitle={`Aggregates to ${LENDING_AS_OF}; live figures since 1 Sep 2026`} />
+        <CardHeader title="Report requests at a glance" subtitle={`Aggregates to ${LENDING_AS_OF}; live figures since 1 Nov 2026`} />
         <CardBody className="space-y-4 text-sm">
           <dl className="grid grid-cols-2 gap-3">
             {items.map(([k, v]) => (
@@ -70,7 +70,7 @@ export default function ReportRequestsPanel() {
             ))}
           </dl>
           <div className="rounded-lg border border-slate-100 bg-slate-50/60 p-3 text-xs text-slate-700">
-            <p className="font-medium text-slate-800">Since 1 Sep 2026 (live)</p>
+            <p className="font-medium text-slate-800">Since 1 Nov 2026 (live)</p>
             <p className="mt-1"><b>{a.live.requested}</b> requested · <b>{a.live.issued}</b> issued · <b>{a.live.rejected}</b> rejected · <b>{a.live.open}</b> awaiting CIC</p>
             {a.live.medianHours != null && <p className="mt-0.5">Median time to issue: <b>{Math.round(a.live.medianHours * 10) / 10} h</b></p>}
           </div>

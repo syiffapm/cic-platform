@@ -65,7 +65,7 @@ export default function SampleTest({ candidate, active, api }) {
 
       {done && (
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <ChartCard className="lg:col-span-2" title={`${FAMILIES[candidate.family].label} distribution`} subtitle="Borrowers per band — active vs candidate" asOf="31 Aug 2026 (frozen cohort)" height={240}>
+          <ChartCard className="lg:col-span-2" title={`${FAMILIES[candidate.family].label} distribution`} subtitle="Borrowers per band — active vs candidate" asOf="31 Oct 2026 (frozen cohort)" height={240}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />

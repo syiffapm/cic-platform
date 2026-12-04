@@ -2,10 +2,10 @@ import { DISPUTE_REASONS, PRODUCT_TYPES, PURPOSE_CODES, REGIONS, TOWNSHIPS } fro
 
 /** Master data reference tables (ADM-05). Each table is an admin collection; edits go through maker-checker. */
 export const CURRENCIES = [
-  { id: 'MMK', code: 'MMK', name: 'Myanmar Kyat', rate: 1, base: true, updated: '2026-09-24' },
-  { id: 'USD', code: 'USD', name: 'US Dollar', rate: 2100, base: false, updated: '2026-09-24' },
-  { id: 'THB', code: 'THB', name: 'Thai Baht', rate: 62.4, base: false, updated: '2026-09-24' },
-  { id: 'CNY', code: 'CNY', name: 'Chinese Yuan', rate: 295.6, base: false, updated: '2026-09-24' },
+  { id: 'MMK', code: 'MMK', name: 'Myanmar Kyat', rate: 1, base: true, updated: '2026-11-24' },
+  { id: 'USD', code: 'USD', name: 'US Dollar', rate: 2100, base: false, updated: '2026-11-24' },
+  { id: 'THB', code: 'THB', name: 'Thai Baht', rate: 62.4, base: false, updated: '2026-11-24' },
+  { id: 'CNY', code: 'CNY', name: 'Chinese Yuan', rate: 295.6, base: false, updated: '2026-11-24' },
 ];
 
 export const HOLIDAYS_2026 = [

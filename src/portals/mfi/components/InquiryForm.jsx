@@ -82,7 +82,7 @@ export default function InquiryForm({ onSubmit, busy }) {
             <Alert tone="warning" title="Inquiry blocked until consent is captured">Tick the consent box and enter the consent reference number or upload the signed form.</Alert>
           )}
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[11px] text-slate-500">Rule set GR-2026.2 · data as of 31 Aug 2026 · searching is free; you pay only for the report you choose.</p>
+            <p className="text-[11px] text-slate-500">Rule set GR-2026.2 · data as of 31 Oct 2026 · searching is free; you pay only for the report you choose.</p>
             <Button type="submit" icon={Search} disabled={!ready || busy}>{busy ? 'Searching…' : 'Search registry'}</Button>
           </div>
         </CardBody>

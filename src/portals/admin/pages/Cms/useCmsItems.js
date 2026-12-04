@@ -16,7 +16,7 @@ function normaliseAnnouncement(a) {
     type: 'announcement',
     slug: a.slug ?? slugify(a.title?.en),
     lastEditor: a.lastEditor ?? a.author,
-    updatedAt: a.updatedAt ?? (a.publishedAt ? `${a.publishedAt} 09:00` : '2026-09-24 10:00'),
+    updatedAt: a.updatedAt ?? (a.publishedAt ? `${a.publishedAt} 09:00` : '2026-11-24 10:00'),
   };
   item.enUpdatedAt = a.enUpdatedAt ?? item.updatedAt;
   item.mmUpdatedAt = a.mmUpdatedAt ?? (a.title?.mm || a.body?.mm ? item.updatedAt : null);

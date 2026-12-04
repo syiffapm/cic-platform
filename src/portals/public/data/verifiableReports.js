@@ -5,10 +5,10 @@ import { TODAY } from '@/lib/reportRequests';
  * status, issue date and issuing institution. Never report content.
  */
 export const VERIFIABLE_REPORTS = [
-  { id: 'CIC-R-2026-0918-7731', code: '482913', status: 'Valid', issuedAt: '2026-09-18', issuer: 'Pact Global Microfinance Fund' },
-  { id: 'CIC-R-2026-0514-0921', code: '118204', status: 'Revoked', issuedAt: '2026-05-14', issuer: 'Golden Delta Finance', revokedAt: '2026-05-20' },
-  { id: 'CIC-R-2026-0902-4410', code: '730255', status: 'Valid', issuedAt: '2026-09-02', issuer: 'Alliance Myanmar Microfinance' },
-  { id: 'CIC-R-2026-0821-1187', code: '905617', status: 'Valid', issuedAt: '2026-08-21', issuer: 'CIC Borrower Self-Service (personal copy)' },
+  { id: 'CIC-R-2026-0918-7731', code: '482913', status: 'Valid', issuedAt: '2026-11-18', issuer: 'Pact Global Microfinance Fund' },
+  { id: 'CIC-R-2026-0514-0921', code: '118204', status: 'Revoked', issuedAt: '2026-07-14', issuer: 'Golden Delta Finance', revokedAt: '2026-07-20' },
+  { id: 'CIC-R-2026-0902-4410', code: '730255', status: 'Valid', issuedAt: '2026-11-02', issuer: 'Alliance Myanmar Microfinance' },
+  { id: 'CIC-R-2026-0821-1187', code: '905617', status: 'Valid', issuedAt: '2026-10-21', issuer: 'CIC Borrower Self-Service (personal copy)' },
 ];
 
 /** Personal copies issued from the Borrower Self-Service portal (ID, code and issue date only). */

@@ -7,7 +7,7 @@ import { SUBMISSION_HISTORY } from '../../data/census';
 import { useMfi, useTenant } from '../../components/MfiState';
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const TODAY = '2026-09-24';
+const TODAY = '2026-11-24';
 const KIND = {
   cutoff: 'bg-red-600 text-white',
   reminder: 'bg-amber-100 text-amber-900',
@@ -59,8 +59,8 @@ export default function Calendar() {
     if (d === 2 && reminders.t5) ev.push({ kind: 'reminder', label: 'Reminder T-5' });
     if (d === 6 && reminders.t1) ev.push({ kind: 'reminder', label: 'Reminder T-1' });
     batches.filter((b) => b.tenant === tenant && b.uploadedAt.startsWith(date)).forEach((b) => ev.push({ kind: 'upload', label: `${b.id.split('-').slice(-1)[0]} · ${b.status}` }));
-    if (date === '2026-09-28') ev.push({ kind: 'notice', label: 'Maintenance 22:00' });
-    if (date === '2026-10-10') ev.push({ kind: 'notice', label: 'Flood-area extension ends' });
+    if (date === '2026-11-28') ev.push({ kind: 'notice', label: 'Maintenance 22:00' });
+    if (date === '2026-12-10') ev.push({ kind: 'notice', label: 'Flood-area extension ends' });
     return ev;
   };
 
@@ -75,7 +75,7 @@ export default function Calendar() {
     <div className="space-y-6">
       <PageHeader title="Submission calendar" subtitle="Monthly data is due by the 7th calendar day after month end. Daily API submissions are encouraged." breadcrumbs={[{ label: 'Submissions', to: '/mfi/submissions' }, { label: 'Calendar' }]} />
 
-      <Alert tone="info" title="Next cut-off: 07 Oct 2026 (September 2026 data)">Branches in Ayeyarwady flood-affected townships may submit September data until 10 Oct 2026 without a late flag (ANN-2026-028).</Alert>
+      <Alert tone="info" title="Next cut-off: 07 Dec 2026 (November 2026 data)">Branches in Ayeyarwady flood-affected townships may submit September data until 10 Dec 2026 without a late flag (ANN-2026-028).</Alert>
 
       <div className="grid gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">

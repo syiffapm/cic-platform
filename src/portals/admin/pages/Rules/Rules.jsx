@@ -8,7 +8,7 @@ import { RULE_SETS } from '../../data/rules';
 import RuleSetList from './components/RuleSetList';
 import RuleSetDetail from './components/RuleSetDetail';
 
-const AS_OF_NOW = '24 Sep 2026';
+const AS_OF_NOW = '24 Nov 2026';
 
 export default function Rules() {
   const [sets, api] = useAdminCollection('ruleSets', RULE_SETS);

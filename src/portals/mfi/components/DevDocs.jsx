@@ -8,17 +8,17 @@ const ENDPOINTS = {
     method: 'POST', path: '/v1/batches', scope: 'submission',
     desc: 'Submit a batch of borrower, loan, guarantor and repayment records. Send an Idempotency-Key header: a replay returns the original receipt and never creates duplicate loans.',
     request: {
-      schema_version: 'v3.2', reporting_period: '2026-08', licence_no: 'MFI-0001/2012',
+      schema_version: 'v3.2', reporting_period: '2026-10', licence_no: 'MFI-0001/2012',
       control_totals: { record_count: 2, sum_outstanding: 1060000 },
       records: [{ nrc: '12/OUKAMA(N)245781', full_name_en: 'Daw Hnin Wai', dob: '1987-04-12', loan_id: 'PGMF-LN-118830', product_type: 'Group loan', amount_mmk: 1200000, outstanding_mmk: 640000, dpd: 0, loan_status: 'Active', guarantor_nrc: '12/OUKAMA(N)245990', household_size: 5 }],
     },
-    response: { batch_id: 'BAT-PGMF-2026-09-A', status: 'VALIDATING', received: 2, links: { self: '/v1/batches/BAT-PGMF-2026-09-A', errors: '/v1/batches/BAT-PGMF-2026-09-A/errors' } },
+    response: { batch_id: 'BAT-PGMF-2026-11-A', status: 'VALIDATING', received: 2, links: { self: '/v1/batches/BAT-PGMF-2026-11-A', errors: '/v1/batches/BAT-PGMF-2026-11-A/errors' } },
   },
   inquiries: {
     method: 'POST', path: '/v1/inquiries', scope: 'inquiry',
     desc: 'Request a Basic or Full credit report. purpose_code and consent_ref are mandatory; the response carries rule_version and data_date per record.',
     request: { nrc: '12/OUKAMA(N)245781', purpose_code: 'NL', consent_ref: 'CNS-PGMF-24410', report_type: 'FULL' },
-    response: { result: 'MATCH', report_id: 'CIC-R-2026-0924-7731', borrower_id: 'BRW-000184', grade: 'B', reason_codes: ['R02', 'R03', 'R05'], rule_version: 'GR-2026.2', data_date: '2026-08-31', report_url: '/v1/reports/CIC-R-2026-0924-7731.pdf' },
+    response: { result: 'MATCH', report_id: 'CIC-R-2026-0924-7731', borrower_id: 'BRW-000184', grade: 'B', reason_codes: ['R02', 'R03', 'R05'], rule_version: 'GR-2026.2', data_date: '2026-10-31', report_url: '/v1/reports/CIC-R-2026-0924-7731.pdf' },
   },
 };
 

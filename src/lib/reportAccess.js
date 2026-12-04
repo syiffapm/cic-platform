@@ -10,7 +10,7 @@ export const REPORT_TIERS = {
   Full: { price: 4, currency: 'USD', label: 'Full report', includes: ['Everything in Basic', '24-month repayment history per loan', 'Closed loans, guarantees and inquiries', 'Grade reason codes and dispute flags', 'Printable PDF with QR verification'] },
 };
 export const ACCESS_DAYS = 30;
-const TODAY = '2026-09-25';
+const TODAY = '2026-11-25';
 
 const addDays = (iso, days) => { const d = new Date(iso); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10); };
 const active = (p, today) => p.validUntil >= today;

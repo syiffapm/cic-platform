@@ -38,7 +38,7 @@ export default function DisputeResponseForm({ onSubmit }) {
             <div className="mt-4 grid gap-3 sm:grid-cols-3">
               <Select label="Field" value={field} onChange={(e) => setField(e.target.value)} options={FIELDS} />
               <Input label="Current (old) value" required value={oldValue} onChange={(e) => setOldValue(e.target.value)} placeholder="Active" />
-              <Input label="Corrected (new) value" required value={newValue} onChange={(e) => setNewValue(e.target.value)} placeholder="Closed on 2026-03-28" />
+              <Input label="Corrected (new) value" required value={newValue} onChange={(e) => setNewValue(e.target.value)} placeholder="Closed on 2026-05-28" />
             </div>
           )}
         </div>

@@ -1,5 +1,5 @@
 /** Public-portal content blocks (CMS-managed in production — A2 CMS / CMS-14 global settings). */
-export const LAST_UPDATED = '2026-09-24';
+export const LAST_UPDATED = '2026-11-24';
 
 export const HELPDESK = [
   { id: 'hotline', label: 'Borrower hotline', value: '1800 242 242', href: 'tel:1800242242', hours: 'Mon–Fri 9:00–17:00, free call' },
