@@ -4,11 +4,13 @@ import { useI18n } from '@/i18n/I18nContext';
 import { formatDate } from '@/lib/format';
 import { LAST_UPDATED } from '../data/site';
 import NewsletterForm from './NewsletterForm';
+import SocialLinks from './SocialLinks';
+import { HELPDESK } from '../data/site';
 
 const SITEMAP = [
   { title: 'Services', links: [['/services', 'Service catalogue'], ['/my-credit', 'Check my credit report'], ['/how-it-works', 'How it works'], ['/services/dispute-correction', 'Dispute & correction'], ['/verify', 'Verify a report']] },
-  { title: 'Information', links: [['/mfi-directory', 'MFI Directory'], ['/announcements', 'Announcements'], ['/publications', 'Publications'], ['/statistics', 'Statistics']] },
-  { title: 'Institutions', links: [['/developers', 'For institutions & developers'], ['/developers#api', 'API reference'], ['/developers#sandbox', 'Sandbox onboarding'], ['/developers#tariff', 'Tariff']] },
+  { title: 'Information', links: [['/about', 'About CIC'], ['/mfi-directory', 'MFI Directory'], ['/announcements', 'Announcements'], ['/publications', 'Publications'], ['/statistics', 'Statistics']] },
+  { title: 'Institutions', links: [['/licensing', 'Apply for an MFI licence'], ['/licensing/track', 'Track a licence application'], ['/developers', 'For institutions & developers'], ['/developers#api', 'API reference'], ['/developers#sandbox', 'Sandbox onboarding'], ['/developers#tariff', 'Tariff']] },
   { title: 'Help', links: [['/help', 'FAQ'], ['/help#contact', 'Contact helpdesk'], ['/help/grievance', 'Feedback & complaints']] },
 ];
 
@@ -24,6 +26,12 @@ export default function PublicFooter({ onCookieSettings }) {
           <BrandMark light subtitle="Central Bank of Myanmar · CIC" />
           <p className="mt-4 max-w-sm text-xs leading-relaxed text-primary-100">{t('public.heroSubtitle')}</p>
           <div className="mt-6"><NewsletterForm /></div>
+          <address className="mt-6 space-y-1 text-xs not-italic text-primary-100">
+            <p className="font-semibold uppercase tracking-wider text-warm">Contact</p>
+            {HELPDESK.filter((h) => h.href).slice(0, 2).map((h) => <p key={h.id}><a href={h.href} className="inline-flex min-h-[24px] items-center hover:text-white hover:underline">{h.label}: {h.value}</a></p>)}
+            <p>{HELPDESK.find((h) => h.id === 'office')?.value}</p>
+          </address>
+          <SocialLinks className="mt-4" />
         </div>
         <nav aria-label="Sitemap" className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">
           {SITEMAP.map((col) => (

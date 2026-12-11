@@ -17,6 +17,7 @@ import { useRegulator } from '@/portals/regulator/lib/RegulatorStore';
 import { CASES } from '@/portals/regulator/data/cases';
 import { EWS_ALERTS } from '@/portals/regulator/data/ews';
 import { INFO_REQUESTS, STAT_RELEASES } from '@/portals/regulator/data/supervision';
+import { slaOf } from '@/portals/regulator/lib/licensing';
 import { useGovAccess, useRegionScope } from './access';
 
 const readSaved = (key) => {
@@ -26,7 +27,7 @@ const readSaved = (key) => {
 /** Supervision records: live store when mounted, otherwise the last saved copy (or the seed). */
 export function useSupervisionRecords() {
   const reg = useRegulator();
-  const saved = useMemo(() => (reg ? null : readSaved('cic.regulator.v2')), [reg]);
+  const saved = useMemo(() => (reg ? null : readSaved('cic.regulator.v3')), [reg]);
   const src = reg ?? saved ?? {};
   const { alerts, cases, infoRequests, statReleases } = src;
   return useMemo(() => ({
@@ -40,7 +41,7 @@ export function useSupervisionRecords() {
 /** Platform-administration collections: live store when mounted, otherwise saved copy or seed. */
 function useAdminRecords() {
   const admin = useAdminStore();
-  const saved = useMemo(() => (admin ? null : readSaved('cic.admin.v2')), [admin]);
+  const saved = useMemo(() => (admin ? null : readSaved('cic.admin.v3')), [admin]);
   return admin?.state ?? saved ?? {};
 }
 
@@ -64,7 +65,7 @@ const ROLE_FOCUS = {
   gov_supervisor: ['alerts', 'cases', 'infoRequests'],
   gov_supervisor_regional: ['alerts', 'cases', 'infoRequests'],
   gov_cpo: ['slaDisputes', 'complaints'],
-  gov_licensing: ['approvals'],
+  gov_licensing: ['licensing', 'approvals'],
   adm_helpdesk: ['reportRequests'],
   adm_editor: ['content'],
   adm_publisher: ['content'],
@@ -86,7 +87,7 @@ export function useWorkQueues() {
   const { filterByMfi } = useRegionScope();
   const sup = useSupervisionRecords();
   const adminState = useAdminRecords();
-  const { approvals = [], announcements = [], reportRequests = [], disputes = [], grievances = [], institutions = [] } = store;
+  const { approvals = [], announcements = [], reportRequests = [], disputes = [], grievances = [], institutions = [], licenceApplications = [] } = store;
 
   return useMemo(() => {
     if (!user) return [];
@@ -108,12 +109,28 @@ export function useWorkQueues() {
         key: a.id, title: a.summary, meta: `${a.id} · Licence change · proposed by ${a.maker}`, due: raised(a.createdAt), to: '/gov/mfi',
       }));
     }
+    if (can('gov.institutions', 'approve')) {
+      licenceApplications.filter((a) => a.status === 'Recommended' && (a.recommendation?.byId ? a.recommendation.byId !== user.id : a.recommendation?.by !== user.name)).forEach((a) => decide.push({
+        key: a.id, title: `Licence decision: ${a.institution?.name}`, meta: `${a.id} · recommended to ${a.recommendation?.outcome === 'Reject' ? 'reject' : 'approve'} by ${a.recommendation?.by ?? '—'}`,
+        due: dueInfo(slaOf(a).due), to: `/gov/licensing/${a.id}`,
+      }));
+    }
     if (can('gov.cases', 'approve')) {
       filterByMfi(sup.cases).filter((c) => c.decision?.status === 'Pending approval' && c.decision.proposedById !== user.id).forEach((c) => decide.push({
         key: c.id, title: `Case decision: ${c.title}`, meta: `${c.id} · proposed by ${c.decision.proposedBy}`, due: dueInfo(c.slaDue), to: `/gov/cases/${c.id}`,
       }));
     }
     push('approvals', 'Approvals to decide', canPlatform ? '/gov/admin/approvals' : can('gov.institutions', 'approve') ? '/gov/mfi' : '/gov/cases', decide);
+
+    // Licence applications the licensing officer must move forward (service standard: 60 working days).
+    if (can('gov.institutions', 'update')) {
+      const next = { Submitted: 'Screen new application', Screening: 'Finish screening', 'Under review': 'Complete review', 'Information requested': 'Waiting for applicant' };
+      const items = licenceApplications.filter((a) => next[a.status]).map((a) => ({
+        key: a.id, title: `${next[a.status]} · ${a.institution?.name}`, meta: `${a.id} · ${a.type} · ${a.institution?.region} · ${slaOf(a).days} of 60 working days`,
+        due: a.status === 'Information requested' && a.infoDueAt ? dueInfo(a.infoDueAt, 'Reply due') : dueInfo(slaOf(a).due), to: `/gov/licensing/${a.id}`,
+      }));
+      push('licensing', 'Licence applications', '/gov/licensing', items);
+    }
 
     // Public releases awaiting sign-off.
     if (can('gov.publicationApproval', 'approve')) {
@@ -245,5 +262,5 @@ export function useWorkQueues() {
       queue.focus = queue.primary ? focus.indexOf(queue.id) : focus.length;
     });
     return q.sort((a, b) => a.focus - b.focus);
-  }, [user, role, can, approvals, announcements, reportRequests, disputes, grievances, institutions, sup, adminState, filterByMfi]);
+  }, [user, role, can, approvals, announcements, reportRequests, disputes, grievances, institutions, licenceApplications, sup, adminState, filterByMfi]);
 }

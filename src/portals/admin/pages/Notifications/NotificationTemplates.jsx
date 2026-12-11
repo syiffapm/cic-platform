@@ -8,6 +8,7 @@ import PendingApprovals from '../../components/PendingApprovals';
 import { CHANNELS, DELIVERY_LOG, EVENTS, OPT_OUTS, TEMPLATE_SEED } from '../../data/notifications';
 import TemplateEditor, { render } from './components/TemplateEditor';
 import { DeliveryLog, OptOutList, outboxToLog } from './components/DeliveryPanels';
+import NewsletterPanel from './components/NewsletterPanel';
 
 const CHANNEL_ICON = { Email: Mail, SMS: MessageSquare, 'In-app': Smartphone };
 const eventLabel = (id) => EVENTS.find((e) => e.id === id)?.label ?? id;
@@ -64,7 +65,7 @@ export default function NotificationTemplates() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Notification templates" subtitle="Bilingual email, SMS and in-app messages with delivery monitoring and opt-outs" />
+      <PageHeader title="Notification templates" subtitle="Bilingual email, SMS and in-app messages with delivery monitoring, opt-outs and the public newsletter" />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
         <StatCard label="Templates" value={templates.length} icon={BellRing} tone="navy" definition="Published EN/MM templates across email, SMS and in-app." asOf={AS_OF} />
@@ -78,6 +79,7 @@ export default function NotificationTemplates() {
           { id: 'templates', label: 'Templates', count: templates.length },
           { id: 'log', label: 'Delivery log', count: fullLog.length },
           { id: 'optout', label: 'Opt-outs', count: OPT_OUTS.length },
+          { id: 'newsletter', label: 'Newsletter' },
         ]} />
         {tab === 'templates' && (
           <DataTable columns={columns} rows={rows} searchKeys={['id', 'eventLabel', 'en', 'mm']} pageSize={12}
@@ -85,6 +87,7 @@ export default function NotificationTemplates() {
         )}
         {tab === 'log' && <DeliveryLog rows={fullLog} templates={rows} readOnly={readOnly} onRetry={retry} />}
         {tab === 'optout' && <OptOutList rows={OPT_OUTS} />}
+        {tab === 'newsletter' && <NewsletterPanel user={user} readOnly={readOnly} requestApproval={requestApproval} />}
       </Card>
 
       <PendingApprovals moduleLabel="Notification templates" />

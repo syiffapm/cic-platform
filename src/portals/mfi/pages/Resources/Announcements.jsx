@@ -42,7 +42,7 @@ export default function Announcements() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Announcements" subtitle="Circulars and operational notices for reporting institutions. Mandatory notices require your acknowledgement; CIC sees who has read them." />
+      <PageHeader eyebrow="Central Bank" title="Central Bank notices" subtitle="Circulars and operational notices from the Central Bank and CIC for reporting institutions. Mandatory notices require your acknowledgement; CIC sees who has read them." />
       <ViewOnlyBanner feature="mfi.announcements">Your role can read notices but cannot acknowledge mandatory notices on behalf of the institution.</ViewOnlyBanner>
       <Card>
         <Tabs

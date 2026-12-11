@@ -52,7 +52,12 @@ export function useRegionScope() {
   }, [regions, institutions]);
 }
 
-const EXTRA_PATHS = [['/gov/analytics', 'gov.reports'], ['/gov/admin/api', 'adm.system']];
+const EXTRA_PATHS = [
+  ['/gov/analytics', 'gov.reports'], ['/gov/admin/api', 'adm.system'],
+  ['/gov/licensing', 'gov.institutions'], ['/gov/mfi-management', 'gov.institutions'], ['/gov/fraud-alerts', 'gov.ews'],
+  ['/gov/risk-compliance', 'gov.ews'], ['/gov/complaints-cases', 'gov.cases'], ['/gov/reports-analytics', 'gov.reports'],
+  ['/gov/identity-verification', 'gov.dashboard'], ['/gov/public-notices', 'gov.announcements'],
+];
 
 /** Feature id that owns a Government Portal path (longest matching feature path wins). */
 export function featureForPath(pathname = '') {

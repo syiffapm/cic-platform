@@ -2,14 +2,15 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import { CASES } from '../data/cases';
 import { EWS_ALERTS, EWS_RULES } from '../data/ews';
 import { INFO_REQUESTS, STAT_RELEASES } from '../data/supervision';
+import { FRAUD_ALERTS } from '../data/fraud';
 
 /**
  * Portal-private state for the Regulator portal (cases, alerts, rules, information requests,
  * statistics releases). Cross-portal records (institutions, approvals, disputes, grievances,
  * announcements, audit log) stay in the shared StoreContext.
  */
-const KEY = 'cic.regulator.v2';
-const initial = () => ({ cases: CASES, alerts: EWS_ALERTS, rules: EWS_RULES, infoRequests: INFO_REQUESTS, statReleases: STAT_RELEASES });
+const KEY = 'cic.regulator.v3';
+const initial = () => ({ cases: CASES, alerts: EWS_ALERTS, rules: EWS_RULES, infoRequests: INFO_REQUESTS, statReleases: STAT_RELEASES, fraudAlerts: FRAUD_ALERTS });
 
 const Ctx = createContext(null);
 

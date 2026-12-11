@@ -66,6 +66,9 @@ export default function DirectoryPage() {
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
           <span>{SCOPE_STATEMENT} This directory lists microfinance institutions only.</span>
         </p>
+        <p className="mb-4 text-xs text-slate-600">
+          For institutions: <Link to="/licensing" className="font-semibold text-primary underline">Not listed? Apply for a licence</Link> with the Central Bank of Myanmar.
+        </p>
         <div className="flex flex-col gap-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm md:flex-row md:items-end">
           <div className="grid flex-1 gap-3 sm:grid-cols-3">
             <Select label="Region / State" value={region} onChange={(e) => setParam('region', e.target.value)} placeholder="All regions" options={regions} />

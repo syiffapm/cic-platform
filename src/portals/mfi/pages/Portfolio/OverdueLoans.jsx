@@ -28,7 +28,7 @@ export default function OverdueLoans() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Credit & Lending"
+        eyebrow="Portfolio"
         title="Overdue Loans"
         subtitle="Active loans with a missed instalment, most overdue first. Follow up early — loans over 30 days late count towards PAR30."
         actions={<PermButton feature="mfi.monitoring" action="read" what="export overdue loans" variant="outline" icon={Download} onClick={exportCsv} disabled={!rows.length}>Export CSV</PermButton>}

@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { AlertTriangle, Building2, DatabaseBackup, FileText, HeartPulse, Search, Wallet } from 'lucide-react';
+import { AlertTriangle, Building2, DatabaseBackup, FileText, HeartPulse, MessageCircleQuestion, Search, Wallet } from 'lucide-react';
 import { Badge, Card, CardBody, CardHeader, StatCard } from '@/components/ui';
 import ChartCard from '@/portals/government/components/ChartCard';
 import { formatMMK, formatNumber } from '@/lib/format';
@@ -10,6 +10,15 @@ import AuditFeed from './AuditFeed';
 import CitizenJourneyCard from './CitizenJourneyCard';
 import ReportRequestsCard from './ReportRequestsCard';
 import { C, STATUS_COLORS, axis } from './chartTheme';
+
+/** Questions citizens asked the money advisor in the Borrower portal, last 30 days (counts only, no content). */
+const ADVISOR_TOPICS = [
+  { topic: 'How much do I repay each month?', count: 3_184 },
+  { topic: 'Which loan should I repay first?', count: 2_046 },
+  { topic: 'What happens if I take another loan?', count: 1_712 },
+  { topic: 'A lender is pressuring me — where can I complain?', count: 486 },
+  { topic: 'I want to talk to a person', count: 351 },
+];
 
 export default function OperationsTab({ store, maskBorrower, links }) {
   const [range, setRange] = useState('30d');
@@ -96,6 +105,18 @@ export default function OperationsTab({ store, maskBorrower, links }) {
           </CardBody>
         </Card>
         <div className="space-y-6">
+          <Card>
+            <CardHeader icon={MessageCircleQuestion} title="Money advisor topics (30 days)" subtitle={`${formatNumber(ADVISOR_TOPICS.reduce((a, t) => a + t.count, 0))} questions in the Borrower portal`} />
+            <CardBody className="space-y-2.5">
+              {ADVISOR_TOPICS.map((t) => (
+                <div key={t.topic}>
+                  <div className="flex justify-between gap-2 text-xs"><span className="text-slate-700">{t.topic}</span><span className="font-semibold tabular-nums text-slate-900">{formatNumber(t.count)}</span></div>
+                  <div className="mt-1 h-1.5 rounded-full bg-slate-100"><div className="h-1.5 rounded-full bg-teal-600" style={{ width: `${Math.round((t.count / ADVISOR_TOPICS[0].count) * 100)}%` }} /></div>
+                </div>
+              ))}
+              <p className="pt-1 text-[11px] text-slate-500">Counts only — question text is not stored. Complaint questions link citizens to the complaint form.</p>
+            </CardBody>
+          </Card>
           <Card>
             <CardHeader icon={DatabaseBackup} title="Backup status" subtitle={`${BACKUP_SUMMARY.frequency} incremental`} action={<Link to="/gov/admin/system" className="text-xs font-medium text-primary hover:underline">Details</Link>} />
             <CardBody className="grid grid-cols-2 gap-3 text-sm">

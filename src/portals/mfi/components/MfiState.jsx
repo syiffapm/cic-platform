@@ -7,14 +7,17 @@ import { API_CLIENTS, WEBHOOKS, initialUsers } from '../data/institution';
 import { CENSUS_VERSIONS } from '../data/census';
 import { BILLING_PLANS } from '../data/billingPlans';
 import { KEY_REQUESTS } from '../data/integration';
+import { ACCESS_REQUESTS, CORRECTIONS, MEMBERSHIP, SUPPORT_TICKETS } from '../data/memberServices';
 
 /**
- * Portal-private state for the MFI portal (batches, alerts, users, keys, census, read receipts, billing plan and wallet).
+ * Portal-private state for the MFI portal (batches, alerts, users, keys, census, read receipts, billing plan and wallet,
+ * data corrections, answers to Central Bank information requests, support and access requests, membership).
  * Persisted to localStorage so a maker → checker hand-over survives switching accounts.
  */
-const KEY = 'cic.mfi.v3';
+const KEY = 'cic.mfi.v4';
 const initial = () => ({
   batches: BATCHES, alerts: ALERTS, users: initialUsers(), apiClients: API_CLIENTS, webhooks: WEBHOOKS, census: CENSUS_VERSIONS, reads: {}, billingPlans: BILLING_PLANS, keyRequests: KEY_REQUESTS,
+  corrections: CORRECTIONS, infoResponses: {}, supportTickets: SUPPORT_TICKETS, accessRequests: ACCESS_REQUESTS, membership: MEMBERSHIP,
 });
 
 const MfiContext = createContext(null);

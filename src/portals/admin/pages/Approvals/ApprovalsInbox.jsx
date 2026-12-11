@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CheckCircle2, Clock, Inbox, UserCheck, XCircle } from 'lucide-react';
 import {
   Alert, Badge, Button, Card, CardHeader, DataTable, MakerCheckerBanner, PageHeader, Select, StatCard, Tabs, useToast,
@@ -156,7 +157,7 @@ export default function ApprovalsInbox() {
 
       {external.length > 0 && (
         <Card className="mt-6">
-          <CardHeader title="Requests decided in Supervision" subtitle="Shown for oversight only — e.g. licence status changes are approved by the Director (Central Bank)." />
+          <CardHeader title="Requests decided in Supervision" subtitle="Shown for oversight only — e.g. licence status changes and new licence applications are decided by the Director FRD / Governor (Central Bank)." />
           <ul className="divide-y divide-slate-100">
             {external.map((a) => (
               <li key={a.id} className="flex flex-col gap-1 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
@@ -164,7 +165,11 @@ export default function ApprovalsInbox() {
                   <p className="text-sm font-medium text-slate-800">{a.summary}</p>
                   <p className="text-[11px] text-slate-500">{a.id} · {a.module} · maker {a.maker} · checker {roleName(a.checkerRole)}</p>
                 </div>
-                <Badge status="Pending" />
+                <div className="flex shrink-0 items-center gap-2">
+                  <Badge status="Pending" />
+                  {a.payload?.applicationId && <Link to={`/gov/licensing/${a.payload.applicationId}`} className="text-xs font-medium text-primary hover:underline">Open application</Link>}
+                  {a.type === 'Licence status' && <Link to="/gov/mfi" className="text-xs font-medium text-primary hover:underline">Open register</Link>}
+                </div>
               </li>
             ))}
           </ul>

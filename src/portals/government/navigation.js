@@ -3,13 +3,23 @@ import {
   ClipboardList, Database, DatabaseZap, FileBarChart, FileCheck2, FileSignature, FileText, Fingerprint, FolderKanban,
   Gauge, Headphones, Image, Inbox, KeyRound, Languages, LayoutDashboard, LayoutGrid, Map, Megaphone, Menu,
   MessageSquareWarning, Plug, Receipt, SatelliteDish, Scale, ScrollText, Send, Server, Settings, ShieldCheck,
-  SlidersHorizontal, Sparkles, TrendingUp, UserCog, Users,
+  ShieldAlert, SlidersHorizontal, Sparkles, TrendingUp, UserCog, Users, ClipboardSignature, Globe2, ScanFace,
 } from 'lucide-react';
 import { FEATURES, featureById } from '@/data/rbac';
 
 /** Sidebar sections of the Government Portal, in display order. */
 export const GROUP_ORDER = [
-  'Supervision', 'Risk & consumer protection', 'Data & analytics', 'Publishing', 'Content management', 'Platform administration',
+  'Supervision', 'Risk & consumer protection', 'Borrower services', 'Data & analytics', 'Publishing', 'Content management', 'Platform administration',
+];
+
+/** "Core modules": overview pages that group the detailed pages below (feature list = any readable unlocks it). */
+const CORE_MODULES = [
+  { to: '/gov/dashboard', label: 'Executive dashboard', icon: LayoutDashboard, features: ['gov.dashboard'] },
+  { to: '/gov/mfi-management', label: 'MFI management', icon: Building2, features: ['gov.institutions', 'gov.compliance', 'gov.prudential'], badgeKey: 'licensing' },
+  { to: '/gov/lending', label: 'Loan monitoring', icon: TrendingUp, features: ['gov.lending'] },
+  { to: '/gov/risk-compliance', label: 'Risk & compliance', icon: AlertTriangle, features: ['gov.ews', 'gov.overIndebtedness', 'gov.compliance', 'gov.prudential'] },
+  { to: '/gov/complaints-cases', label: 'Complaints & cases', icon: FolderKanban, features: ['gov.cases', 'gov.disputes', 'gov.complaints', 'gov.infoRequests'] },
+  { to: '/gov/reports-analytics', label: 'Reports & analytics', icon: FileBarChart, features: ['gov.reports', 'gov.census', 'gov.kpi', 'gov.policy', 'gov.aiInsights', 'gov.altData'] },
 ];
 
 export const FEATURE_ICONS = {
@@ -58,7 +68,9 @@ const EXACT = new Set(['/gov/admin', '/gov/admin/cms']);
  * badges: { featureId: number }.
  */
 export function buildGovNav(can, badges = {}) {
-  return GROUP_ORDER.map((group) => {
+  const anyRead = (features) => features.some((f) => can(f, 'read'));
+  const core = CORE_MODULES.filter((m) => anyRead(m.features)).map(({ features, badgeKey, ...m }) => ({ ...m, end: true, badge: badgeKey ? badges[badgeKey] || undefined : undefined }));
+  const groups = GROUP_ORDER.map((group) => {
     const items = FEATURES
       .filter((f) => f.portal === 'gov' && f.group === group && f.path && can(f.id, 'read'))
       .map((f) => ({
@@ -70,6 +82,22 @@ export function buildGovNav(can, badges = {}) {
       const at = items.findIndex((i) => i.feature === 'gov.reports');
       items.splice(at + 1, 0, { to: '/gov/analytics', label: 'Ad-hoc builder', icon: BarChart3, feature: 'gov.reports' });
     }
+    // New licence applications sit right after the institution register.
+    if (group === 'Supervision' && can('gov.institutions', 'read')) {
+      const at = items.findIndex((i) => i.feature === 'gov.institutions');
+      items.splice(at + 1, 0, { to: '/gov/licensing', label: 'Licence applications', icon: ClipboardSignature, feature: 'gov.institutions', badge: badges.licensing || undefined });
+    }
+    if (group === 'Risk & consumer protection' && can('gov.ews', 'read')) {
+      const at = items.findIndex((i) => i.feature === 'gov.ews');
+      items.splice(at + 1, 0, { to: '/gov/fraud-alerts', label: 'Fraud alerts', icon: ShieldAlert, feature: 'gov.ews', badge: badges.fraud || undefined });
+    }
+    if (group === 'Borrower services' && anyRead(['adm.users', 'adm.helpdesk', 'gov.dashboard'])) {
+      items.push({ to: '/gov/identity-verification', label: 'Identity verification for self-service', icon: ScanFace, feature: 'gov.dashboard' });
+    }
+    if (group === 'Publishing' && anyRead(['gov.announcements', 'gov.publicationApproval', 'cms.content'])) {
+      const at = items.findIndex((i) => i.feature === 'gov.announcements');
+      items.splice(at + 1, 0, { to: '/gov/public-notices', label: 'Public notices & announcements', icon: Globe2, feature: 'gov.announcements' });
+    }
     // API management (keys, quotas, traffic) belongs to the platform/system administrators.
     if (group === 'Platform administration' && can('adm.system', 'read')) {
       const at = items.findIndex((i) => i.feature === 'adm.system');
@@ -77,6 +105,7 @@ export function buildGovNav(can, badges = {}) {
     }
     return { label: group, items };
   }).filter((g) => g.items.length);
+  return core.length ? [{ label: 'Core modules', items: core }, ...groups] : groups;
 }
 
 /** Usual home page per role; used when the role can still read it. */

@@ -26,6 +26,7 @@ import FeedCard, { cardLink } from '../../components/dashboard/FeedCard';
 import LiveStrip from '../../components/dashboard/LiveStrip';
 import YourDay from '../../components/dashboard/YourDay';
 import { IntegrationCard, UsageCard, UsersCard } from '../../components/dashboard/AdminCards';
+import { InfoRequestsCard, InstitutionDetailsCard, PortfolioSnapshotCard } from '../../components/dashboard/InstitutionCards';
 import { CountUp, DATA_AS_OF_LABEL, PERIOD, WORK_MONTH, daysUntil, relTime } from '../../components/dashboard/live';
 
 const ROLE_PERSONA = { mfi_officer: 'officer', mfi_admin: 'admin', mfi_maker: 'maker', mfi_checker: 'checker', mfi_dispute: 'dispute', mfi_viewer: 'viewer' };
@@ -129,10 +130,10 @@ export default function Dashboard() {
     myChecks: () => ({ label: 'My credit checks', termId: 'inquiries', value: <CountUp value={me.checks} />, unit: WORK_MONTH.short, target: `${goal}`, pct: achievement(me.checks, tChecks ?? { target: goal, direction: 'up' }), delta: Math.round(((me.checks - me.checksPrev) / me.checksPrev) * 100), deltaLabel: 'vs Oct', spark: me.spark, meaning: me.checks >= goal ? 'Monthly target reached' : `${goal - me.checks} more to reach your target` }),
     myCbd: () => ({ label: 'Applications checked before decision', value: <CountUp value={me.checkedBeforeDecision} suffix="%" />, target: `${tCbd?.target ?? 100}%`, pct: achievement(me.checkedBeforeDecision, tCbd), meaning: 'Every decision should follow a credit check' }),
     decisions: () => ({ label: 'Decisions due', value: <CountUp value={d.openApps.length} />, unit: d.dueToday ? `${d.dueToday} due today` : undefined, direction: 'down', meaning: 'Applications waiting for you · decide within 3 working days', to: '/mfi/credit/applications' }),
-    alerts: () => ({ label: 'New alerts on your borrowers', value: <CountUp value={d.newAlerts.length} />, direction: 'down', meaning: `${d.newAlerts.filter((a) => a.severity === 'High').length} high risk · from the nightly check at 02:10`, to: '/mfi/monitoring' }),
+    alerts: () => ({ label: 'New alerts on your borrowers', value: <CountUp value={d.newAlerts.length} />, direction: 'down', meaning: `${d.newAlerts.filter((a) => a.severity === 'High').length} high risk · from the nightly check at 02:10`, to: '/mfi/portfolio/alerts' }),
     accept: () => ({ label: `Rows accepted — ${PERIOD.label}`, value: acceptPct == null ? '—' : <CountUp value={acceptPct} decimals={1} suffix="%" />, unit: d.current ? `${formatNumber(d.current.accepted)} of ${formatNumber(d.current.received)}` : undefined, meaning: 'Rows that passed validation in the current batch', to: d.current ? `/mfi/submissions/${d.current.id}` : undefined }),
     rejected: () => ({ label: 'Rows rejected — to fix', value: d.current ? <CountUp value={d.current.rejected} /> : '—', direction: 'down', delta: d.current && d.prevMonthly ? Math.round(((d.current.rejected - d.prevMonthly.rejected) / d.prevMonthly.rejected) * 100) : null, deltaLabel: 'vs Sep batch', meaning: 'Fix in the source system and resubmit, or correct in next month’s file', to: d.current ? `/mfi/submissions/${d.current.id}` : undefined }),
-    onTime: () => ({ label: 'Months submitted on time', value: `${onTime.length} of ${loadedPeriods}`, meaning: 'Loaded monthly returns that reached CIC by the 7th', to: '/mfi/submissions/calendar' }),
+    onTime: () => ({ label: 'Months submitted on time', value: `${onTime.length} of ${loadedPeriods}`, meaning: 'Loaded monthly returns that reached CIC by the 7th', to: '/mfi/reporting/compliance' }),
     waiting: () => ({ label: 'Waiting for your sign-off', value: <CountUp value={d.awaiting.length} />, direction: 'down', meaning: d.awaiting.length ? `Oldest uploaded ${relTime(d.awaiting[d.awaiting.length - 1].uploadedAt)}` : 'Nothing waiting', to: '/mfi/submissions' }),
     recon: () => ({ label: 'Reconciliation', value: `${d.awaiting.filter(reconciled).length} of ${d.awaiting.length}`, unit: 'match', meaning: 'Control totals (rows and outstanding) agree with what CIC counted' }),
     slaDue: () => ({ label: 'Due within 2 days', value: <CountUp value={d.disputesSoon.length} />, direction: 'down', meaning: 'Answer these first', to: '/mfi/disputes' }),
@@ -155,14 +156,14 @@ export default function Dashboard() {
   if (persona === 'officer') {
     lines.push(d.openApps.length ? { tone: d.dueToday ? 'red' : 'amber', text: `${plural(d.openApps.length, 'application')} need${d.openApps.length === 1 ? 's' : ''} your decision${d.dueToday ? ` — ${d.dueToday} due today` : ''}.`, to: '/mfi/credit/applications' } : { tone: 'green', text: 'No applications waiting for a decision.' });
     if (disb.pending.length) lines.push({ tone: disb.overdue.length ? 'red' : 'amber', text: `${plural(disb.pending.length, 'disbursed loan')} still to report to CIC within 24 hours.`, to: '/mfi/credit/disbursements' });
-    if (d.newAlerts.length) lines.push({ tone: 'amber', text: `${plural(d.newAlerts.length, 'new alert')} on your borrowers overnight — ${d.newAlerts[0].type.toLowerCase()} for ${d.newAlerts[0].borrowerName}.`, to: '/mfi/monitoring' });
+    if (d.newAlerts.length) lines.push({ tone: 'amber', text: `${plural(d.newAlerts.length, 'new alert')} on your borrowers overnight — ${d.newAlerts[0].type.toLowerCase()} for ${d.newAlerts[0].borrowerName}.`, to: '/mfi/portfolio/alerts' });
     if (me) lines.push({ tone: 'green', text: me.checks >= goal ? `Monthly target reached: ${me.checks} checks. Well done.` : `${me.checks} of ${goal} checks this month — ${goal - me.checks} to go. You are ${me.rank === 1 ? 'top' : `number ${me.rank}`} of ${team.length} at ${short}.` });
   } else if (persona === 'admin') {
     lines.push(attention.length ? { tone: reds ? 'red' : 'amber', text: `${plural(attention.length, 'item')} need${attention.length === 1 ? 's' : ''} you${reds ? `, ${reds} late or due today` : ''}.`, to: '/mfi/tasks' } : { tone: 'green', text: 'Nothing waiting for you right now.' });
     lines.push({ tone: ['Approved', 'Identity resolution', 'Loaded'].includes(status) ? 'green' : 'amber', text: `${PERIOD.label} return: ${status.toLowerCase()} · cut-off ${PERIOD.cutoffLabel} (${plural(Math.max(0, cutoffLeft), 'day')}).` });
     lines.push({ tone: disb.pct >= (t24?.target ?? 95) ? 'green' : 'amber', text: `${disb.pct}% of disbursements reported within 24 hours (target ${t24?.target ?? 95}%)${disb.pending.length ? `; ${disb.pending.length} waiting now` : ''}.`, to: '/mfi/credit/disbursements' });
     if (keyWaiting) lines.push({ tone: 'amber', text: `${plural(keyWaiting, 'API key request')} waiting for your approval.`, to: '/mfi/institution/integration' });
-    if (invoice) lines.push({ tone: daysUntil(invoice.due) <= 7 ? 'amber' : 'green', text: `Invoice ${invoice.period} — ${formatMMK(invoice.amount)} due in ${plural(daysUntil(invoice.due), 'day')}.`, to: '/mfi/institution/billing' });
+    if (invoice) lines.push({ tone: daysUntil(invoice.due) <= 7 ? 'amber' : 'green', text: `Invoice ${invoice.period} — ${formatMMK(invoice.amount)} due in ${plural(daysUntil(invoice.due), 'day')}.`, to: '/mfi/billing/usage' });
   } else if (persona === 'maker') {
     lines.push({ tone: cutoffLeft <= 3 ? 'red' : cutoffLeft <= 7 ? 'amber' : 'green', text: `${plural(Math.max(0, cutoffLeft), 'day')} to the ${PERIOD.label} cut-off (${PERIOD.cutoffLabel}).` });
     lines.push(d.current ? { tone: batchTone(status), text: `Your ${PERIOD.label} batch is ${status.toLowerCase()}${status === 'Awaiting approval' ? ' — waiting for the data approver' : ''}.`, to: `/mfi/submissions/${d.current.id}` } : { tone: 'amber', text: `No ${PERIOD.label} batch uploaded yet.`, to: '/mfi/submissions' });
@@ -192,13 +193,13 @@ export default function Dashboard() {
       detail: `${b.id} · ${formatNumber(b.accepted)} of ${formatNumber(b.received)} rows accepted`, status: { tone: batchTone(b.status), text: b.status },
     })),
     ...CENSUS_VERSIONS.filter((c) => c.tenant === tenant).slice(0, 1).map((c) => ({
-      id: c.id, kind: 'census', at: c.submittedAt, to: '/mfi/resources/census', cta: 'Open', title: `Census ${c.period} · version ${c.version}`,
+      id: c.id, kind: 'census', at: c.submittedAt, to: '/mfi/reporting/regulatory/census', cta: 'Open', title: `Census ${c.period} · version ${c.version}`,
       detail: `${c.rows.length} townships · submitted by ${c.submittedBy}`, status: { tone: c.status === 'Accepted' ? 'green' : 'amber', text: c.status },
     })),
   ].sort((a, b) => b.at.localeCompare(a.at));
 
   const alertsFeed = d.newAlerts.map((a) => ({
-    id: a.id, kind: 'alert', label: a.type, at: a.at, to: '/mfi/monitoring', cta: 'Review', title: a.borrowerName, detail: a.detail,
+    id: a.id, kind: 'alert', label: a.type, at: a.at, to: '/mfi/portfolio/alerts', cta: 'Review', title: a.borrowerName, detail: a.detail,
     status: { tone: a.severity === 'Low' ? 'green' : 'amber', text: `${a.severity} risk` },
   }));
 
@@ -255,11 +256,14 @@ export default function Dashboard() {
         <>
           <div className="grid gap-6 lg:grid-cols-3 lg:items-start [&>*]:min-w-0">
             <AttentionPanel className="lg:col-span-2" title="What to do next" />
-            <PerformanceCard />
+            <div className="space-y-6">
+              <PerformanceCard />
+              {can('mfi.monitoring', 'read') && <PortfolioSnapshotCard />}
+            </div>
           </div>
           <div className="grid gap-6 lg:grid-cols-3 lg:items-start [&>*]:min-w-0">
             {can('mfi.applications', 'read') && <div className="lg:col-span-2"><ApplicationsWidget tenant={tenant} /></div>}
-            {can('mfi.monitoring', 'read') && <FeedCard title="Alerts on your borrowers" subtitle="Nightly check against every lender in CIC" icon={BellRing} items={alertsFeed} limit={4} empty="No new alerts on your borrowers." action={cardLink('/mfi/monitoring', 'All alerts')} />}
+            {can('mfi.monitoring', 'read') && <FeedCard title="Alerts on your borrowers" subtitle="Nightly check against every lender in CIC" icon={BellRing} items={alertsFeed} limit={4} empty="No new alerts on your borrowers." action={cardLink('/mfi/portfolio/alerts', 'All alerts')} />}
           </div>
         </>
       )}
@@ -274,6 +278,11 @@ export default function Dashboard() {
             {can('mfi.billing', 'read') && <UsageCard />}
             {can('mfi.apiKeys', 'read') && <IntegrationCard />}
             {can('mfi.users', 'read') && <UsersCard className="md:col-span-2 xl:col-span-1" />}
+          </div>
+          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3 xl:items-start [&>*]:min-w-0">
+            {can('mfi.monitoring', 'read') && <PortfolioSnapshotCard />}
+            <InstitutionDetailsCard />
+            {can('mfi.announcements', 'read') && <InfoRequestsCard className="md:col-span-2 xl:col-span-1" />}
           </div>
           <div className="grid gap-6 lg:grid-cols-3 lg:items-start [&>*]:min-w-0">
             <DqChart short={short} className="lg:col-span-2" />
@@ -310,7 +319,11 @@ export default function Dashboard() {
             <DqChart short={short} className="lg:col-span-2" />
             <YourDay lines={lines} />
           </div>
-          {can('mfi.submissions', 'read') && subsCard}
+          <div className="grid gap-6 lg:grid-cols-3 lg:items-start [&>*]:min-w-0">
+            <InstitutionDetailsCard />
+            {can('mfi.announcements', 'read') && <InfoRequestsCard />}
+            {can('mfi.submissions', 'read') && subsCard}
+          </div>
         </>
       )}
     </div>

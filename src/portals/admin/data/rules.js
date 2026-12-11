@@ -3,7 +3,17 @@ export const FAMILIES = {
   grade: { label: 'Credit grade', bands: ['A', 'B', 'C', 'D', 'E'] },
   ews: { label: 'Early warning (EWS)', bands: ['Green', 'Amber', 'Red'] },
   oi: { label: 'Over-indebtedness', bands: ['Normal', 'Elevated', 'Over-indebted'] },
+  fraud: { label: 'Anti-fraud', bands: ['Clear', 'Review', 'Alert'] },
 };
+
+/** Anti-fraud rules (points = contribution to the fraud score; ≥ 60 raises an alert in Fraud alerts). */
+const FR_BASE = [
+  { id: 'F01', condition: 'Loan stacking: ≥ 2 disbursements to the same borrower at different MFIs within 72 h', points: 70, reason: 'F01' },
+  { id: 'F02', condition: 'Synthetic or duplicate identity: different NRCs share name + date of birth + phone', points: 80, reason: 'F02' },
+  { id: 'F03', condition: 'Officer inquiry spike: credit checks by one officer > 5 × own 30-day daily average', points: 60, reason: 'F03' },
+  { id: 'F04', condition: 'Disbursement reported with no credit inquiry by the lender in the previous 30 days', points: 60, reason: 'F04' },
+  { id: 'F05', condition: 'No-hit ratio at one lender > 2 × sector rate over 30 days (min. 200 inquiries)', points: 60, reason: 'F05' },
+];
 
 const GR_BASE = [
   { id: 'G01', condition: 'max DPD 12m ≥ 90', points: -120, reason: 'R07' },
@@ -52,6 +62,11 @@ export const RULE_SETS = [
       { id: 'O03', condition: 'Total outstanding > 10,000,000 MMK (micro)', points: 20, reason: 'I03' },
     ],
   },
+  { id: 'FR-2026.1', family: 'fraud', status: 'Active', effectiveFrom: '2026-09-01', createdBy: 'Ko Pyae Sone', approvedBy: 'U Soe Paing', note: 'First anti-fraud rule set (FRD fraud working group, Aug 2026)', rules: FR_BASE },
+  {
+    id: 'FR-2026.2', family: 'fraud', status: 'Draft', effectiveFrom: null, createdBy: 'Ko Pyae Sone', note: 'Shorter stacking window for emergency loans; F04 window 14 days',
+    rules: FR_BASE.map((r) => (r.id === 'F01' ? { ...r, condition: 'Loan stacking: ≥ 2 disbursements at different MFIs within 72 h (48 h for emergency loans)', points: 75 } : r.id === 'F04' ? { ...r, condition: 'Disbursement reported with no credit inquiry by the lender in the previous 14 days' } : r)),
+  },
 ];
 
 /** Result distribution of each set on the standard test sample (10,000 borrowers, Oct 2026), counts per band. */
@@ -62,6 +77,8 @@ export const SAMPLE_DIST = {
   'EWS-2026.1': [8120, 1340, 540],
   'EWS-2026.2': [7890, 1460, 650],
   'OI-2026.1': [8710, 910, 380],
+  'FR-2026.1': [9712, 241, 47],
+  'FR-2026.2': [9684, 262, 54],
 };
 
 export const SAMPLES = [

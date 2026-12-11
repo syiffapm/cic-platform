@@ -10,7 +10,7 @@ import { LICENCE_APPLICATIONS } from '@/data/licensing';
  * Holds only collections that cross portal boundaries; persisted to localStorage so a demo
  * flow (e.g. borrower files dispute → MFI responds → CIC approves) survives navigation.
  */
-const STORAGE_KEY = 'cic.store.v9';
+const STORAGE_KEY = 'cic.store.v10';
 
 const initialState = () => ({
   announcements: seed.ANNOUNCEMENTS,
