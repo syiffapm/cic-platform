@@ -19,11 +19,11 @@ export const getService = (slug) => SERVICES.find((s) => s.slug === slug);
 
 /**
  * Service catalogue as published by the CMS & Admin Console (ADM-02). Approved edits are held in the
- * admin store (`cic.admin.v2` → services); falls back to the seed above. Read on every render.
+ * admin store (`cic.admin.v3` → services); falls back to the seed above. Read on every render.
  */
 export function publishedServices() {
   try {
-    const saved = JSON.parse(localStorage.getItem('cic.admin.v2'))?.services;
+    const saved = JSON.parse(localStorage.getItem('cic.admin.v3'))?.services;
     return Array.isArray(saved) && saved.length ? saved : SERVICES;
   } catch {
     return SERVICES;

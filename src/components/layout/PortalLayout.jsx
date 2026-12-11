@@ -12,12 +12,12 @@ import BrandMark from './BrandMark';
  * Shared shell for Portals 2–5.
  * navGroups: [{ label, items: [{ to, label, icon, roles?: string[], badge? }] }]
  * Items with `roles` are hidden for other roles (UI only — server enforces SEC-02).
- * An item with `children` is a collapsible parent ({ label, icon, defaultOpen?, children: [{ to, label, end?, badge? }] }).
+ * An item with `children` is a collapsible parent ({ label, icon, defaultOpen?, children: [{ to, label, end?, also?: [extra paths that count as this item], badge? }] }).
  * A group with `static: true` shows its label as a plain heading.
  */
 function NavParent({ item, pathname, forceOpen, collapsed, setCollapsed, onNavigate }) {
   const key = `item:${item.label}`;
-  const active = item.children.some((c) => (c.end ? pathname === c.to : pathname === c.to || pathname.startsWith(`${c.to}/`)));
+  const active = item.children.some((c) => (c.end ? pathname === c.to : pathname === c.to || pathname.startsWith(`${c.to}/`)) || c.also?.some((a) => pathname.startsWith(a)));
   const open = forceOpen || (collapsed[key] === undefined ? (item.defaultOpen || active) : !collapsed[key]);
   const Icon = item.icon;
   return (
@@ -44,7 +44,7 @@ function NavParent({ item, pathname, forceOpen, collapsed, setCollapsed, onNavig
                 onClick={onNavigate}
                 className={({ isActive }) => clsx(
                   'flex items-center gap-2 rounded-md px-3 py-1.5 text-[12.5px] transition-colors',
-                  isActive ? 'bg-white font-semibold text-primary shadow-sm' : 'text-primary-100 hover:bg-white/10 hover:text-white',
+                  isActive || c.also?.some((a) => pathname === a || pathname.startsWith(`${a}/`)) ? 'bg-white font-semibold text-primary shadow-sm' : 'text-primary-100 hover:bg-white/10 hover:text-white',
                 )}
               >
                 <span className="flex-1 truncate">{c.label}</span>

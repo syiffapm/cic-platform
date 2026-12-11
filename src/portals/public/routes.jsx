@@ -18,6 +18,10 @@ import LegalPage from './pages/Legal/LegalPage';
 import MyCreditPage from './pages/Guides/MyCreditPage';
 import HowItWorksPage from './pages/Guides/HowItWorksPage';
 import DevelopersPage from './pages/Developers/DevelopersPage';
+import LicensingPage from './pages/Licensing/LicensingPage';
+import ApplyPage from './pages/Licensing/ApplyPage';
+import TrackPage from './pages/Licensing/TrackPage';
+import AboutPage from './pages/About/AboutPage';
 
 /** Public website. Mounted at /* in App.jsx; no login, no personal data. */
 export default function PublicRoutes() {
@@ -37,6 +41,10 @@ export default function PublicRoutes() {
         <Route path="my-credit" element={<MyCreditPage />} />
         <Route path="how-it-works" element={<HowItWorksPage />} />
         <Route path="developers" element={<DevelopersPage />} />
+        <Route path="licensing" element={<LicensingPage />} />
+        <Route path="licensing/apply" element={<ApplyPage />} />
+        <Route path="licensing/track" element={<TrackPage />} />
+        <Route path="about" element={<AboutPage />} />
         <Route path="help" element={<HelpPage />} />
         <Route path="help/grievance" element={<GrievancePage />} />
         <Route path="search" element={<SearchPage />} />

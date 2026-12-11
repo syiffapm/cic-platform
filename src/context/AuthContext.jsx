@@ -22,7 +22,7 @@ export function AuthProvider({ children }) {
     if (!user) return null;
     const session = {
       ...user,
-      roleName: ROLES.find((r) => r.id === user.role)?.name,
+      roleName: user.title ?? ROLES.find((r) => r.id === user.role)?.name,
       sessionId: `SID-${Math.random().toString(36).slice(2, 10).toUpperCase()}`,
       ip: portal === 'admin' ? '10.10.4.2' : '103.25.12.40',
       signedInAt: new Date().toISOString(),
@@ -36,7 +36,7 @@ export function AuthProvider({ children }) {
     const session = {
       ...user,
       portal,
-      roleName: ROLES.find((r) => r.id === user.role)?.name,
+      roleName: user.title ?? ROLES.find((r) => r.id === user.role)?.name,
       sessionId: `SID-${Math.random().toString(36).slice(2, 10).toUpperCase()}`,
       ip: portal === 'admin' ? '10.10.4.2' : '103.25.12.40',
       signedInAt: new Date().toISOString(),

@@ -1,7 +1,7 @@
 import clsx from 'clsx';
 import { useEffect, useId, useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { Landmark, LogIn, Menu, Search, X } from 'lucide-react';
+import { Building2, Landmark, LogIn, Menu, Search, X } from 'lucide-react';
 import BrandMark from '@/components/layout/BrandMark';
 import LanguageSwitcher from '@/components/layout/LanguageSwitcher';
 import AccessibilityToolbar from '@/components/layout/AccessibilityToolbar';
@@ -87,6 +87,9 @@ export default function PublicHeader() {
             <BrandMark subtitle="Central Bank of Myanmar · CIC" />
           </Link>
           <SearchBox className="ml-auto hidden w-72 md:block" />
+          <Link to="/licensing" className="hidden h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-primary-200 px-3 text-xs font-semibold text-primary hover:bg-primary-50 lg:inline-flex">
+            <Building2 className="h-4 w-4" aria-hidden="true" /> Apply for an MFI licence
+          </Link>
           <button
             type="button"
             className="ml-auto rounded-lg p-2 text-slate-700 hover:bg-slate-100 lg:hidden md:ml-2"
@@ -115,6 +118,11 @@ export default function PublicHeader() {
                 </NavLink>
               </li>
             ))}
+            <li>
+              <NavLink to="/licensing" className={({ isActive }) => clsx('flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium', isActive ? 'bg-primary-50 text-primary' : 'text-slate-700 hover:bg-slate-50')}>
+                <Building2 className="h-4 w-4" aria-hidden="true" /> Apply for an MFI licence
+              </NavLink>
+            </li>
           </ul>
           <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
             <AccessibilityToolbar />

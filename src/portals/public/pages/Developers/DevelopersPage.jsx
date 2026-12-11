@@ -1,5 +1,6 @@
 import clsx from 'clsx';
-import { CalendarClock, Check, ChevronDown, Download, FileCheck2, KeyRound, Lock, Mail, Scale, ShieldCheck, Terminal, Timer } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, Building2, CalendarClock, Check, ChevronDown, Download, FileCheck2, KeyRound, Lock, Mail, Scale, ShieldCheck, Terminal, Timer } from 'lucide-react';
 import PageHero, { PageBody, SectionHeading } from '../../components/PageHero';
 import { ENDPOINTS, OBLIGATIONS, ONBOARDING, SANDBOX_BASE, SLA, SPEC_URL, TARIFF, TARIFF_NOTES } from '../../data/developers';
 import ApiConsole from './ApiConsole';
@@ -56,6 +57,19 @@ export default function DevelopersPage() {
       </nav>
 
       <PageBody className="space-y-16">
+        <section aria-labelledby="licence-cta-title" className="-mb-8 flex flex-col gap-4 rounded-xl border border-warm/60 bg-amber-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex gap-3">
+            <Building2 className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden="true" />
+            <div>
+              <h2 id="licence-cta-title" className="text-sm font-semibold text-slate-900">Not licensed yet?</h2>
+              <p className="mt-0.5 text-xs text-slate-700">Apply to the Central Bank for a microfinance licence online. Once it is issued, your administrator is invited to the MFI Member Portal and you can start reporting here.</p>
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <Link to="/licensing" className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-semibold text-white hover:bg-primary-700">Apply for an MFI licence <ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            <Link to="/licensing/track" className="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-medium text-slate-700 hover:bg-slate-50">Track an application</Link>
+          </div>
+        </section>
         <section id="obligations" aria-labelledby="obl-title" className="scroll-mt-28">
           <SectionHeading id="obl-title" eyebrow="What the law requires" title="Your reporting obligations" subtitle="These apply to every licensed MFI, whether you report through the API or the MFI portal." />
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
