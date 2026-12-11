@@ -8,6 +8,7 @@ import { useRegionScope } from '@/portals/government/lib/access';
 import { Badge, Card, DataTable, PageHeader, Tabs } from '@/components/ui';
 import { LicenceApprovals, LICENCE_STATUSES } from '../../components/mfi/licence';
 import { ExportButtons } from '../../components/common';
+import { ApplicationsInProgressLink } from '../../components/mfi/licensingWidgets';
 import { downloadCsv } from '../../lib/util';
 
 const columns = [
@@ -35,6 +36,7 @@ export default function InstitutionRegister() {
         subtitle={`Single Institution Master — the same records drive the public MFI directory, so licence status never diverges. As of ${AS_OF}.`}
         actions={<><ScopeChip /><ExportButtons onCsv={() => downloadCsv('institution-register.csv', institutions, ['id', 'name', 'licenceNo', 'type', 'tier', 'status', 'region', 'township', 'branches', 'borrowers', 'capital', 'portfolio'].map((k) => ({ key: k, header: k })))} /></>}
       />
+      <ApplicationsInProgressLink />
       <LicenceApprovals />
       <Card>
         <Tabs

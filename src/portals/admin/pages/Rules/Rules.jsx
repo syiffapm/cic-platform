@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FileCheck2, FlaskConical, Scale, ShieldCheck } from 'lucide-react';
 import { PageHeader, StatCard } from '@/components/ui';
 import { useStore } from '@/context/StoreContext';
@@ -14,6 +14,11 @@ export default function Rules() {
   const [sets, api] = useAdminCollection('ruleSets', RULE_SETS);
   const { approvals } = useStore();
   const [selectedId, setSelectedId] = useState('GR-2026.3');
+  // Rule sets added to the seed after a browser saved its copy (e.g. the anti-fraud family) are merged in once.
+  useEffect(() => {
+    const missing = RULE_SETS.filter((r) => !sets.some((s) => s.id === r.id));
+    if (missing.length) api.set((cur) => [...cur, ...RULE_SETS.filter((r) => !cur.some((c) => c.id === r.id))]);
+  }, [sets, api]);
   const selected = sets.find((s) => s.id === selectedId) ?? sets[0];
 
   const pendingFor = (id) => approvals.find((a) => a.status === 'Pending' && a.payload?.ruleSetId === id);
@@ -25,7 +30,7 @@ export default function Rules() {
     <div className="space-y-6">
       <PageHeader
         title="Rules & scoring"
-        subtitle="Versioned rule sets for credit grade, early warning and over-indebtedness. Back-test a candidate on a historical cohort, submit for activation with an effective date, and roll back if needed."
+        subtitle="Versioned rule sets for credit grade, early warning, over-indebtedness and anti-fraud. Back-test a candidate on a historical cohort, submit for activation with an effective date, and roll back if needed."
       />
 
       <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">

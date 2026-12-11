@@ -24,6 +24,7 @@ import { ExportButtons } from '../../components/common';
 import { par30Tone } from '../../lib/chart';
 import { downloadCsv, round } from '../../lib/util';
 import { dashboardProfile } from '../../components/overview/profile';
+import { CitizenActivity, GovernmentAttention } from '../../components/overview/SectorPanels';
 
 const pctChange = (a, b) => (b ? Math.round(((a - b) / b) * 1000) / 10 : null);
 const greeting = () => { const h = new Date().getHours(); return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening'; };
@@ -259,6 +260,16 @@ export default function ExecutiveDashboard() {
       <RiskStrip items={riskItems} />
 
       {profile.myWork && <MyWorkStrip title={profile.myWorkTitle} />}
+
+      {(profile.attention || profile.citizen) && (
+        <section className="mt-8">
+          <SectionTitle title={profile.attention ? 'Decisions & citizen activity' : 'Citizen & sector activity'} note={profile.attention ? 'What is waiting for a decision, and how citizens use the registry' : 'How citizens use the registry themselves'} />
+          <div className={`grid grid-cols-1 gap-6 ${profile.attention && profile.citizen ? 'xl:grid-cols-2' : ''}`}>
+            {profile.attention && <GovernmentAttention />}
+            {profile.citizen && <CitizenActivity />}
+          </div>
+        </section>
+      )}
 
       {/* 3 · Revenue */}
       {profile.revenue && (

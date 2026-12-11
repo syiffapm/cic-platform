@@ -117,7 +117,7 @@ export default function StaffLoginPage() {
                         {g.users.map((u) => (
                           <button key={u.id} type="button" onClick={() => { setEmail(u.email); setPassword('Cic@2026'); setError(''); setAttempts(0); }} className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-xs hover:bg-slate-50">
                             <span className="font-medium text-slate-700">{u.name}</span>
-                            <span className="truncate text-[11px] text-slate-500">{roleName(u.role)}</span>
+                            <span className="truncate text-[11px] text-slate-500">{u.title ?? roleName(u.role)}</span>
                           </button>
                         ))}
                       </div>
@@ -135,7 +135,7 @@ export default function StaffLoginPage() {
               </div>
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-3 text-xs">
                 <p className="font-semibold text-slate-800">{pending.name}</p>
-                <p className="text-slate-500">{roleName(pending.role)} · opens <b>{WORKSPACE[pending.portal]}</b></p>
+                <p className="text-slate-500">{pending.title ?? roleName(pending.role)} · opens <b>{WORKSPACE[pending.portal]}</b></p>
               </div>
               <Input label="Code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={otp} onChange={(e) => { setOtp(e.target.value.replace(/\D/g, '')); setError(''); }} error={error} autoFocus className="[&_input]:text-center [&_input]:font-mono [&_input]:text-lg [&_input]:tracking-[0.5em]" />
               <Button type="submit" className="w-full" size="lg" icon={KeyRound}>Verify and open workspace</Button>

@@ -9,12 +9,12 @@ const PROFILES = {
   gov_exec: {
     intro: 'Headline results against target, where risk is building and what is waiting for your decision.',
     tiles: ['revenue', 'inquiries', 'coverage', 'borrowers', 'overIndebted', 'reporting24h'],
-    risk: ['par30', 'npl', 'portfolio'], revenue: true, briefing: true, topRisk: true, myWork: true, myWorkTitle: 'Awaiting your decision',
+    risk: ['par30', 'npl', 'portfolio'], revenue: true, briefing: true, topRisk: true, myWork: true, myWorkTitle: 'Awaiting your decision', attention: true, citizen: true,
   },
   adm_super: {
     intro: 'Platform-wide view of the headline results, revenue and reporting activity.',
     tiles: ['revenue', 'inquiries', 'coverage', 'borrowers', 'overIndebted', 'reporting24h'],
-    risk: ['par30', 'npl', 'portfolio', 'ews', 'disputes', 'disputeSla'], revenue: true, briefing: true, topRisk: true, activity: true, alerts: true, disputes: true,
+    risk: ['par30', 'npl', 'portfolio', 'ews', 'disputes', 'disputeSla'], revenue: true, briefing: true, topRisk: true, activity: true, alerts: true, disputes: true, attention: true, citizen: true,
   },
   gov_supervisor: {
     intro: 'Institution risk and reporting discipline across the sector, with the alerts that need follow-up.',
@@ -29,12 +29,12 @@ const PROFILES = {
   gov_cpo: {
     intro: 'How borrowers are protected: disputes handled on time and over-indebtedness by region.',
     tiles: ['disputeSla', 'overIndebted', 'borrowers'],
-    risk: ['disputes', 'par30'], disputes: true, myWork: true, myWorkTitle: 'My work', noTrends: true, noReportingLayer: true,
+    risk: ['disputes', 'par30'], disputes: true, myWork: true, myWorkTitle: 'My work', noTrends: true, noReportingLayer: true, citizen: true,
   },
   gov_analyst: {
     intro: 'Sector aggregates for analysis and reporting. Anonymised data only.',
     tiles: ['inquiries', 'borrowers', 'coverage', 'overIndebted', 'reporting24h', 'par30'],
-    risk: ['npl', 'portfolio'], activity: true, topRisk: true,
+    risk: ['npl', 'portfolio'], activity: true, topRisk: true, citizen: true,
   },
   gov_licensing: {
     intro: 'Which licensed institutions report on time and which carry the most risk.',
