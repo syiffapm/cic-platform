@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { INFO_REQUESTS } from '@/portals/regulator/data/supervision';
+import { INFO_REQUESTS } from '@/data/infoRequests';
 import { MFI_INFO_REQUESTS } from '../data/memberServices';
 import { useMfi, useTenant } from './MfiState';
 import { daysUntil } from './dashboard/live';
