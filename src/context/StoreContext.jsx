@@ -3,13 +3,14 @@ import * as seed from '@/data/seed';
 import { INSTITUTIONS } from '@/data/institutions';
 import { ROLE_TEMPLATES } from '@/data/rbac';
 import { KPI_TARGETS } from '@/data/kpiTargets';
+import { LICENCE_APPLICATIONS } from '@/data/licensing';
 
 /**
  * In-browser stand-in for the Shared Core Services (C1–C12).
  * Holds only collections that cross portal boundaries; persisted to localStorage so a demo
  * flow (e.g. borrower files dispute → MFI responds → CIC approves) survives navigation.
  */
-const STORAGE_KEY = 'cic.store.v9';
+const STORAGE_KEY = 'cic.store.v10';
 
 const initialState = () => ({
   announcements: seed.ANNOUNCEMENTS,
@@ -27,6 +28,7 @@ const initialState = () => ({
   outbox: seed.OUTBOX,
   reportRequests: seed.REPORT_REQUESTS,
   reportPurchases: seed.REPORT_PURCHASES,
+  licenceApplications: LICENCE_APPLICATIONS,
   kpiTargets: KPI_TARGETS.map((t) => ({ ...t, updatedAt: '2026-11-03', updatedBy: 'U Soe Paing' })),
   roles: ROLE_TEMPLATES.map((r) => ({ ...r, status: 'Active', version: 1, updatedAt: '2026-11-01', updatedBy: 'U Soe Paing' })),
 });

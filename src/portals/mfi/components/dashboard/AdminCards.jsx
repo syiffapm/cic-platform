@@ -36,7 +36,7 @@ export function UsageCard({ className }) {
 
   return (
     <Card className={clsx('flex flex-col', className)}>
-      <CardHeader title="Spend and usage" subtitle={WORK_MONTH.label} icon={Receipt} action={cardLink('/mfi/institution/billing', 'Usage & billing')} />
+      <CardHeader title="Spend and usage" subtitle={WORK_MONTH.label} icon={Receipt} action={cardLink('/mfi/billing/usage', 'Usage & billing')} />
       <CardBody className="flex-1 space-y-4">
         <div>
           <div className="flex items-baseline justify-between gap-2 text-sm"><span className="text-slate-600">Credit reports bought</span><span><b className="text-slate-900">USD <CountUp value={spend.amount} decimals={2} /></b> <span className="text-xs text-slate-500">of USD {budget} budget</span></span></div>

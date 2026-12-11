@@ -29,7 +29,7 @@ function Fact({ label, children, locked, tone }) {
 }
 
 /** The instant preview: hit / no-hit, active loans, exposure, limit check, grade and rule version. */
-function Preview({ result, onOpen }) {
+export function Preview({ result, onOpen }) {
   if (result.kind === 'consent') {
     return (
       <div className="flex flex-col gap-3 rounded-2xl bg-white p-4 text-slate-800 sm:flex-row sm:items-center">
@@ -90,6 +90,27 @@ function Preview({ result, onOpen }) {
 }
 
 /**
+ * Runs one consented registry check and logs it: { kind: 'consent' | 'nohit' | 'hit', query, ... }.
+ * Shared by the dashboard panel and Field mode so both apply the same consent rule and audit entry.
+ */
+export function checkBorrower({ store, tenant, user, subscribed, mode, value, purpose }) {
+  const borrowerId = lookupBorrowerId(mode, value, store);
+  const consent = consentOnFile(store, tenant, borrowerId);
+  const query = { mode, value, purpose };
+  if (!consent) return { kind: 'consent', query };
+  let next;
+  const file = getBorrowerFile(borrowerId, store);
+  if (!file || file.noHit) next = { kind: 'nohit', query, consent };
+  else {
+    const ent = entitlementFor(store.reportPurchases, tenant, borrowerId);
+    const held = ent.full ?? ent.basic;
+    next = { kind: 'hit', query, consent, file, model: buildReport(file, store.inquiries, store.disputes), unlocked: subscribed || !!held, tier: subscribed ? 'Subscription' : held?.tier };
+  }
+  store.logAudit({ actor: user.name, role: user.role, tenant, action: 'INQUIRY_PREVIEW', module: 'Inquiry', target: borrowerId ?? value, purpose, outcome: `${next.kind === 'hit' ? 'Match' : 'No hit'} · consent ${consent.ref}` });
+  return next;
+}
+
+/**
  * Dashboard "Check a borrower": identity + purpose + one button → instant preview → full report.
  * The preview only runs when a valid signed consent is on file, and every preview is logged.
  */
@@ -120,21 +141,7 @@ export default function CreditCheckPanel({ className }) {
     setPhase('checking');
     setResult(null);
     setTimeout(() => {
-      const borrowerId = lookupBorrowerId(mode, check.value, store);
-      const consent = consentOnFile(store, tenant, borrowerId);
-      const query = { mode, value: check.value, purpose };
-      let next;
-      if (!consent) next = { kind: 'consent', query };
-      else {
-        const file = getBorrowerFile(borrowerId, store);
-        if (!file || file.noHit) next = { kind: 'nohit', query, consent };
-        else {
-          const ent = entitlementFor(store.reportPurchases, tenant, borrowerId);
-          const held = ent.full ?? ent.basic;
-          next = { kind: 'hit', query, consent, file, model: buildReport(file, store.inquiries, store.disputes), unlocked: subscribed || !!held, tier: subscribed ? 'Subscription' : held?.tier };
-        }
-        store.logAudit({ actor: user.name, role: user.role, tenant, action: 'INQUIRY_PREVIEW', module: 'Inquiry', target: borrowerId ?? check.value, purpose, outcome: `${next.kind === 'hit' ? 'Match' : 'No hit'} · consent ${consent.ref}` });
-      }
+      const next = checkBorrower({ store, tenant, user, subscribed, mode, value: check.value, purpose });
       setResult(next);
       setPhase('done');
     }, 450);

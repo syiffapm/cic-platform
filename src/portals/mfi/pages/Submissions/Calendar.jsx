@@ -73,7 +73,7 @@ export default function Calendar() {
 
   return (
     <div className="space-y-6">
-      <PageHeader title="Submission calendar" subtitle="Monthly data is due by the 7th calendar day after month end. Daily API submissions are encouraged." breadcrumbs={[{ label: 'Submissions', to: '/mfi/submissions' }, { label: 'Calendar' }]} />
+      <PageHeader title="Submission calendar" subtitle="Monthly data is due by the 7th calendar day after month end. Daily API submissions are encouraged." eyebrow="Reporting" />
 
       <Alert tone="info" title="Next cut-off: 07 Dec 2026 (November 2026 data)">Branches in Ayeyarwady flood-affected townships may submit November data until 10 Dec 2026 without a late flag (ANN-2026-028).</Alert>
 

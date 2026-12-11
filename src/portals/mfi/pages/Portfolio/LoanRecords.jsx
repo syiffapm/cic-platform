@@ -32,7 +32,7 @@ export default function LoanRecords() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Credit & Lending"
+        eyebrow="Portfolio"
         title="Loan Records"
         subtitle="All loans your institution has disbursed and reported to CIC, with their current balance and status."
         actions={<PermButton feature="mfi.monitoring" action="read" what="export loan records" variant="outline" icon={Download} onClick={exportCsv} disabled={!rows.length}>Export CSV</PermButton>}

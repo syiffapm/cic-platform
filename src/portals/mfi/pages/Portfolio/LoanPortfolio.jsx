@@ -61,15 +61,15 @@ export default function LoanPortfolio() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Credit & Lending"
+        eyebrow="Portfolio"
         title="Loan Portfolio"
         subtitle="Size, quality and mix of your active loan book, from the loans your institution reports to CIC."
         actions={<PermButton feature="mfi.monitoring" action="read" what="export the portfolio" variant="ghost" size="sm" icon={Download} onClick={exportSummary}>Export summary</PermButton>}
       />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 xl:grid-cols-4">
-        <KpiTile label="Active loans" value={<CountUp value={active.length} />} unit={`${formatNumber(book.length - active.length)} closed`} meaning="Loans still being repaid" to="/mfi/credit/records" />
+        <KpiTile label="Active loans" value={<CountUp value={active.length} />} unit={`${formatNumber(book.length - active.length)} closed`} meaning="Loans still being repaid" to="/mfi/portfolio/loans" />
         <KpiTile label="Outstanding balance" termId="portfolio" value={formatMMK(outstanding, { compact: true })} meaning="Principal still to be repaid" asOf={DATA_AS_OF_LABEL} />
-        <KpiTile label="Portfolio at risk (PAR30)" termId="par30" value={<CountUp value={outstanding ? (par30 / outstanding) * 100 : 0} decimals={1} suffix="%" />} target="≤ 3.0%" pct={outstanding ? Math.min(100, Math.round((3 / Math.max(0.01, (par30 / outstanding) * 100)) * 100)) : 100} direction="down" meaning="Outstanding on loans over 30 days late" to="/mfi/credit/overdue" />
+        <KpiTile label="Portfolio at risk (PAR30)" termId="par30" value={<CountUp value={outstanding ? (par30 / outstanding) * 100 : 0} decimals={1} suffix="%" />} target="≤ 3.0%" pct={outstanding ? Math.min(100, Math.round((3 / Math.max(0.01, (par30 / outstanding) * 100)) * 100)) : 100} direction="down" meaning="Outstanding on loans over 30 days late" to="/mfi/portfolio/overdue" />
         <KpiTile label="Disbursed in 2026" value={formatMMK(ytd, { compact: true })} meaning="Year to date" />
       </div>
       <div className="grid gap-6 lg:grid-cols-2 [&>*]:min-w-0">
@@ -78,11 +78,11 @@ export default function LoanPortfolio() {
           <CardBody><Bars rows={group('product')} total={outstanding} colour="bg-primary" /></CardBody>
         </Card>
         <Card>
-          <CardHeader title="Loan classification" subtitle="By days past due" action={<Link to="/mfi/credit/overdue" className="text-xs font-medium text-primary hover:underline">Overdue loans</Link>} />
+          <CardHeader title="Loan classification" subtitle="By days past due" action={<Link to="/mfi/portfolio/overdue" className="text-xs font-medium text-primary hover:underline">Overdue loans</Link>} />
           <CardBody><Bars rows={byClass} total={outstanding} /></CardBody>
         </Card>
         <Card className="lg:col-span-2">
-          <CardHeader title="Outstanding by township" subtitle="Top 6" action={<Link to="/mfi/credit/records" className="text-xs font-medium text-primary hover:underline">All loan records</Link>} />
+          <CardHeader title="Outstanding by township" subtitle="Top 6" action={<Link to="/mfi/portfolio/loans" className="text-xs font-medium text-primary hover:underline">All loan records</Link>} />
           <CardBody><Bars rows={group('township').slice(0, 6)} total={outstanding} colour="bg-teal-600" /></CardBody>
         </Card>
       </div>

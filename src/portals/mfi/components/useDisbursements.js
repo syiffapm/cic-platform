@@ -10,6 +10,7 @@ const hoursBetween = (a, b) => Math.max(0, (new Date(b.replace(' ', 'T')) - new 
 /**
  * Disbursed loans of the signed-in institution with their 24-hour reporting state, plus compliance.
  * state: 'reported' (on time) | 'late' (reported after 24 h) | 'due' (not reported, time left) | 'overdue'.
+ * checked: false when no CIC credit check by the institution was found before pay-out.
  */
 export default function useDisbursements() {
   const { tenant } = useTenant();
@@ -30,10 +31,10 @@ export default function useDisbursements() {
     const rows = [...fromApps, ...seed].map((d) => {
       if (d.reportedAt) {
         const h = d.hoursToReport ?? hoursBetween(d.disbursedAt, d.reportedAt);
-        return { ...d, hours: h, state: h <= LIMIT_HOURS ? 'reported' : 'late' };
+        return { ...d, hours: h, state: h <= LIMIT_HOURS ? 'reported' : 'late', checked: !d.noCheck };
       }
       const h = hoursSince(d.disbursedAt);
-      return { ...d, hours: h, left: LIMIT_HOURS - h, state: h <= LIMIT_HOURS ? 'due' : 'overdue' };
+      return { ...d, hours: h, left: LIMIT_HOURS - h, state: h <= LIMIT_HOURS ? 'due' : 'overdue', checked: !d.noCheck };
     }).sort((a, b) => b.disbursedAt.localeCompare(a.disbursedAt));
 
     const counted = rows.filter((r) => r.state !== 'due');

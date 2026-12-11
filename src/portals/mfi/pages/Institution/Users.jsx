@@ -7,6 +7,7 @@ import { PermButton, ViewOnlyBanner } from '../../components/access';
 import RolePicker, { useMfiRoles } from '../../components/RolePicker';
 import RoleMatrix from '../../components/RoleMatrix';
 import ConfirmDialog from '../../components/ConfirmDialog';
+import AccessRequests from '../../components/AccessRequests';
 
 /** Own-tenant user management. Role templates come from CIC / Central Bank; role changes are dual-controlled. */
 export default function Users() {
@@ -75,6 +76,8 @@ export default function Users() {
       <ViewOnlyBanner feature="mfi.users" />
       <Alert tone="info" title="Roles are set by CIC and the Central Bank">Roles and their permissions are set by CIC and the Central Bank. You assign them to your staff.</Alert>
       <MakerCheckerBanner maker={user.name} checker="a second MFI Administrator" note="Role changes are saved as pending requests and take effect after a second administrator approves them." />
+
+      <AccessRequests />
 
       <Card>
         <DataTable

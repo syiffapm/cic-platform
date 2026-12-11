@@ -45,7 +45,15 @@ export default function DisbursementReporting() {
   const [filter, setFilter] = useState(pending.length ? 'pending' : 'all');
   const ach = achievement(pct, target);
   const trend = [...(REPORTING_24H_TREND[tenant] ?? []).slice(0, -1), pct];
-  const list = filter === 'pending' ? pending : filter === 'late' ? rows.filter((r) => r.state === 'late' || r.state === 'overdue') : rows;
+  const VIEWS = {
+    pending: { label: 'Without an outcome', rows: pending, empty: 'All disbursements are reported — nothing waiting' },
+    api: { label: 'Checked via API', rows: rows.filter((r) => r.reportedAt && (r.channel ?? 'API') === 'API'), empty: 'No disbursements reported by your core banking API in this period' },
+    reported: { label: 'Reported', rows: rows.filter((r) => r.state === 'reported' || r.state === 'late'), empty: 'Nothing reported yet' },
+    late: { label: 'Late', rows: rows.filter((r) => r.state === 'late' || r.state === 'overdue'), empty: 'No late reports — well done' },
+    nocheck: { label: 'Not checked before pay-out', rows: rows.filter((r) => !r.checked), empty: 'Every loan had a CIC credit check before pay-out' },
+    all: { label: 'All', rows, empty: 'No disbursements in the last 30 days' },
+  };
+  const list = (VIEWS[filter] ?? VIEWS.all).rows;
 
   const report = (r) => {
     const hoursToReport = hoursSince(r.disbursedAt);
@@ -82,20 +90,17 @@ export default function DisbursementReporting() {
       <Card>
         <CardHeader title="Disbursed loans" subtitle="Last 30 days · loans disbursed in your branches and in this portal" icon={Send} />
         <div className="px-5 pb-1 pt-4">
-          <FilterChips label="Filter disbursements" value={filter} onChange={setFilter} options={[
-            { id: 'pending', label: 'Waiting to report', count: pending.length },
-            { id: 'late', label: 'Late', count: rows.filter((r) => r.state === 'late' || r.state === 'overdue').length },
-            { id: 'all', label: 'All', count: rows.length },
-          ]} />
+          <FilterChips label="Filter disbursements" value={filter} onChange={setFilter} options={Object.entries(VIEWS).map(([id, v]) => ({ id, label: v.label, count: v.rows.length }))} />
+          {filter === 'nocheck' && <p className="mt-3 text-xs text-slate-600">No CIC credit check by your institution was found for these borrowers before the money was paid out. Check before every new loan; the Central Bank reviews this figure.</p>}
         </div>
         <DataTable
           rows={list.map((r) => ({ ...r, name: r.borrowerName }))}
           searchKeys={['loanId', 'name', 'branch', 'product']}
           searchPlaceholder="Search loan, borrower or branch"
-          emptyTitle={filter === 'pending' ? 'All disbursements are reported — nothing waiting' : 'No disbursements in this view'}
+          emptyTitle={(VIEWS[filter] ?? VIEWS.all).empty}
           columns={[
             { key: 'loanId', header: 'Loan', sortable: true, render: (r) => <><span className="font-mono text-xs font-semibold text-primary">{r.loanId}</span><span className="block text-[11px] text-slate-500">{r.product}</span></> },
-            { key: 'name', header: 'Borrower', sortable: true, render: (r) => <>{r.borrowerName}<span className="block text-[11px] text-slate-500">{r.branch} branch</span></> },
+            { key: 'name', header: 'Borrower', sortable: true, render: (r) => <>{r.borrowerName}<span className="block text-[11px] text-slate-500">{r.branch} branch</span>{!r.checked && <span className="block text-[11px] font-medium text-red-700">No credit check before pay-out</span>}</> },
             { key: 'amount', header: 'Amount', sortable: true, render: (r) => <b className="whitespace-nowrap text-slate-900">{formatMMK(r.amount)}</b> },
             { key: 'disbursedAt', header: 'Disbursed', sortable: true, render: (r) => <span className="whitespace-nowrap text-xs">{r.disbursedAt}</span> },
             { key: 'hours', header: 'Time since disbursement', render: (r) => <Window r={r} /> },
@@ -112,7 +117,7 @@ export default function DisbursementReporting() {
       <Card>
         <CardBody className="flex flex-col gap-2 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <p>The target ({target?.target ?? 95}% within 24 hours) is set by {target?.owner ?? 'FRD Supervision'}. Monthly returns still carry every loan; this report only makes new loans visible sooner.</p>
-          <Link to="/mfi/credit/records" className="shrink-0 font-medium text-primary hover:underline">All loan records</Link>
+          <Link to="/mfi/portfolio/loans" className="shrink-0 font-medium text-primary hover:underline">All loan records</Link>
         </CardBody>
       </Card>
     </div>

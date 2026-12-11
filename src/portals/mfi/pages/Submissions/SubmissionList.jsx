@@ -7,9 +7,8 @@ import { formatNumber } from '@/lib/format';
 import { useMfi, useTenant, nowStamp } from '../../components/MfiState';
 import BatchStatus from '../../components/BatchStatus';
 import PipelineStatus from '../../components/PipelineStatus';
-import UploadBatchModal from '../../components/UploadBatchModal';
-import { templateCsv, usePipeline } from '../../components/pipeline';
-import { downloadFile } from '../../components/download';
+import useBatchUpload from '../../components/useBatchUpload';
+import { usePipeline } from '../../components/pipeline';
 import { PermButton, ViewOnlyBanner } from '../../components/access';
 import BulkSignOffDialog from '../../components/BulkSignOffDialog';
 import { ATTESTATION } from '../../components/BatchPanels';
@@ -26,60 +25,11 @@ export default function SubmissionList() {
   const runPipeline = usePipeline();
   const toast = useToast();
   const navigate = useNavigate();
-  const [open, setOpen] = useState(false);
-  const [duplicate, setDuplicate] = useState(null);
+  const { openUpload, downloadTemplate, modal } = useBatchUpload();
   const [selected, setSelected] = useState([]);
   const [signing, setSigning] = useState(false);
 
   const own = batches.filter((b) => b.tenant === tenant);
-  const short = institution?.short ?? 'PGMF';
-
-  const onSubmit = (p) => {
-    const derivedId = p.batchId || null;
-    const existing = own.find((b) => (derivedId && b.id === derivedId) || (b.period === p.period && b.fileName === p.fileName));
-    if (existing) {
-      const reason = existing.id === derivedId ? `Batch ID ${derivedId} was already received.` : `The file “${p.fileName}” for period ${p.period} was already received.`;
-      setDuplicate({ existing, reason });
-      logAudit({ actor: user.name, role: user.role, tenant, action: 'BATCH_UPLOAD_DUPLICATE', module: 'Submission', target: existing.id, outcome: 'Idempotent — no new records' });
-      toast('Duplicate batch detected — no new loans created', 'warning');
-      return;
-    }
-    const stamp = nowStamp();
-    const prefix = `BAT-${short}-${stamp.slice(0, 7)}-`;
-    const letter = String.fromCharCode(65 + own.filter((b) => b.id.startsWith(prefix)).length);
-    const id = derivedId || `${prefix}${letter}`;
-    const fail = /error|fail/i.test(p.fileName);
-    const rec = p.control.records;
-    const rejected = fail ? Math.round(rec * 0.074) : Math.round(rec * 0.0022);
-    const batch = {
-      id, tenant, period: p.period, fileName: p.fileName, format: p.format, schema: p.schema, channel: 'Portal',
-      uploadedBy: user.id, uploadedByName: user.name, uploadedAt: stamp, status: 'Uploaded',
-      received: 0, accepted: 0, rejected: 0, warnings: 0, control: p.control, computed: null,
-    };
-    update('batches', (list) => [batch, ...list]);
-    logAudit({ actor: user.name, role: user.role, tenant, action: 'BATCH_UPLOAD', module: 'Submission', target: id, outcome: 'Success' });
-    runPipeline(id, [
-      { status: 'Validating', delay: 900 },
-      {
-        status: fail ? 'Validation failed' : 'Awaiting approval',
-        delay: 2600,
-        extra: {
-          received: rec, accepted: rec - rejected, rejected, warnings: Math.round(rec * (p.schema === 'v3.1' ? 0.011 : 0.0045)),
-          computed: { records: rec, outstanding: fail ? Math.round(p.control.outstanding * 0.953) : p.control.outstanding },
-        },
-      },
-    ]);
-    setDuplicate(null);
-    setOpen(false);
-    toast(`Batch ${id} uploaded — validation started`, 'info');
-    navigate(`/mfi/submissions/${id}`);
-  };
-
-  /** The template is a read-only resource (no borrower data), so anyone who can open this page may download it. */
-  const downloadTemplate = (schema = 'v3.2') => {
-    downloadFile(`cic-submission-template-${schema}.csv`, templateCsv(schema));
-    logAudit({ actor: user.name, role: user.role, tenant, action: 'TEMPLATE_DOWNLOAD', module: 'Submission', target: `cic-submission-template-${schema}.csv`, outcome: 'Success' });
-  };
 
   const count = (s) => own.filter((b) => b.status === s).length;
 
@@ -110,12 +60,13 @@ export default function SubmissionList() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Data submissions"
-        subtitle="Upload monthly and daily batches, follow validation, approval and loading, and download submission receipts."
+        eyebrow="Reporting"
+        title="Submission history"
+        subtitle="Every batch your institution sent to CIC: follow validation, approval and loading, and download submission receipts."
         actions={(
           <>
             <Button variant="outline" icon={Download} onClick={() => downloadTemplate('v3.2')}>Download template (v3.2)</Button>
-            <PermButton feature="mfi.submissions" action="create" what="upload batches" icon={Upload} onClick={() => { setDuplicate(null); setOpen(true); }}>Upload batch</PermButton>
+            <PermButton feature="mfi.submissions" action="create" what="upload batches" icon={Upload} onClick={openUpload}>Upload batch</PermButton>
           </>
         )}
       />
@@ -176,7 +127,7 @@ export default function SubmissionList() {
       </Card>
 
       <BulkSignOffDialog open={signing} batches={chosen} user={user} onClose={() => setSigning(false)} onConfirm={signOff} />
-      <UploadBatchModal open={open && can('mfi.submissions', 'create')} onClose={() => setOpen(false)} onSubmit={onSubmit} duplicate={duplicate} onTemplate={downloadTemplate} />
+      {modal}
     </div>
   );
 }

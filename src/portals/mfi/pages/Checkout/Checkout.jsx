@@ -14,6 +14,7 @@ import { isoDate, stampNow } from '../../components/applications/appUtils';
 import { checkoutUrl, useBillingPlan, useEntitlement } from '../../components/reportAccess/billingPlan';
 import usePurchaseReport from '../../components/reportAccess/usePurchaseReport';
 import { MethodPicker, OrderSummary, PaymentReceipt } from '../../components/reportAccess/CheckoutParts';
+import useMembership from '../../components/billing/useMembership';
 
 const addDays = (d, n) => { const x = new Date(`${d}T00:00:00`); x.setDate(x.getDate() + n); return isoDate(x); };
 const addMonth = (d) => { const x = new Date(`${d}T00:00:00`); x.setMonth(x.getMonth() + 1); return isoDate(x); };
@@ -29,6 +30,7 @@ export default function Checkout() {
   const { user, tenant, institution, can } = useTenant();
   const { plan, subscribed, set, debit, credit, defaultMethod } = useBillingPlan();
   const purchase = usePurchaseReport();
+  const membership = useMembership();
   const navigate = useNavigate();
   const toast = useToast();
   // A report checkout starts on the institution's default method (unless the wallet is too low).
@@ -46,15 +48,16 @@ export default function Checkout() {
   const app = appId ? loanApplications.find((a) => a.id === appId && a.mfiId === tenant) : null;
   const ent = useEntitlement(borrowerId);
   const name = institution?.short ?? 'your institution';
-  const back = kind === 'report' ? (app ? `/mfi/applications/${app.id}` : `/mfi/credit/inquiry?open=${borrowerId}`) : '/mfi/institution/billing';
-  const backToBuyer = kind === 'report' ? (app ? `/mfi/applications/${app.id}` : '/mfi/credit/inquiry') : '/mfi/institution/billing';
+  const billingHome = kind === 'membership' ? '/mfi/billing' : '/mfi/billing/usage';
+  const back = kind === 'report' ? (app ? `/mfi/applications/${app.id}` : `/mfi/credit/inquiry?open=${borrowerId}`) : billingHome;
+  const backToBuyer = kind === 'report' ? (app ? `/mfi/applications/${app.id}` : '/mfi/credit/inquiry') : kind === 'membership' ? '/mfi/billing/pay' : billingHome;
 
   const allowed = kind === 'report' ? (app ? can('mfi.applications', 'update') : can('mfi.inquiry', 'create')) : can('mfi.billing', 'read') && can('mfi.apiKeys', 'create');
-  const header = <PageHeader title="Checkout" subtitle={`${institution?.name ?? ''} · payments to the Credit Information Centre`} breadcrumbs={[{ label: kind === 'report' ? (app ? app.id : 'Credit inquiry') : 'Usage & billing', to: backToBuyer }, { label: 'Checkout' }]} />;
+  const header = <PageHeader title="Checkout" subtitle={`${institution?.name ?? ''} · payments to the Credit Information Centre`} breadcrumbs={[{ label: kind === 'report' ? (app ? app.id : 'Credit inquiry') : kind === 'membership' ? 'Subscription payment' : 'Usage & billing', to: backToBuyer }, { label: 'Checkout' }]} />;
   const wrap = (body) => <div className="space-y-6">{header}{body}</div>;
 
   if (!allowed) {
-    return wrap(<EmptyState icon={Lock} title="You cannot make this payment" description={kind === 'report' ? 'Your role cannot buy credit reports. Ask a credit officer or your MFI Administrator.' : 'Only an MFI Administrator can top up the wallet or change the billing plan.'} action={<Link to={backToBuyer}><Button variant="outline">Go back</Button></Link>} />);
+    return wrap(<EmptyState icon={Lock} title="You cannot make this payment" description={kind === 'report' ? 'Your role cannot buy credit reports. Ask a credit officer or your MFI Administrator.' : 'Only an MFI Administrator can pay the membership, top up the wallet or change the billing plan.'} action={<Link to={backToBuyer}><Button variant="outline">Go back</Button></Link>} />);
   }
 
   // What is being bought
@@ -104,6 +107,21 @@ export default function Checkout() {
         return { title: 'Wallet topped up', message: `USD ${amount.toFixed(2)} was added to ${name}'s prepaid wallet.`, rows: [['Receipt no.', no], ['Paid with', methodLabel(m)], ['Amount', `USD ${amount.toFixed(2)}`], ['Time', stampNow()]], cta: 'Back to usage & billing' };
       },
     };
+  } else if (kind === 'membership') {
+    const { m, fee, record, invoiceNo } = membership;
+    if (m.status !== 'Due' && !receipt) return wrap(<Alert tone="info" title="Nothing to pay" action={<Link to="/mfi/billing"><Button size="sm" variant="outline">Subscription overview</Button></Link>}>The {m.year} membership is {m.status.toLowerCase()}.</Alert>);
+    order = {
+      title: `CIC membership ${m.year} — ${institution?.tier ?? ''}`, total: fee, methods: ['kbzpay', 'wave', 'bank', 'invoice', 'wallet'],
+      lines: [['Institution', `${institution?.name} (${tenant})`], ['Invoice', invoiceNo], ['Membership year', `1 Jan – 31 Dec ${m.year}`], ['Due', formatDate(m.dueOn)]],
+      includes: ['Registry access for every user at your institution', 'Data submission, disputes and Central Bank notices', 'Credit reports are charged separately'],
+      pay: (pm) => {
+        const no = receiptNo();
+        if (pm === 'wallet') debit(fee, `${no} · Membership ${m.year}`);
+        record({ method: methodLabel(pm), ref: pm === 'invoice' ? `Added to CIC invoice` : no, receiptNo: no, paidAt: stampNow(), by: user.name, status: 'Paid' });
+        logAudit({ actor: user.name, role: user.role, tenant, action: 'MEMBERSHIP_PAID', module: 'Billing', target: `${invoiceNo} · USD ${fee}`, outcome: `${methodLabel(pm)} · ${no}` });
+        return { title: 'Membership paid', message: `${name}'s CIC membership is active until 31 Dec ${m.year}.`, rows: [['Receipt no.', no], ['Paid with', methodLabel(pm)], ['Amount', `USD ${fee.toFixed(2)}`], ['Invoice', invoiceNo], ['Time', stampNow()]], cta: 'Back to subscription overview' };
+      },
+    };
   } else {
     if (subscribed && !receipt) return wrap(<Alert tone="info" title="Already subscribed">{name} already has the Unlimited checks subscription, renewing on {formatDate(plan.subscription.renewsOn)}.</Alert>);
     const start = isoDate();
@@ -136,7 +154,7 @@ export default function Checkout() {
     return wrap(
       <PaymentReceipt receipt={receipt}>
         <Button onClick={() => navigate(back)}>{receipt.cta}</Button>
-        <Link to="/mfi/institution/billing" className="inline-flex"><Button variant="outline" tabIndex={-1}>View billing</Button></Link>
+        <Link to={kind === 'membership' ? '/mfi/billing/payments' : '/mfi/billing/usage'} className="inline-flex"><Button variant="outline" tabIndex={-1}>{kind === 'membership' ? 'Payment history' : 'View billing'}</Button></Link>
       </PaymentReceipt>,
     );
   }

@@ -11,10 +11,12 @@ import { OPEN } from './disputeUtils';
 import { OPEN_STATUSES, decisionSla } from './applications/appUtils';
 import { FeedItem, toStatus } from './dashboard/FeedCard';
 import useDisbursements from './useDisbursements';
+import useInfoRequests from './useInfoRequests';
+import { daysUntil } from './dashboard/live';
 
 const SHOW = 6;
 /** Attention kind → feed category (icon and tint). */
-const KIND = { application: 'application', second: 'approval', disburse: 'disbursement', report24: 'disbursement', batch: 'monthly', resubmit: 'monthly', dispute: 'dispute', notice: 'notice' };
+const KIND = { application: 'application', second: 'approval', disburse: 'disbursement', report24: 'disbursement', batch: 'monthly', resubmit: 'monthly', dispute: 'dispute', notice: 'notice', inforequest: 'request', access: 'approval' };
 
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 
@@ -33,7 +35,8 @@ function urgency(left, unit = 'day') {
  */
 export function useAttentionItems() {
   const { user, tenant, can } = useTenant();
-  const { batches, reads } = useMfi();
+  const { batches, reads, accessRequests = [] } = useMfi();
+  const ir = useInfoRequests();
   const { disputes, loanApplications, announcementsFor } = useStore();
   const { bi } = useI18n();
   const disb = useDisbursements();
@@ -115,9 +118,21 @@ export function useAttentionItems() {
       }));
     }
 
+    // Central Bank requests are answered by administrators (they manage the institution's users).
+    if (can('mfi.users', 'update') && can('mfi.announcements', 'update')) {
+      ir.open.forEach((r) => items.push({
+        id: r.id, kind: 'inforequest', label: 'Central Bank request', left: daysUntil(r.dueAt), badge: urgency(daysUntil(r.dueAt)), to: '/mfi/info-requests', at: `${r.sentAt} 09:00`,
+        title: r.subject, detail: `${r.id} · from ${r.sentBy} · due ${r.dueAt}`, cta: 'Respond',
+      }));
+      accessRequests.filter((a) => a.tenant === tenant && ['Pending', 'Awaiting second approval'].includes(a.status) && a.email !== user?.email && !a.approvals?.some((x) => x.email === user?.email)).forEach((a) => items.push({
+        id: a.id, kind: 'access', label: 'Access request', left: null, badge: { tone: 'amber', text: a.status === 'Pending' ? 'Approve' : 'Second approval' }, to: '/mfi/institution/users', at: a.requestedAt,
+        title: `${a.name} asks for ${a.type === 'Role change' ? 'a role change' : 'access'}`, detail: `${a.id} · ${a.reason}`, cta: 'Review',
+      }));
+    }
+
     // Deadlines first (overdue → due soonest), then items without a deadline in their listed order.
     return items.sort((a, b) => (a.left ?? 99) - (b.left ?? 99));
-  }, [loanApplications, disputes, batches, reads, announcementsFor, tenant, user?.id, can, bi, disb]);
+  }, [loanApplications, disputes, batches, reads, announcementsFor, tenant, user?.id, user?.email, can, bi, disb, ir, accessRequests]);
 }
 
 /** Dashboard block "Needs your attention": visual cards linking straight to the work that is due. */
